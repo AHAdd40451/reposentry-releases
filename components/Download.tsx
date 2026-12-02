@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Apple, Download as DownloadIcon, ExternalLink, Monitor } from 'lucide-react';
-import { RELEASES_REPO } from '@/lib/config';
+import { API_URL, RELEASES_REPO } from '@/lib/config';
 
 type Asset = { name: string; browser_download_url: string; size: number };
 type Release = { tag_name: string; published_at: string; html_url: string; assets: Asset[] };
@@ -17,6 +17,33 @@ function detectOS(): OS {
 }
 
 const mb = (b: number) => `${(b / 1_048_576).toFixed(0)} MB`;
+
+/** Download buttons go through the API, which counts the download and sends the browser on to GitHub. */
+const counted = (file: 'exe' | 'msi') => `${API_URL}/downloads/${file}`;
+
+/** Total downloads so far, or null until loaded (or if the API can't be reached). */
+export function useDownloadCount() {
+  const [total, setTotal] = useState<number | null>(null);
+  useEffect(() => {
+    fetch(`${API_URL}/downloads/count`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d: { total: number }) => setTotal(d.total))
+      .catch(() => setTotal(null));
+  }, []);
+  return total;
+}
+
+/** "1,234 downloads", hidden until there is at least one. */
+export function DownloadCount({ className = '' }: { className?: string }) {
+  const total = useDownloadCount();
+  if (!total) return null;
+  return (
+    <span className={`inline-flex items-center gap-1.5 text-sm text-slate-400 ${className}`}>
+      <DownloadIcon className="h-4 w-4 text-brand-400" />
+      <span><span className="font-semibold text-white">{total.toLocaleString('en-US')}</span> {total === 1 ? 'download' : 'downloads'}</span>
+    </span>
+  );
+}
 
 export function useLatestRelease() {
   const [release, setRelease] = useState<Release | null>(null);
@@ -49,7 +76,7 @@ export function PrimaryDownload() {
   const Icon = os === 'windows' ? Monitor : DownloadIcon;
 
   return (
-    <a href={asset?.browser_download_url ?? '#download'} className="btn-primary">
+    <a href={asset ? counted(asset === msi ? 'msi' : 'exe') : '#download'} className="btn-primary">
       <Icon className="h-4 w-4" />
       {label}
     </a>
@@ -69,8 +96,8 @@ export function DownloadPanel() {
       icon: Monitor,
       title: 'Windows',
       note: 'Windows 10 or 11 · 64-bit · needs Git installed',
-      main: exe && { label: 'Download installer (.exe)', a: exe },
-      alt: msi && { label: '.msi for IT deployment', a: msi },
+      main: exe && { label: 'Download installer (.exe)', a: exe, href: counted('exe') },
+      alt: msi && { label: '.msi for IT deployment', a: msi, href: counted('msi') },
     },
   ];
 
@@ -85,17 +112,18 @@ export function DownloadPanel() {
             <p className="mt-1 text-sm text-slate-400">{c.note}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               {c.main ? (
-                <a href={c.main.a.browser_download_url} className="btn-primary"><DownloadIcon className="h-4 w-4" />{c.main.label}</a>
+                <a href={c.main.href} className="btn-primary"><DownloadIcon className="h-4 w-4" />{c.main.label}</a>
               ) : (
                 <a href={RELEASES_PAGE} className="btn-ghost">{failed ? 'See all releases' : release ? 'Coming soon' : 'Loading…'}</a>
               )}
               {c.main && <span className="text-xs text-slate-500">{mb(c.main.a.size)}</span>}
             </div>
-            {c.alt && <a href={c.alt.a.browser_download_url} className="mt-4 inline-block text-sm text-slate-400 underline-offset-4 hover:text-white hover:underline">{c.alt.label}</a>}
+            {c.alt && <a href={c.alt.href} className="mt-4 inline-block text-sm text-slate-400 underline-offset-4 hover:text-white hover:underline">{c.alt.label}</a>}
           </div>
         ))}
       </div>
-      <p className="mt-5 flex items-center justify-center gap-1.5 text-center text-sm text-slate-400"><Apple className="h-4 w-4" />The Mac version is coming soon.</p>
+      <div className="mt-5 flex justify-center"><DownloadCount /></div>
+      <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-sm text-slate-400"><Apple className="h-4 w-4" />The Mac version is coming soon.</p>
       <p className="mt-3 flex flex-wrap items-center justify-center gap-x-2 text-center text-sm text-slate-500">
         {release ? <>Version {release.tag_name.replace(/^v/, '')} · released {new Date(release.published_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })} ·</> : null}
         <a href={RELEASES_PAGE} className="inline-flex items-center gap-1 hover:text-white">All releases <ExternalLink className="h-3.5 w-3.5" /></a>

@@ -5,7 +5,7 @@ import {
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
 import { Terminal } from '@/components/Terminal';
-import { DownloadPanel, PrimaryDownload } from '@/components/Download';
+import { DownloadCount, DownloadPanel, PrimaryDownload } from '@/components/Download';
 import { CONTACT_EMAIL, SIGNUP } from '@/lib/config';
 import { Platform } from '@/components/Platform';
 
@@ -52,6 +52,7 @@ function Hero() {
             <PrimaryDownload />
             <a href="#platform" className="btn-ghost">See how it works <ArrowRight className="h-4 w-4" /></a>
           </div>
+          <div className="mt-4"><DownloadCount /></div>
           <a href="/scan" className="mt-6 inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-sm text-rose-200 hover:bg-rose-500/20">
             <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />Worm spreading through GitHub repos. Check yours free <ArrowRight className="h-3.5 w-3.5" />
           </a>

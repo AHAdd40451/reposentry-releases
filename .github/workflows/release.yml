@@ -88,9 +88,11 @@ jobs:
             const c = JSON.parse(fs.readFileSync(p, "utf8"));
             c.version = process.argv[1];
             const api = process.argv[2].replace(/\/$/, "");
+            // The API also serves the live connection (wss) for team chat and calls, and team files when no R2 bucket is set.
             c.app.security.csp = c.app.security.csp
-              .replace(/ http:\/\/localhost:\d+/g, "")
-              .replace("connect-src ", `connect-src ${api} `);
+              .replace(/ (http|ws):\/\/localhost:\d+/g, "")
+              .replace("connect-src ", `connect-src ${api} ${api.replace(/^http/, "ws")} `)
+              .replace("img-src ", `img-src ${api} `);
             fs.writeFileSync(p, JSON.stringify(c, null, 2));
             console.log("version", c.version, "| csp", c.app.security.csp);
           ' "$V" "$API_URL"

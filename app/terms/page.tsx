@@ -8,7 +8,7 @@ export default function TermsPage() {
   return (
     <Legal
       title="Terms of service"
-      intro={<p>These terms are an agreement between {COMPANY.name}, a company registered in {COMPANY.country} (“we”, “us”), and the business or person that creates a RepoSentry account (“you”). By starting a trial or using RepoSentry you accept them. If you accept for a company, you confirm you may bind it.</p>}
+      intro={<p>These terms are an agreement between {COMPANY.name}, a company registered in {COMPANY.country} with company number {COMPANY.number}, whose registered office is at {COMPANY.address} (“we”, “us”), and the business or person that creates a RepoSentry account (“you”). By starting a trial or using RepoSentry you accept them. If you accept for a company, you confirm you may bind it.</p>}
       sections={[
         {
           id: 'service', title: 'The service',

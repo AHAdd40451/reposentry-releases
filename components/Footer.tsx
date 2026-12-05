@@ -26,7 +26,7 @@ export function Footer() {
         ))}
       </div>
       <div className="container-x mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-6 text-xs text-slate-600">
-        <span>© {new Date().getFullYear()} {COMPANY.name}. Registered in {COMPANY.country}. RepoSentry is a product of {COMPANY.short}.</span>
+        <span>© {new Date().getFullYear()} {COMPANY.name}, registered in {COMPANY.country}, company no. {COMPANY.number}. Registered office: {COMPANY.address}.</span>
         <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-white">{CONTACT_EMAIL}</a>
       </div>
     </footer>

@@ -8,7 +8,7 @@ export default function DpaPage() {
   return (
     <Legal
       title="Data processing terms"
-      intro={<p>These terms apply when {COMPANY.name} (“we”, the processor) processes personal data for a company that uses RepoSentry (“you”, the controller). They meet Article 28 of the UK GDPR, form part of our <a href="/terms">terms of service</a>, and apply automatically to every company plan. If you need a signed copy, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>}
+      intro={<p>These terms apply when {COMPANY.name} (company number {COMPANY.number}, registered office {COMPANY.address}; “we”, the processor) processes personal data for a company that uses RepoSentry (“you”, the controller). They meet Article 28 of the UK GDPR, form part of our <a href="/terms">terms of service</a>, and apply automatically to every company plan. If you need a signed copy, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>}
       sections={[
         {
           id: 'details', title: 'What we process for you',

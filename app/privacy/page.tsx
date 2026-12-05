@@ -8,7 +8,7 @@ export default function PrivacyPage() {
   return (
     <Legal
       title="Privacy policy"
-      intro={<p>This policy explains what personal data RepoSentry collects, why, who helps us process it, how long we keep it and the rights you have. RepoSentry is made by {COMPANY.name} (“we”, “us”), a company registered in {COMPANY.country}.</p>}
+      intro={<p>This policy explains what personal data RepoSentry collects, why, who helps us process it, how long we keep it and the rights you have. RepoSentry is made by {COMPANY.name} (“we”, “us”), a company registered in {COMPANY.country} with company number {COMPANY.number} and its registered office at {COMPANY.address}.</p>}
       sections={[
         {
           id: 'who', title: 'Who is responsible',
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
             <>
               <p><strong>For your account, billing and this website</strong>, {COMPANY.name} is the controller of your personal data.</p>
               <p><strong>For a company’s team workspace</strong> (its tickets, chats, files, meetings, milestones, alerts, and the checks that run on its people’s computers), the company that bought RepoSentry is the controller and we process that data on its behalf, under our <a href="/dpa">data processing terms</a>. If you use RepoSentry through your employer or as a client of one of our customers, they decide what is collected about you; please contact them first.</p>
-              <p>You can reach us about privacy at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+              <p>You can reach us about privacy at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, or by post at {COMPANY.name}, {COMPANY.address}.</p>
             </>
           ),
         },

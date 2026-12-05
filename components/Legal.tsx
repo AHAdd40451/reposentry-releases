@@ -32,7 +32,8 @@ export function Legal({ title, intro, sections }: { title: string; intro: React.
                 </section>
               ))}
               <section className="glass p-6 text-sm">
-                <p className="!mt-0">Questions about this page? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. {COMPANY.name}, registered in {COMPANY.country}.</p>
+                <p className="!mt-0">Questions about this page? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+                <p>{COMPANY.name} is registered in {COMPANY.country} with company number {COMPANY.number}. Registered office: {COMPANY.address}.</p>
               </section>
             </article>
           </div>

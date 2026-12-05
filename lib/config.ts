@@ -25,6 +25,8 @@ export const COMPANY = {
   short: 'Code Rivals',
   site: 'https://www.coderivals.ltd',
   country: 'England and Wales',
+  number: '17463386',
+  address: 'Office 1845, 85 Dunstall Hill, Wolverhampton WV6 0SR, United Kingdom',
 };
 
 /** Where questions, sales and privacy requests go. */

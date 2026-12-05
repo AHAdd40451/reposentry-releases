@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
 import { DownloadPanel } from '@/components/Download';
+import { PLAN } from '@/lib/config';
 
 export const metadata: Metadata = { title: 'Download RepoSentry' };
 
 const STEPS = [
-  ['Download', 'Get the Windows installer below. The Mac version is coming soon.'],
+  ['Download', 'Get the Windows installer below. The Mac app is coming soon.'],
   ['Install', 'Run the installer. It sets up protection for your user account.'],
-  ['Sign in', 'Use the email and password from your purchase email. Protection turns on automatically.'],
+  ['Start your trial', `Open the app and choose “Start a ${PLAN.trialDays}-day free trial”: your company, how many people, and your card. Joining a team? Sign in with the details your company sent you.`],
 ];
 
 export default function DownloadPage() {
@@ -21,7 +22,7 @@ export default function DownloadPage() {
         <div className="container-x relative">
           <div className="mx-auto max-w-2xl text-center">
             <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">Download RepoSentry</h1>
-            <p className="mt-4 text-lg text-slate-400">Free to download. Sign in with your RepoSentry account to turn on protection.</p>
+            <p className="mt-4 text-lg text-slate-400">Free to download. Start your {PLAN.trialDays}-day free trial right in the app, or sign in to join your team.</p>
           </div>
           <div className="mx-auto mt-14 max-w-4xl"><DownloadPanel /></div>
 

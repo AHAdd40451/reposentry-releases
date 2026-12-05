@@ -3,17 +3,35 @@
 /** Public GitHub repo whose Releases hold the installers (this repo). */
 export const RELEASES_REPO = 'AHAdd40451/reposentry-releases';
 
-/** Company admin dashboard. Update after deploying it. */
-export const DASHBOARD_URL = process.env.NEXT_PUBLIC_DASHBOARD_URL || 'https://admin.reposentry.coderivals.ltd';
+/** Where every "start" button goes: people download the app and start their trial inside it. */
+export const START_URL = '/download';
 
-/** Sign-up links: a 7-day free trial, then Stripe billing, all handled in the dashboard. */
-export const SIGNUP = {
-  individual: `${DASHBOARD_URL}/signup?plan=individual`,
-  team: `${DASHBOARD_URL}/signup?plan=team`,
+/** The one plan (the same numbers as the app and billing). */
+export const PLAN = {
+  baseDollars: 10,
+  baseSeats: 5,
+  seatDollars: 3,
+  trialDays: 7,
+  aiChecksPerSeat: 50,
+  aiPack: { checks: 250, dollars: 5 },
+} as const;
+
+/** Monthly price for a number of seats. */
+export const monthly = (seats: number) => PLAN.baseDollars + Math.max(0, seats - PLAN.baseSeats) * PLAN.seatDollars;
+
+/** The company behind RepoSentry, for the legal pages and the footer. */
+export const COMPANY = {
+  name: 'Code Rivals Ltd',
+  short: 'Code Rivals',
+  site: 'https://www.coderivals.ltd',
+  country: 'England and Wales',
 };
 
-/** Where "Contact sales" goes. */
+/** Where questions, sales and privacy requests go. */
 export const CONTACT_EMAIL = 'reposentry@coderivals.ltd';
 
-/** RepoSentry API (the free scanner and the support chat use it). */
+/** When the legal pages last changed. */
+export const LEGAL_UPDATED = '6 December 2026';
+
+/** RepoSentry API (the free scanner, the download counter and the support chat use it). */
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.reposentry.coderivals.ltd';

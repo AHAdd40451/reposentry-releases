@@ -1,0 +1,150 @@
+import type { Metadata } from 'next';
+import { Legal } from '@/components/Legal';
+import { COMPANY, CONTACT_EMAIL } from '@/lib/config';
+
+export const metadata: Metadata = { title: 'Privacy policy · RepoSentry', description: 'What RepoSentry collects, why, who processes it, how long it is kept and your rights.' };
+
+export default function PrivacyPage() {
+  return (
+    <Legal
+      title="Privacy policy"
+      intro={<p>This policy explains what personal data RepoSentry collects, why, who helps us process it, how long we keep it and the rights you have. RepoSentry is made by {COMPANY.name} (“we”, “us”), a company registered in {COMPANY.country}.</p>}
+      sections={[
+        {
+          id: 'who', title: 'Who is responsible',
+          body: (
+            <>
+              <p><strong>For your account, billing and this website</strong>, {COMPANY.name} is the controller of your personal data.</p>
+              <p><strong>For a company’s team workspace</strong> (its tickets, chats, files, meetings, milestones, alerts, and the checks that run on its people’s computers), the company that bought RepoSentry is the controller and we process that data on its behalf, under our <a href="/dpa">data processing terms</a>. If you use RepoSentry through your employer or as a client of one of our customers, they decide what is collected about you; please contact them first.</p>
+              <p>You can reach us about privacy at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+            </>
+          ),
+        },
+        {
+          id: 'what', title: 'What we collect',
+          body: (
+            <>
+              <h3>Account and company</h3>
+              <ul>
+                <li>Your name, email address and password (stored only as a one-way hash), your company’s name, your role (owner, team member or client) and the profile details you choose to add, such as a job title and photo.</li>
+                <li>If you sign in with Google or connect GitHub, the account identifier and the details those services share with us.</li>
+              </ul>
+              <h3>Billing</h3>
+              <ul>
+                <li>Your plan, number of seats, billing status and invoices. Card details are taken and stored by Stripe; we never see or store your card number.</li>
+              </ul>
+              <h3>Computers and protection</h3>
+              <ul>
+                <li>The name and operating system of each computer, a device identifier, the app version, which protections are on and when the computer was last seen.</li>
+                <li><strong>Repo checks:</strong> repos are scanned on your computer. We receive the repo’s name and address, the result, and only the few lines that look suspicious, which are sent for an AI verdict. Your codebase is never uploaded.</li>
+                <li><strong>Git activity</strong> (company plans): repo and branch names, push times and, only if the company turns it on, commit titles. Never the contents of your code.</li>
+                <li><strong>Running programs:</strong> programs are checked on your computer. A program’s name, location and command line, with passwords and tokens removed, are sent to us only when someone asks the AI about it or the company requires these checks.</li>
+                <li>Alerts, such as a blocked push, a malicious repo or a program that looks dangerous, which are shown to you and, on company plans, to the company’s owners.</li>
+              </ul>
+              <h3>Team workspace</h3>
+              <ul>
+                <li>The tickets, comments, files, chat messages, reactions, meetings, milestones and notes you create. Locked notes are encrypted on your computer before they are saved, so we cannot read them.</li>
+                <li>Calls run on our own call server. Audio, video and screens pass through it to reach the other people in the call; calls are not recorded.</li>
+              </ul>
+              <h3>Support and this website</h3>
+              <ul>
+                <li>Messages you send to our support chat or by email.</li>
+                <li>This website uses no analytics, no advertising and no tracking cookies. We count how many times the app is downloaded without recording who downloaded it. Our servers keep short-lived logs, including IP addresses, to keep the service secure.</li>
+              </ul>
+            </>
+          ),
+        },
+        {
+          id: 'why', title: 'Why we use it, and on what basis',
+          body: (
+            <table>
+              <thead><tr><th>Purpose</th><th>Lawful basis (UK GDPR)</th></tr></thead>
+              <tbody>
+                <tr><td>Creating your account and providing RepoSentry: protection, alerts, the team workspace, calls and support</td><td>Contract</td></tr>
+                <tr><td>Billing, invoices and tax records</td><td>Contract and legal obligation</td></tr>
+                <tr><td>Keeping RepoSentry and its users secure, preventing abuse and fraud, fixing problems</td><td>Legitimate interests</td></tr>
+                <tr><td>Service emails: alerts, receipts, summaries and changes to the service</td><td>Contract and legitimate interests</td></tr>
+                <tr><td>Processing a company’s team data on its instructions</td><td>The company’s own lawful basis (we act as its processor)</td></tr>
+              </tbody>
+            </table>
+          ),
+        },
+        {
+          id: 'ai', title: 'AI checks',
+          body: (
+            <>
+              <p>Some features use AI models from outside providers: the verdict on suspicious code, writing tickets from notes and screenshots, checking tickets against pushed code, summaries, and explaining running programs. Each request carries only what that check needs, such as a few lines of code, a ticket and the names of changed files, or a program’s name and location.</p>
+              <p>We use these providers’ business services, which process the data to give us an answer. We do not sell your data and we do not use your content to train AI models.</p>
+            </>
+          ),
+        },
+        {
+          id: 'share', title: 'Who we share it with',
+          body: (
+            <>
+              <p>We share personal data only with the service providers who help us run RepoSentry, under contracts that require them to protect it, and only as much as they need:</p>
+              <table>
+                <thead><tr><th>Provider</th><th>What for</th><th>Where</th></tr></thead>
+                <tbody>
+                  <tr><td>Amazon Web Services</td><td>Servers, database, file storage and the call server</td><td>Australia</td></tr>
+                  <tr><td>Stripe</td><td>Payments and invoices</td><td>United States and EU</td></tr>
+                  <tr><td>Namecheap (Private Email)</td><td>Sending service emails</td><td>United States</td></tr>
+                  <tr><td>Alibaba Cloud (Model Studio)</td><td>AI checks</td><td>Singapore</td></tr>
+                  <tr><td>Anthropic</td><td>AI checks</td><td>United States</td></tr>
+                  <tr><td>GitHub, Google</td><td>Only if you connect them or sign in with them</td><td>United States</td></tr>
+                  <tr><td>Slack, Microsoft Teams, Discord</td><td>Only if a company sends alerts there</td><td>United States</td></tr>
+                </tbody>
+              </table>
+              <p>Within a company, owners see the information described in this policy for their team. We may also share data if the law requires it, or with a buyer if our business is sold, in which case this policy continues to apply.</p>
+            </>
+          ),
+        },
+        {
+          id: 'transfers', title: 'International transfers',
+          body: <p>Our servers are in Australia and some providers are in other countries, so your data may be processed outside the UK. Where a country is not covered by a UK adequacy decision, we rely on the UK International Data Transfer Agreement or the UK Addendum to the EU Standard Contractual Clauses, together with the providers’ security measures.</p>,
+        },
+        {
+          id: 'keep', title: 'How long we keep it',
+          body: (
+            <ul>
+              <li><strong>Account and workspace data:</strong> while the account is active. When an account or company is closed we delete it within 30 days, unless you ask us to export it first.</li>
+              <li><strong>Deleted notes:</strong> kept in Recently Deleted for 30 days so they can be restored, then removed.</li>
+              <li><strong>Backups:</strong> rolling backups are kept for 14 days.</li>
+              <li><strong>Billing records:</strong> six years, as UK tax law requires.</li>
+              <li><strong>Server logs:</strong> up to 30 days.</li>
+            </ul>
+          ),
+        },
+        {
+          id: 'security', title: 'How we protect it',
+          body: (
+            <ul>
+              <li>All traffic is encrypted in transit (HTTPS/TLS).</li>
+              <li>Files are kept in a private, encrypted storage bucket and opened only through short-lived signed links.</li>
+              <li>Passwords are stored as one-way hashes; locked notes are encrypted on your own computer.</li>
+              <li>Each company’s data is kept apart from every other company’s, and access inside our team is limited to those who need it.</li>
+            </ul>
+          ),
+        },
+        {
+          id: 'rights', title: 'Your rights',
+          body: (
+            <>
+              <p>Under UK data protection law you can ask to access, correct, delete or export your personal data, to restrict or object to how we use it, and to withdraw consent where we rely on it. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>; we reply within one month.</p>
+              <p>If your data is part of a company’s workspace, we will pass your request to that company, as it decides about that data.</p>
+              <p>You can also complain to the Information Commissioner’s Office at <a href="https://ico.org.uk">ico.org.uk</a>. We would appreciate the chance to help first.</p>
+            </>
+          ),
+        },
+        {
+          id: 'children', title: 'Children',
+          body: <p>RepoSentry is a business service and is not meant for anyone under 16. We do not knowingly collect data from children.</p>,
+        },
+        {
+          id: 'changes', title: 'Changes to this policy',
+          body: <p>If we change this policy in a way that matters, we will tell account owners by email or in the app before the change takes effect. The date at the top shows when it last changed.</p>,
+        },
+      ]}
+    />
+  );
+}

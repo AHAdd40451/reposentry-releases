@@ -9,14 +9,16 @@ const sans = Inter({ subsets: ['latin'], variable: '--font-sans' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' });
 
 export const metadata: Metadata = {
-  title: 'RepoSentry: Stop malicious repos before they run',
+  metadataBase: new URL('https://reposentry.coderivals.ltd'),
+  title: 'RepoSentry: the secure workspace for software teams',
   description:
-    'RepoSentry checks every repo you clone for malware before npm install, your editor or a script can run it. Built for developers and the teams that hire them.',
+    'Tickets the AI writes and checks against real code, chat, calls, meetings, a client portal with milestones, and protection that stops malicious repos before they run. $10 a month for 5 people.',
   openGraph: {
-    title: 'RepoSentry',
-    description: 'Stop malicious repos before they run on your machine.',
+    title: 'RepoSentry: the secure workspace for software teams',
+    description: 'Board, AI checks, chat, calls, clients and milestones, with every computer protected.',
     type: 'website',
   },
+  twitter: { card: 'summary_large_image', title: 'RepoSentry', description: 'The secure workspace for software teams.' },
   icons: { icon: '/icon.svg' },
   authors: [{ name: 'Code Rivals', url: 'https://www.coderivals.ltd' }],
   creator: 'Code Rivals',

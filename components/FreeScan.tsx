@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { AlertTriangle, ArrowRight, Check, ExternalLink, Github, Loader2, Search, ShieldCheck } from 'lucide-react';
-import { API_URL, SIGNUP } from '@/lib/config';
+import { API_URL, START_URL } from '@/lib/config';
 
 type Result = {
   user: { login: string; avatar: string; name: string | null };
@@ -151,7 +151,7 @@ export function FreeScan() {
                 ))}
               </ul>
             </div>
-            <a href={SIGNUP.individual} className="btn-primary">Start free for 7 days <ArrowRight className="h-4 w-4" /></a>
+            <a href={START_URL} className="btn-primary">Start free for 7 days <ArrowRight className="h-4 w-4" /></a>
           </div>
         </div>
       )}

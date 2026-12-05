@@ -1,13 +1,16 @@
 import {
-  ArrowRight, BellRing, Bot, Briefcase, Check, Cpu, FileWarning, FolderLock, GitPullRequestArrow, KeyRound,
-  LifeBuoy, Lock, Network, PackageX, ScanSearch, ShieldCheck, Sparkles, Users, Zap,
+  ArrowRight, Bot, CalendarClock, Check, Cpu, Download as DownloadIcon, Eye, FolderGit2, Github, KanbanSquare, KeyRound, LifeBuoy, Lock,
+  MessagesSquare, Milestone, NotebookPen, PackageX, ScanSearch, ShieldCheck, Sparkles, Users, Video,
 } from 'lucide-react';
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
-import { Terminal } from '@/components/Terminal';
-import { DownloadCount, DownloadPanel, PrimaryDownload } from '@/components/Download';
-import { CONTACT_EMAIL, SIGNUP } from '@/lib/config';
-import { Platform } from '@/components/Platform';
+import { Pricing } from '@/components/Pricing';
+import { DownloadCount } from '@/components/Download';
+import {
+  AiCheckCard, AiWriteCard, AppHeader, AppWindow, BoardMock, CallMock, ChatMock, CloneCheck, MilestoneMock, NotesMock, OverviewMock,
+  ProtectionMock, SecurityMock,
+} from '@/components/Mockups';
+import { CONTACT_EMAIL, PLAN, START_URL } from '@/lib/config';
 
 export default function Home() {
   return (
@@ -15,12 +18,11 @@ export default function Home() {
       <Nav />
       <main className="overflow-hidden">
         <Hero />
-        <Platform />
-        <Threats />
-        <HowItWorks />
-        <Features />
-        <Privacy />
-        <Teams />
+        <Strip />
+        <Tour />
+        <Security />
+        <More />
+        <Steps />
         <Pricing />
         <Faq />
         <FinalCta />
@@ -34,63 +36,62 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="relative pb-28 pt-32 sm:pt-40">
+    <section className="relative pb-24 pt-36 sm:pt-44">
+      <div className="aurora pointer-events-none absolute inset-0" />
       <div className="grid-bg pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-brand-600/20 blur-[120px]" />
-      <div className="container-x relative grid items-center gap-16 lg:grid-cols-[1fr_1.05fr]">
-        <div className="min-w-0">
-          <span className="eyebrow"><Sparkles className="h-3.5 w-3.5" />For developers who run other people’s code</span>
-          <h1 className="mt-6 text-[2.75rem] font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl">
-            Stop malicious repos <span className="gradient-text">before they run.</span>
+      <div className="container-x relative">
+        <div className="mx-auto max-w-3xl text-center">
+          <a href="#product" className="eyebrow animate-pop"><Sparkles className="h-3.5 w-3.5" />New: the workspace for software teams</a>
+          <h1 className="mt-6 animate-pop text-balance text-[42px] font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl" style={{ animationDelay: '60ms' }}>
+            Run your software team in <span className="gradient-text">one secure app</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-400">
-            Fake job tests and poisoned packages steal SSH keys, cloud credentials and crypto wallets the moment you run
-            <code className="mx-1 rounded bg-white/5 px-1.5 py-0.5 font-mono text-[0.9em] text-slate-200">npm install</code>.
-            RepoSentry checks every repo you clone and blocks the dangerous ones first.
+          <p className="mx-auto mt-6 max-w-2xl animate-pop text-pretty text-lg leading-relaxed text-slate-400" style={{ animationDelay: '120ms' }}>
+            Tickets the AI writes and checks against real code. Chat, calls and meetings. A portal for your clients. And protection that stops malicious repos before they run.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <PrimaryDownload />
-            <a href="#platform" className="btn-ghost">See how it works <ArrowRight className="h-4 w-4" /></a>
+          <div className="mt-9 flex animate-pop flex-wrap items-center justify-center gap-3" style={{ animationDelay: '180ms' }}>
+            <a href={START_URL} className="btn-primary">Start your {PLAN.trialDays}-day free trial <ArrowRight className="h-4 w-4" /></a>
+            <a href="#product" className="btn-ghost">See the product</a>
           </div>
-          <div className="mt-4"><DownloadCount /></div>
-          <a href="/scan" className="mt-6 inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-sm text-rose-200 hover:bg-rose-500/20">
-            <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />Worm spreading through GitHub repos. Check yours free <ArrowRight className="h-3.5 w-3.5" />
-          </a>
-          <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500">
-            {['Windows · Mac coming soon', 'Checks in seconds', 'Your code stays on your machine'].map((t) => (
-              <li key={t} className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-400" />{t}</li>
-            ))}
-          </ul>
+          <div className="mt-5 flex animate-pop flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-slate-500" style={{ animationDelay: '240ms' }}>
+            <span>Windows · Mac coming soon</span><span className="hidden sm:inline">·</span>
+            <span>${PLAN.baseDollars}/month for {PLAN.baseSeats} people</span>
+            <DownloadCount className="sm:ml-1" />
+          </div>
         </div>
-        <div className="min-w-0 lg:pl-4"><Terminal /></div>
+
+        <div className="relative mx-auto mt-16 max-w-5xl animate-pop" style={{ animationDelay: '300ms' }}>
+          <div className="pointer-events-none absolute -inset-x-10 -top-10 bottom-0 rounded-[48px] bg-gradient-to-b from-indigo-500/20 via-sky-500/5 to-transparent blur-2xl" />
+          <AppWindow className="relative">
+            <AppHeader active="board" />
+            <BoardMock />
+          </AppWindow>
+          <AiCheckCard className="absolute -right-16 top-24 hidden animate-float xl:block" />
+          <ProtectionMock className="absolute -bottom-24 -left-28 hidden animate-float [animation-delay:1.5s] xl:block" />
+        </div>
       </div>
     </section>
   );
 }
 
-/* ---------------- Threats ---------------- */
+const PARTS = [
+  { icon: KanbanSquare, label: 'Board' },
+  { icon: Bot, label: 'AI checks' },
+  { icon: MessagesSquare, label: 'Chat' },
+  { icon: Video, label: 'Calls' },
+  { icon: CalendarClock, label: 'Meetings' },
+  { icon: Milestone, label: 'Milestones' },
+  { icon: NotebookPen, label: 'Notes' },
+  { icon: ShieldCheck, label: 'Security' },
+];
 
-function Threats() {
-  const items = [
-    { icon: Briefcase, title: 'Fake job interviews', text: 'A “recruiter” sends a take-home project. Running it installs a stealer that empties wallets and grabs every saved password.' },
-    { icon: PackageX, title: 'Poisoned packages', text: 'Typosquatted or hijacked npm packages hide a postinstall script that runs the second you install dependencies.' },
-    { icon: FileWarning, title: 'Auto-run editor tasks', text: 'A hidden .vscode/tasks.json runs code just by opening the folder in VS Code or Cursor. No install needed.' },
-  ];
+function Strip() {
   return (
-    <section className="border-y border-white/[0.06] bg-white/[0.015] py-24">
+    <section className="border-y border-white/[0.06] bg-white/[0.015] py-8">
       <div className="container-x">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-rose-400">The problem</p>
-          <h2 className="h2 mt-3">Cloning is safe. Running isn’t.</h2>
-          <p className="mt-4 text-lg text-slate-400">Attackers now target developers directly, because one laptop holds the keys to everything.</p>
-        </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {items.map((i) => (
-            <div key={i.title} className="glass p-6">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-rose-500/10 text-rose-400 ring-1 ring-rose-500/20"><i.icon className="h-5 w-5" /></span>
-              <h3 className="mt-5 font-semibold text-white">{i.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">{i.text}</p>
-            </div>
+        <p className="text-center text-sm text-slate-500">Everything a software house needs, in one app your whole team and your clients use</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+          {PARTS.map((p) => (
+            <span key={p.label} className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-slate-300"><p.icon className="h-4 w-4 text-indigo-300" />{p.label}</span>
           ))}
         </div>
       </div>
@@ -98,249 +99,182 @@ function Threats() {
   );
 }
 
-/* ---------------- How it works ---------------- */
+/* ---------------- Product tour ---------------- */
 
-function HowItWorks() {
-  const steps = [
-    { icon: FolderLock, title: 'Clone into quarantine', text: 'Paste a link, or just git clone as usual. Hooks, submodules and symlinks stay disabled until it’s checked.' },
-    { icon: Cpu, title: 'Fast local scan', text: 'A compiled Rust engine looks for install scripts, obfuscation, credential theft and auto-run files in seconds.' },
-    { icon: Bot, title: 'AI verdict', text: 'Only the suspicious snippets go to AI, which explains what the code really does and how dangerous it is.' },
-    { icon: BellRing, title: 'You decide', text: 'A native notification shows the verdict. Block it, delete it, or allow it once. Nothing runs without you.' },
-  ];
+function Tour() {
   return (
-    <section id="how" className="scroll-mt-20 py-28">
+    <section id="product" className="scroll-mt-24 py-28">
       <div className="container-x">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold text-brand-400">How it works</p>
-          <h2 className="h2 mt-3">A checkpoint between git clone and disaster</h2>
-        </div>
-        <ol className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-6">
-          <div className="absolute left-[12%] right-[12%] top-6 hidden h-px bg-gradient-to-r from-transparent via-brand-500/40 to-transparent md:block" />
-          {steps.map((s, i) => (
-            <li key={s.title} className="relative text-center">
-              <span className="relative mx-auto grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-night text-brand-300 shadow-lg shadow-brand-600/20">
-                <s.icon className="h-5 w-5" />
-                <span className="absolute -right-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-brand-500 text-[10px] font-bold text-white">{i + 1}</span>
-              </span>
-              <h3 className="mt-5 font-semibold text-white">{s.title}</h3>
-              <p className="mx-auto mt-2 max-w-[240px] text-sm leading-relaxed text-slate-400">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Features (bento) ---------------- */
-
-function Features() {
-  return (
-    <section id="features" className="scroll-mt-20 py-24">
-      <div className="container-x">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-brand-400">Features</p>
-          <h2 className="h2 mt-3">Every way in, covered</h2>
-          <p className="mt-4 text-lg text-slate-400">Protection that runs quietly in the background, from the first clone to the last push.</p>
+          <p className="eyebrow">The product</p>
+          <h2 className="h2 mt-4">Built for how software teams actually work</h2>
+          <p className="mt-4 text-lg text-slate-400">Plan it, build it, talk about it, show it to the client, and keep every computer safe while you do.</p>
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-6">
-          <div className="glass relative overflow-hidden p-7 md:col-span-4">
-            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-brand-600/20 blur-3xl" />
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-500/15 text-brand-300"><Zap className="h-5 w-5" /></span>
-            <h3 className="mt-5 text-lg font-semibold text-white">Install-script gate</h3>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-400">
-              Most malware fires from <code className="font-mono text-slate-300">preinstall</code> and <code className="font-mono text-slate-300">postinstall</code>. RepoSentry blocks install scripts from running until the repo is cleared.
-            </p>
-            <div className="mt-6 rounded-xl border border-white/5 bg-black/30 p-4 font-mono text-xs">
-              <p className="text-slate-500">$ npm install</p>
-              <p className="mt-1 text-amber-300">⏸  paused: 2 packages want to run install scripts</p>
-              <p className="mt-1 text-slate-400">   esbuild@0.21.5 <span className="text-emerald-400">trusted</span></p>
-              <p className="text-slate-400">   color-utilz@1.0.3 <span className="text-rose-400">new package · obfuscated · blocked</span></p>
-            </div>
-          </div>
-          <Feature className="md:col-span-2" icon={GitPullRequestArrow} title="Push guard" text="A pre-push hook stops hidden, obfuscated or curl | sh code from ever reaching your repos." />
-          <Feature className="md:col-span-2" icon={KeyRound} title="Secret leak guard" text="Commits containing API keys, private keys or .env files are blocked before they leave your laptop." />
-          <Feature className="md:col-span-2" icon={ScanSearch} title="Dependency risk" text="Flags typosquats, brand-new packages, sudden publisher changes and suspicious fresh releases." />
-          <Feature className="md:col-span-2" icon={Network} title="Shared threat network" text="When one user finds a malicious repo, it’s blocked for everyone, before it’s even downloaded." />
-          <Feature className="md:col-span-2" icon={LifeBuoy} title="“I ran something” recovery" text="Stops processes from the repo, lists new startup items and gives you a key-rotation checklist." />
+        <div className="mt-20 space-y-32">
+          <Row
+            kicker="Board and AI"
+            title="Plan the work. The AI checks it got done."
+            text="Write a few lines or paste a screenshot and the AI turns them into clear tickets. Every day it reads your team’s pushes and tells you which tickets are really done."
+            points={['AI writes tickets from notes and screenshots', 'AI checks each ticket against the code that was pushed', 'Flags tickets moved to Done without code', 'Your own columns, drag and drop, files on every ticket']}
+            picture={
+              <div className="relative">
+                <AppWindow><BoardMock columns={3} /></AppWindow>
+                <AiWriteCard className="relative z-10 -mt-14 ml-auto mr-[-12px] hidden sm:block" />
+              </div>
+            }
+          />
+          <Row
+            flip
+            kicker="Projects"
+            title="Every project, at a glance"
+            text="Each product has an overview: the phase it’s in, from planning to the final wrap-up, how far the work is, who is on what, and what’s due next."
+            points={['Phases you name and move along in one click', 'Progress, overdue work and due dates', 'Who’s on it and how much is open', 'Linked GitHub repos for the AI checks']}
+            picture={<AppWindow><OverviewMock /></AppWindow>}
+          />
+          <Row
+            kicker="Chat, calls and meetings"
+            title="Talk where the work is"
+            text="A chat for every project, direct messages and groups. HD calls with screen sharing start from any chat. Schedule meetings, repeat them every day, and let people in from a waiting room."
+            points={['Replies, reactions, files and read receipts', 'Calls with video, screen share and in-call chat', 'Daily standups and meetings with a waiting room', 'Warns before anyone pastes a key or password']}
+            picture={
+              <div className="relative">
+                <AppWindow><ChatMock /></AppWindow>
+                <CallMock className="relative z-10 -mt-6 ml-[-16px] hidden w-72 sm:block" />
+              </div>
+            }
+          />
+          <Row
+            flip
+            kicker="Clients"
+            title="Bring your clients in. Keep your team’s work private."
+            text="Clients get the app for free. They see their project’s board, the phase it’s in and its milestones, and they chat and meet with you. You choose whether they see your team."
+            points={['Upwork-style milestones with price and due date', 'Submit work; the client approves or asks for changes', 'Read-only board of the client’s own project', 'Client accounts never use a paid seat']}
+            picture={<AppWindow><MilestoneMock /></AppWindow>}
+          />
         </div>
       </div>
     </section>
   );
 }
 
-function Feature({ icon: Icon, title, text, className = '' }: { icon: typeof Zap; title: string; text: string; className?: string }) {
+function Row({ kicker, title, text, points, picture, flip }: { kicker: string; title: string; text: string; points: string[]; picture: React.ReactNode; flip?: boolean }) {
   return (
-    <div className={`glass p-6 transition hover:border-white/15 ${className}`}>
-      <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/[0.06] text-brand-300"><Icon className="h-5 w-5" /></span>
-      <h3 className="mt-4 font-semibold text-white">{title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-slate-400">{text}</p>
+    <div className={`grid items-center gap-12 lg:grid-cols-2 lg:gap-16 ${flip ? 'lg:[&>*:first-child]:order-2' : ''}`}>
+      <div>
+        <p className="text-sm font-medium text-indigo-300">{kicker}</p>
+        <h3 className="mt-3 text-balance text-3xl font-semibold tracking-tight text-white sm:text-[34px]">{title}</h3>
+        <p className="mt-4 text-pretty text-lg leading-relaxed text-slate-400">{text}</p>
+        <ul className="mt-7 space-y-3">
+          {points.map((p) => <li key={p} className="flex gap-3 text-slate-300"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-indigo-500/15"><Check className="h-3 w-3 text-indigo-300" /></span>{p}</li>)}
+        </ul>
+      </div>
+      <div>{picture}</div>
     </div>
   );
 }
 
-/* ---------------- Privacy ---------------- */
+/* ---------------- Security ---------------- */
 
-function Privacy() {
-  const points = [
-    { icon: Cpu, title: 'Scanned on your machine', text: 'The full repo never leaves your computer. Rules run locally in compiled Rust.' },
-    { icon: Lock, title: 'Only flagged snippets analysed', text: 'Just the few suspicious lines are sent for an AI verdict, never your whole codebase.' },
-    { icon: ShieldCheck, title: 'Nothing silently changed', text: 'RepoSentry never edits code. It blocks, explains and lets you choose.' },
-  ];
+const GUARDS = [
+  { icon: ScanSearch, title: 'Every clone checked first', text: 'Repos are scanned on the computer before npm install, an editor or a script can run them.' },
+  { icon: PackageX, title: 'Install scripts blocked', text: 'The hidden install code behind most fake job tests never gets to run.' },
+  { icon: KeyRound, title: 'Secrets stay out of git', text: 'Keys and .env files can’t be committed, and bad pushes are stopped.' },
+  { icon: Github, title: 'Malware pushes undone', text: 'GitHub Watch catches force-pushes and malware on your repos and restores them.' },
+  { icon: Cpu, title: 'Running programs explained', text: 'See what runs on each computer by kind, ask the AI what any program is, stop it in one click.' },
+  { icon: LifeBuoy, title: 'Recovery when it’s too late', text: 'Clear steps to stop what started, remove it from startup and replace what it could have stolen.' },
+];
+
+function Security() {
   return (
-    <section className="py-20">
-      <div className="container-x">
-        <div className="glass grid gap-10 p-8 sm:p-12 lg:grid-cols-[1fr_1.4fr]">
+    <section id="security" className="relative scroll-mt-24 py-28">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <div className="pointer-events-none absolute left-1/2 top-20 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-rose-500/[0.07] blur-[120px]" />
+      <div className="container-x relative">
+        <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
           <div>
-            <p className="text-sm font-semibold text-emerald-400">Privacy first</p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Security software you can trust with your code</h2>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-3">
-            {points.map((p) => (
-              <div key={p.title}>
-                <p.icon className="h-5 w-5 text-emerald-400" />
-                <h3 className="mt-3 text-sm font-semibold text-white">{p.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{p.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Teams ---------------- */
-
-function Teams() {
-  const alerts = [
-    { who: 'Sara K.', what: 'Malicious code found', repo: 'web3-trading-bot', tone: 'rose', t: '2m' },
-    { who: 'Bilal A.', what: 'Push blocked', repo: 'payments-api', tone: 'rose', t: '1h' },
-    { who: 'James O.', what: 'Risky code found', repo: 'ui-kit-fork', tone: 'amber', t: '3h' },
-  ];
-  return (
-    <section id="teams" className="scroll-mt-20 py-24">
-      <div className="container-x grid items-center gap-14 lg:grid-cols-2">
-        <div>
-          <p className="text-sm font-semibold text-brand-400">For teams</p>
-          <h2 className="h2 mt-3">See every threat across your whole team</h2>
-          <p className="mt-4 text-lg leading-relaxed text-slate-400">
-            Onboarding new developers, hiring contractors or sending take-home tests? Give your security lead one dashboard for everyone’s machines.
-          </p>
-          <ul className="mt-8 space-y-4">
-            {[
-              ['Real-time alerts', 'In the dashboard and in Slack, Teams or Discord the moment someone meets malicious code.'],
-              ['Required protection', 'Choose protections that are switched on and locked on every employee’s computer.'],
-              ['Coverage at a glance', 'See which computers are fully protected and which need attention.'],
-              ['Transparent to employees', 'Admins see check results, never anyone’s code.'],
-            ].map(([t, d]) => (
-              <li key={t} className="flex gap-3">
-                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-500/20"><Check className="h-3 w-3 text-brand-300" /></span>
-                <span><span className="font-medium text-white">{t}.</span> <span className="text-slate-400">{d}</span></span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Dashboard preview */}
-        <div className="relative">
-          <div className="pointer-events-none absolute -inset-10 rounded-full bg-violet-600/15 blur-3xl" />
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white text-slate-900 shadow-2xl shadow-black/40">
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
-              <div className="flex items-center gap-2 text-sm font-semibold"><Users className="h-4 w-4 text-brand-600" />Acme Engineering</div>
-              <span className="rounded-full bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-600 ring-1 ring-rose-600/20">3 new alerts</span>
-            </div>
-            <div className="grid grid-cols-3 gap-3 border-b border-slate-200 p-5">
-              {[['Employees', '24 / 25'], ['Protected', '96%'], ['Threats, 30d', '7']].map(([l, v]) => (
-                <div key={l} className="rounded-xl border border-slate-200 p-3">
-                  <p className="text-[11px] text-slate-500">{l}</p>
-                  <p className="mt-1 text-lg font-semibold tabular-nums">{v}</p>
+            <p className="eyebrow border-rose-400/30 bg-rose-500/10 text-rose-200"><ShieldCheck className="h-3.5 w-3.5" />Security built in</p>
+            <h2 className="h2 mt-4">And it keeps every computer safe</h2>
+            <p className="mt-4 text-lg leading-relaxed text-slate-400">
+              Fake job tests and poisoned repos run malware the moment you install or open them. RepoSentry checks every repo first, watches your GitHub, and shows you everything on one Security page.
+            </p>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2">
+              {GUARDS.map((g) => (
+                <div key={g.title}>
+                  <g.icon className="h-5 w-5 text-rose-300" />
+                  <h3 className="mt-3 font-semibold text-white">{g.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{g.text}</p>
                 </div>
               ))}
             </div>
-            <ul className="divide-y divide-slate-100">
-              {alerts.map((a) => (
-                <li key={a.repo} className="flex items-center gap-3 px-5 py-3.5">
-                  <span className={`grid h-8 w-8 place-items-center rounded-lg ${a.tone === 'rose' ? 'bg-rose-100 text-rose-600' : 'bg-amber-100 text-amber-600'}`}><ShieldCheck className="h-4 w-4" /></span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium">{a.who} <span className="font-normal text-slate-500">in</span> <span className="font-mono text-xs">{a.repo}</span></p>
-                    <p className={`text-xs ${a.tone === 'rose' ? 'text-rose-600' : 'text-amber-600'}`}>{a.what}</p>
-                  </div>
-                  <span className="text-xs text-slate-400">{a.t}</span>
-                </li>
-              ))}
-            </ul>
           </div>
-          <p className="relative mt-3 text-center text-xs text-slate-600">Illustrative preview of the company dashboard</p>
+          <div className="relative">
+            <AppWindow><SecurityMock /></AppWindow>
+            <CloneCheck className="relative z-10 -mt-6 ml-auto mr-[-12px] hidden sm:block" />
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-/* ---------------- Pricing ---------------- */
+/* ---------------- Notes, free check, privacy ---------------- */
 
-function Pricing() {
-  const plans = [
-    {
-      name: 'Individual',
-      price: '$5',
-      per: '/ month',
-      note: '7 days free · cancel any time',
-      text: 'For developers who clone code from strangers.',
-      cta: 'Start 7-day free trial',
-      href: SIGNUP.individual,
-      features: ['Up to 2 computers', '100 AI checks a month', 'Live check on every clone', 'One-click cleanup of malicious code', 'Secret and push guards', 'System check for unwanted programs', 'GitHub Watch: alerts on force-pushes and malware, one-click restore', 'Recovery steps if you ran something'],
-    },
-    {
-      name: 'Team',
-      price: '$1',
-      per: '/ computer / month',
-      note: '10 computers = $10 · 7 days free',
-      text: 'For companies onboarding and hiring developers.',
-      cta: 'Start for your team',
-      href: SIGNUP.team,
-      highlight: true,
-      features: ['Everything in Individual', '50 AI checks per computer, shared by the team', 'Company dashboard and billing', 'Alerts, including cleanups', 'Git activity: who cloned and pushed what', 'Block pushes outside the company', 'Freeze or block any repo', 'Weekly security email', 'Slack, Teams and Discord', 'Required protection policies'],
-    },
-    {
-      name: 'Enterprise',
-      price: 'Custom',
-      per: '',
-      note: '500+ computers',
-      text: 'For large teams with security and compliance needs.',
-      cta: 'Contact sales',
-      href: `mailto:${CONTACT_EMAIL}?subject=RepoSentry%20Enterprise`,
-      features: ['Everything in Team', 'Volume pricing', 'Onboarding support', 'Priority threat review', 'Invoice billing'],
-    },
+function More() {
+  return (
+    <section className="py-24">
+      <div className="container-x grid gap-5 lg:grid-cols-3">
+        <div className="glass-strong overflow-hidden lg:col-span-2">
+          <div className="p-8 pb-0">
+            <p className="text-sm font-medium text-amber-300">Notes</p>
+            <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white">Your own notes, right beside the work</h3>
+            <p className="mt-2 max-w-lg text-slate-400">Folders, checklists, tables and pictures. Lock a note and it’s encrypted on your computer before it’s saved.</p>
+          </div>
+          <div className="mt-6 px-8"><AppWindow className="rounded-b-none border-b-0"><NotesMock /></AppWindow></div>
+        </div>
+        <div className="grid gap-5">
+          <a href="/scan" className="glass group p-7 transition hover:border-white/20">
+            <Eye className="h-5 w-5 text-sky-300" />
+            <h3 className="mt-3 font-semibold text-white">Free GitHub check</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-400">Paste any public repo link and see if it hides malware, before you clone it.</p>
+            <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-white">Check a repo <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" /></span>
+          </a>
+          <div className="glass p-7">
+            <Lock className="h-5 w-5 text-emerald-300" />
+            <h3 className="mt-3 font-semibold text-white">Your code stays yours</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-400">Repos are scanned on your computer. Only the few suspicious lines are sent for an AI verdict, never your codebase. Companies see results, never code.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Steps ---------------- */
+
+function Steps() {
+  const steps = [
+    { icon: DownloadIcon, title: 'Download the app', text: 'Install RepoSentry and start your free trial right in the app: your company, how many people, and your card.' },
+    { icon: Users, title: 'Bring in your team', text: 'Add your team members and your clients. Each one signs in on their own computer and is protected straight away.' },
+    { icon: FolderGit2, title: 'Link your projects', text: 'Create a product, link its GitHub repos and write the first tickets with AI. The AI checks start the same day.' },
   ];
   return (
-    <section id="pricing" className="scroll-mt-20 py-24">
+    <section id="how" className="scroll-mt-24 py-24">
       <div className="container-x">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold text-brand-400">Pricing</p>
-          <h2 className="h2 mt-3">Cheaper than one stolen key</h2>
-          <p className="mt-4 text-lg text-slate-400">Simple plans. Cancel any time.</p>
+          <p className="eyebrow">Getting started</p>
+          <h2 className="h2 mt-4">Up and running in ten minutes</h2>
         </div>
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
-          {plans.map((p) => (
-            <div key={p.name} className={`relative flex flex-col rounded-2xl p-7 ${p.highlight ? 'border border-brand-400/40 bg-gradient-to-b from-brand-600/20 to-white/[0.02] shadow-2xl shadow-brand-600/20' : 'glass'}`}>
-              {p.highlight && <span className="absolute -top-3 left-7 rounded-full bg-brand-500 px-3 py-1 text-xs font-semibold text-white">Most popular</span>}
-              <h3 className="text-lg font-semibold text-white">{p.name}</h3>
-              <p className="mt-1 text-sm text-slate-400">{p.text}</p>
-              <p className="mt-6 flex items-baseline gap-1.5">
-                <span className="text-4xl font-semibold tracking-tight text-white">{p.price}</span>
-                <span className="text-sm text-slate-400">{p.per}</span>
-              </p>
-              <p className="mt-1 text-xs text-slate-500">{p.note}</p>
-              <a href={p.href} className={`mt-7 ${p.highlight ? 'btn-primary' : 'btn-ghost'}`}>{p.cta}</a>
-              <ul className="mt-7 space-y-3 text-sm">
-                {p.features.map((f) => <li key={f} className="flex gap-2.5 text-slate-300"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" />{f}</li>)}
-              </ul>
-            </div>
+        <ol className="mt-14 grid gap-5 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <li key={s.title} className="glass relative p-7">
+              <span className="absolute right-6 top-6 text-5xl font-semibold tracking-tight text-white/[0.06]">{i + 1}</span>
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-500/15"><s.icon className="h-5 w-5 text-indigo-300" /></span>
+              <h3 className="mt-5 font-semibold text-white">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-400">{s.text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
@@ -350,20 +284,21 @@ function Pricing() {
 
 function Faq() {
   const qs = [
+    ['How do I buy RepoSentry?', `Download the app and choose “Start a ${PLAN.trialDays}-day free trial”. Enter your company, how many people are on your team and your card. Nothing is charged for ${PLAN.trialDays} days.`],
+    ['What does it cost?', `$${PLAN.baseDollars} a month covers ${PLAN.baseSeats} people: you and ${PLAN.baseSeats - 1} teammates. Each extra person is $${PLAN.seatDollars} a month. Clients are free. Cancel any time.`],
     ['Does RepoSentry upload my code?', 'No. Repos are scanned on your computer. Only the few lines that look suspicious are sent for an AI verdict, never the whole project.'],
-    ['Will it slow down git or npm?', 'Local checks take a few seconds and run in the background. You only see RepoSentry when something looks dangerous.'],
-    ['Does it change or delete my code?', 'Never on its own. It blocks and explains. If you choose “Clean up”, it removes only the malicious parts, backs up every file first, and scans again.'],
-    ['What happens when AI checks run out?', 'You stay protected. Repos are still checked with local rules and the threat network; only the AI explanation pauses until next month. Teams can add computers any time.'],
-    ['What do I need to install?', 'Just the app. On Windows, Git must be installed (git-scm.com). Windows 10/11 already includes everything else.'],
-    ['How do I sign in after buying?', 'Create your account (Google or email), start your 7-day free trial, then download the app and choose “Sign in with browser”. Protection turns on automatically.'],
-    ['Can my company see my code?', 'No. On team plans, admins see check results, alerts, repo and branch names and commit titles, never the contents of your code. The app shows each employee exactly what is shared.'],
+    ['Can my company see my code?', 'No. Owners see check results, alerts, repo and branch names and, if the company turns it on, commit titles. Never the contents of your code. The app shows each person exactly what is shared.'],
+    ['What do clients see?', 'Their own project’s board, its phase and its milestones, and the chats and meetings they’re part of. The owner chooses whether clients can see the rest of the team.'],
+    ['Are calls recorded?', 'No. Calls run on RepoSentry’s own call server and are not recorded.'],
+    ['What happens when AI checks run out?', `You stay protected: repos are still checked with local rules. Only AI explanations pause until next month, or you can add ${PLAN.aiPack.checks} more for $${PLAN.aiPack.dollars}.`],
+    ['Which computers does it run on?', 'Windows 10 and 11 today, with Git installed. The Mac app is coming soon.'],
   ];
   return (
-    <section id="faq" className="scroll-mt-20 py-24">
+    <section id="faq" className="scroll-mt-24 py-24">
       <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.6fr]">
         <div>
-          <p className="text-sm font-semibold text-brand-400">FAQ</p>
-          <h2 className="h2 mt-3">Questions, answered</h2>
+          <p className="eyebrow">FAQ</p>
+          <h2 className="h2 mt-4">Questions, answered</h2>
           <p className="mt-4 text-slate-400">Something else? <a className="text-white underline-offset-4 hover:underline" href={`mailto:${CONTACT_EMAIL}`}>Email us</a>.</p>
         </div>
         <div className="divide-y divide-white/[0.07] border-y border-white/[0.07]">
@@ -382,19 +317,25 @@ function Faq() {
   );
 }
 
-/* ---------------- Final CTA / download ---------------- */
+/* ---------------- Final call to action ---------------- */
 
 function FinalCta() {
   return (
-    <section id="download" className="relative scroll-mt-20 py-28">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[500px] bg-[radial-gradient(ellipse_at_bottom,rgba(99,102,241,0.25),transparent_70%)]" />
-      <div className="container-x relative">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="h2 sm:text-5xl">Clone anything. <span className="gradient-text">Run nothing bad.</span></h2>
-          <p className="mt-5 text-lg text-slate-400">Download RepoSentry and sign in with the account from your purchase email.</p>
+    <section className="pb-28 pt-8">
+      <div className="container-x">
+        <div className="glass-strong relative overflow-hidden px-6 py-16 text-center sm:px-16">
+          <div className="aurora pointer-events-none absolute inset-0 opacity-70" />
+          <div className="relative">
+            <h2 className="mx-auto max-w-2xl text-balance text-3xl font-semibold tracking-tight text-white sm:text-5xl">Your team, your clients and your code. In one safe place.</h2>
+            <p className="mx-auto mt-5 max-w-xl text-lg text-slate-400">Try everything free for {PLAN.trialDays} days. ${PLAN.baseDollars} a month after that for {PLAN.baseSeats} people.</p>
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
+              <a href={START_URL} className="btn-primary"><DownloadIcon className="h-4 w-4" />Download RepoSentry</a>
+              <a href="#pricing" className="btn-ghost">See pricing</a>
+            </div>
+          </div>
         </div>
-        <div className="mx-auto mt-12 max-w-4xl"><DownloadPanel /></div>
       </div>
     </section>
   );
 }
+

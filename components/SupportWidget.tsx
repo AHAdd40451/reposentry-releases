@@ -1,7 +1,7 @@
 'use client';
 // Shared by the website and the dashboard (keep both copies identical).
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Loader2, MessageCircle, Send, ShieldCheck, X } from 'lucide-react';
+import { Loader2, MessageCircle, Send, X } from 'lucide-react';
 
 type Msg = { id: string; sender: 'user' | 'staff' | 'system'; body: string; createdAt: string };
 type Thread = { id: string; name: string; status: 'OPEN' | 'CLOSED'; staffJoinedAt: string | null; staffName: string | null; messages: Msg[] };
@@ -124,7 +124,7 @@ export function SupportWidget({ api, storageKey, authToken, signedInAs, dark }: 
       {open && (
         <div role="dialog" aria-label="Support chat" className={`fixed bottom-24 right-4 z-[60] flex h-[min(560px,calc(100vh-8rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border shadow-2xl ${panel}`}>
           <div className="flex items-center gap-3 bg-gradient-to-r from-brand-600 to-violet-600 px-4 py-3.5 text-white">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15"><ShieldCheck className="h-5 w-5" /></span>
+            <img src="/brand/reposentry-icon.svg" alt="" className="h-9 w-9 rounded-xl ring-1 ring-white/20" />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold">RepoSentry support</p>
               <p className="flex items-center gap-1.5 text-xs text-white/80">

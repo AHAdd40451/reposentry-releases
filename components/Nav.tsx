@@ -15,8 +15,7 @@ export function Logo() {
   return (
     <a href="/" className="flex items-center gap-2.5" aria-label="RepoSentry home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/icon.svg" alt="" className="h-8 w-8" />
-      <span className="text-[15px] font-semibold tracking-tight text-white">RepoSentry</span>
+      <img src="/brand/reposentry-logo-white.svg" alt="RepoSentry" className="h-7 w-auto" />
     </a>
   );
 }

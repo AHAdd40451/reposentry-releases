@@ -42,7 +42,7 @@ export function AppHeader({ active }: { active: string }) {
   return (
     <div className="border-b border-white/[0.06] px-4 pb-3 pt-3">
       <div className="flex items-center gap-2.5">
-        <span className="grid h-7 w-7 place-items-center rounded-lg bg-white text-[#0b0e16]"><ShieldCheck className="h-3.5 w-3.5" /></span>
+        <img src="/brand/reposentry-icon.svg" alt="" className="h-7 w-7 rounded-lg ring-1 ring-white/10" />
         <span className="leading-tight"><span className="block text-[12px] font-semibold text-white">RepoSentry</span><span className="block text-[10px] text-slate-500">Acme Studio</span></span>
         <span className="ml-auto grid h-7 w-7 place-items-center rounded-full border border-white/10 text-slate-400"><Bell className="h-3.5 w-3.5" /></span>
         <span className="flex items-center gap-1.5 rounded-full border border-white/10 py-0.5 pl-0.5 pr-2.5 text-[10px] text-slate-300"><Face n="A" />Acme admin</span>

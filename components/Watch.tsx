@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Check, Copy, Eye, Loader2, Lock, Maximize, MessageSquare, Minimize, Pause, Play, Send, User, Video, VideoOff, Volume2, VolumeX } from 'lucide-react';
+import { ArrowRight, ArrowUp, Check, Copy, Eye, ListVideo, Loader2, Lock, Sparkles, Maximize, MessageSquare, Minimize, Pause, Play, Send, User, Video, VideoOff, Volume2, VolumeX } from 'lucide-react';
 import { API_URL } from '@/lib/config';
 import { Logo } from '@/components/Nav';
 
@@ -12,6 +12,13 @@ type Data = {
   author: { name: string; avatarUrl: string | null }; company: string;
   src: string | null; camSrc: string | null; poster: string | null;
   comments: Comment[]; reactions: Reaction[];
+  ai?: Ai | null;
+};
+type Ai = {
+  status: 'working' | 'ready' | 'failed';
+  notes: { summary: string; keyPoints: string[]; decisions: string[]; actionItems: { task: string; owner: string; due: string }[]; topics: { title: string; startSec: number }[] } | null;
+  transcript: { s: number; e: number; text: string }[];
+  canAsk: boolean;
 };
 type Load = { kind: 'loading' } | { kind: 'missing' } | { kind: 'password'; wrong: boolean } | { kind: 'error'; message: string } | { kind: 'ok'; data: Data };
 
@@ -408,6 +415,7 @@ function Player({ data, slug, headers, onComment }: { data: Data; slug: string; 
         )}
 
         {data.description && <Description text={data.description} />}
+        {data.ai?.notes && <AiNotes ai={data.ai} slug={slug} headers={headers} time={time} seek={(t) => { seek(t); main.current?.play().catch(() => {}); }} />}
       </div>
 
       <Comments data={data} slug={slug} headers={headers} time={time} seek={(t) => { seek(t); main.current?.play().catch(() => {}); }} onComment={onComment} />
@@ -545,5 +553,82 @@ function Comments({ data, slug, headers, time, seek, onComment }: { data: Data; 
         </div>
       </form>
     </aside>
+  );
+}
+
+/** The AI's notes on the video: a summary, chapters you can jump to, the transcript, and questions about it. */
+function AiNotes({ ai, slug, headers, time, seek }: { ai: Ai; slug: string; headers: HeadersInit; time: number; seek: (t: number) => void }) {
+  const n = ai.notes!;
+  const [tab, setTab] = useState<'summary' | 'transcript'>('summary');
+  const [q, setQ] = useState('');
+  const [qa, setQa] = useState<{ q: string; a: string | null }[]>([]);
+  const ask = async () => {
+    const question = q.trim();
+    if (!question) return;
+    setQ('');
+    setQa((x) => [...x, { q: question, a: null }]);
+    const r = await fetch(`${API_URL}/public/videos/${slug}/ask`, { method: 'POST', headers: { ...headers, 'content-type': 'application/json' }, body: JSON.stringify({ question }) }).catch(() => null);
+    const d = r ? await r.json().catch(() => null) : null;
+    const answer = r?.ok ? String(d?.answer ?? '') : r?.status === 429 ? 'Too many questions at once. Wait a minute and ask again.' : 'The question couldn’t be answered right now. Try again.';
+    setQa((x) => x.map((it, i) => (i === x.length - 1 ? { ...it, a: answer } : it)));
+  };
+  return (
+    <section className="glass mt-5 overflow-hidden">
+      <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-3">
+        <Sparkles className="h-4 w-4 text-brand-300" />
+        <h2 className="flex-1 text-sm font-semibold text-white">AI notes</h2>
+        {(['summary', 'transcript'] as const).map((t) => (
+          <button key={t} onClick={() => setTab(t)} className={`rounded-md px-2.5 py-1 text-xs font-medium ${tab === t ? 'bg-white/10 text-white' : 'text-slate-400 hover:text-white'}`}>{t === 'summary' ? 'Summary' : 'Transcript'}</button>
+        ))}
+      </div>
+      <div className="max-h-[420px] space-y-4 overflow-y-auto px-4 py-4 text-sm">
+        {tab === 'summary' ? (
+          <>
+            {n.summary && <p className="leading-relaxed text-slate-200">{n.summary}</p>}
+            {!!n.topics.length && (
+              <div>
+                <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500"><ListVideo className="h-3.5 w-3.5" />Chapters</p>
+                <ul className="grid gap-0.5 sm:grid-cols-2">
+                  {n.topics.map((t, i) => {
+                    const on = time >= t.startSec && (i === n.topics.length - 1 || time < n.topics[i + 1].startSec);
+                    return <li key={i}><button onClick={() => seek(t.startSec)} className={`flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition ${on ? 'bg-brand-500/15 text-white' : 'text-slate-300 hover:bg-white/[0.05]'}`}><span className="font-mono text-xs text-brand-300">{clock(t.startSec)}</span>{t.title}</button></li>;
+                  })}
+                </ul>
+              </div>
+            )}
+            {!!n.keyPoints.length && (
+              <ul className="space-y-1 text-slate-300">{n.keyPoints.map((x, i) => <li key={i} className="flex gap-2"><span className="text-slate-600">•</span>{x}</li>)}</ul>
+            )}
+            {!!n.actionItems.length && (
+              <div>
+                <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">To do</p>
+                <ul className="space-y-1 text-slate-300">{n.actionItems.map((a, i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /><span>{a.task}{a.owner && <span className="text-slate-500"> · {a.owner}</span>}</span></li>)}</ul>
+              </div>
+            )}
+            {qa.map((x, i) => (
+              <div key={i} className="rounded-xl border border-brand-400/20 bg-brand-500/[0.08] p-3">
+                <p className="text-xs font-medium text-brand-300">{x.q}</p>
+                {x.a === null ? <Loader2 className="mt-2 h-4 w-4 animate-spin text-slate-400" /> : <p className="mt-1 whitespace-pre-wrap text-slate-200">{x.a}</p>}
+              </div>
+            ))}
+          </>
+        ) : (
+          <ul className="space-y-0.5">
+            {ai.transcript.map((l, i) => (
+              <li key={i}><button onClick={() => seek(l.s)} className={`flex w-full gap-2.5 rounded-lg px-2 py-1.5 text-left transition ${time >= l.s && time < l.e ? 'bg-brand-500/15 text-white' : 'text-slate-300 hover:bg-white/[0.05]'}`}><span className="shrink-0 pt-0.5 font-mono text-xs text-brand-300">{clock(l.s)}</span><span className="leading-relaxed">{l.text}</span></button></li>
+            ))}
+          </ul>
+        )}
+      </div>
+      {ai.canAsk && (
+        <form className="border-t border-white/[0.06] p-3" onSubmit={(e) => { e.preventDefault(); void ask(); }}>
+          <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-black/30 px-2 py-1.5 focus-within:border-brand-400/60">
+            <Sparkles className="h-4 w-4 shrink-0 text-brand-300" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={1000} placeholder="Ask anything about this video…" className="min-w-0 flex-1 bg-transparent px-1 py-1 text-sm text-white outline-none placeholder:text-slate-500" />
+            <button type="submit" disabled={!q.trim()} aria-label="Ask" className="grid h-7 w-7 place-items-center rounded-lg bg-white text-black disabled:opacity-40"><ArrowUp className="h-4 w-4" /></button>
+          </div>
+        </form>
+      )}
+    </section>
   );
 }

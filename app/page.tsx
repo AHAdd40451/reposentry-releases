@@ -1,6 +1,6 @@
 import {
   ArrowRight, Bot, CalendarClock, Check, Cpu, Download as DownloadIcon, Eye, FolderGit2, Github, KanbanSquare, KeyRound, LifeBuoy, Lock,
-  MessagesSquare, Milestone, NotebookPen, PackageX, ScanSearch, ShieldCheck, Sparkles, Users, Video,
+  MessagesSquare, Milestone, NotebookPen, PackageX, ScanSearch, ShieldCheck, Sparkles, Users, Video, Clapperboard, Landmark,
 } from 'lucide-react';
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
@@ -8,7 +8,7 @@ import { Pricing } from '@/components/Pricing';
 import { DownloadCount } from '@/components/Download';
 import {
   AiCheckCard, AiWriteCard, AppHeader, AppWindow, BoardMock, CallMock, ChatMock, CloneCheck, MilestoneMock, NotesMock, OverviewMock,
-  ProtectionMock, SecurityMock,
+  ProtectionMock, SecurityMock, VideoMock, FinanceMock, TeamsMock,
 } from '@/components/Mockups';
 import { CONTACT_EMAIL, PLAN, START_URL } from '@/lib/config';
 
@@ -80,6 +80,9 @@ const PARTS = [
   { icon: Video, label: 'Calls' },
   { icon: CalendarClock, label: 'Meetings' },
   { icon: Milestone, label: 'Milestones' },
+  { icon: Clapperboard, label: 'Videos' },
+  { icon: Landmark, label: 'Finance and invoices' },
+  { icon: Users, label: 'Teams' },
   { icon: NotebookPen, label: 'Notes' },
   { icon: ShieldCheck, label: 'Security' },
 ];
@@ -136,7 +139,7 @@ function Tour() {
             kicker="Chat, calls and meetings"
             title="Talk where the work is"
             text="A chat for every project, direct messages and groups. HD calls with screen sharing start from any chat. Schedule meetings, repeat them every day, and let people in from a waiting room."
-            points={['Replies, reactions, files and read receipts', 'Calls with video, screen share and in-call chat', 'Daily standups and meetings with a waiting room', 'Warns before anyone pastes a key or password']}
+            points={['Replies, reactions, files and read receipts', 'See who’s online, or when they were last seen; block anyone', 'Calls with video, screen share and in-call chat', 'Daily standups and meetings with a waiting room']}
             picture={
               <div className="relative">
                 <AppWindow><ChatMock /></AppWindow>
@@ -151,6 +154,28 @@ function Tour() {
             text="Clients get the app for free. They see their project’s board, the phase it’s in and its milestones, and they chat and meet with you. You choose whether they see your team."
             points={['Upwork-style milestones with price and due date', 'Submit work; the client approves or asks for changes', 'Read-only board of the client’s own project', 'Client accounts never use a paid seat']}
             picture={<AppWindow><MilestoneMock /></AppWindow>}
+          />
+          <Row
+            kicker="Videos"
+            title="Record it once. Share a link anyone can watch."
+            text="Record your screen, your camera or both, right from the app. The link is ready the moment you stop, plays in any browser, and people comment and react at the exact moment they mean."
+            points={['Screen and camera bubble, at your screen’s full sharpness', 'Trim the start and end, or cut parts out of the middle', 'Comments and reactions pinned to moments, with a password if you want', 'Watch in the app or in any browser; you get a note for every comment']}
+            picture={<AppWindow title="Checkout walkthrough"><VideoMock /></AppWindow>}
+          />
+          <Row
+            flip
+            kicker="Finance and invoices"
+            title="Bill clients and see what came in"
+            text="Write an invoice from one sentence and the AI fills it in. Send it with a milestone; the client opens the PDF, pays with your link and marks it paid. Revenue over any dates, as a PDF too."
+            points={['Invoices from a sentence, or by hand, each with its own PDF', 'Sent with the milestone’s work; clients pay and mark it paid', 'Revenue by month and by client, for any dates', 'Overdue and waiting at a glance']}
+            picture={<AppWindow><FinanceMock /></AppWindow>}
+          />
+          <Row
+            kicker="Teams and roles"
+            title="Teams with their own lead"
+            text="Group people into teams with a team lead. Give a project to a team and everyone on it gets the board, the tickets and the chat. Owners, team leads, members and clients each see what fits their role, with a short guide the first time."
+            points={['Teams with one or more leads, made in seconds', 'Projects follow the team as people join or leave', 'Team leads run the day to day; owners keep billing and roles', 'A getting-started guide for every role']}
+            picture={<AppWindow><TeamsMock /></AppWindow>}
           />
         </div>
       </div>

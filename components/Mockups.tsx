@@ -1,7 +1,7 @@
 import {
   Activity, AlertTriangle, Bell, Bot, CalendarClock, Check, ChevronRight, FileText, KanbanSquare, KeyRound, Lock,
   MessagesSquare, Mic, Milestone, MonitorUp, NotebookPen, PackageX, Paperclip, PhoneOff, Pin, Plus, ScanSearch, Search, Send,
-  ShieldAlert, ShieldCheck, Smile, Sparkles, Upload, Undo2, Video,
+  ShieldAlert, ShieldCheck, Smile, Sparkles, Upload, Undo2, Video, Users, Landmark, Clapperboard, Crown, Scissors, Play, Download, Eye, Circle,
 } from 'lucide-react';
 
 /* Pictures of the app, drawn with the same layout as the real thing so they stay sharp at any size. */
@@ -29,10 +29,13 @@ export function AppWindow({ children, title = 'RepoSentry', className = '' }: { 
 
 const TABS = [
   { id: 'activity', label: 'Activity', icon: Activity },
+  { id: 'people', label: 'People', icon: Users },
+  { id: 'finance', label: 'Finance', icon: Landmark },
   { id: 'board', label: 'Board', icon: KanbanSquare },
   { id: 'milestones', label: 'Milestones', icon: Milestone },
   { id: 'chat', label: 'Chat', icon: MessagesSquare },
   { id: 'meetings', label: 'Meetings', icon: CalendarClock },
+  { id: 'videos', label: 'Videos', icon: Clapperboard },
   { id: 'notes', label: 'Notes', icon: NotebookPen },
   { id: 'security', label: 'Security', icon: ShieldCheck },
 ];
@@ -396,3 +399,91 @@ export function CloneCheck({ className = '' }: { className?: string }) {
   );
 }
 
+
+/* ---------- Videos ---------- */
+
+/** A recorded video playing: the screen, the camera bubble, comments pinned to moments, and the trim bar. */
+export function VideoMock() {
+  return (
+    <div className="grid gap-3 p-4 sm:grid-cols-[1fr_150px]">
+      <div>
+        <div className="relative aspect-video overflow-hidden rounded-xl bg-gradient-to-br from-indigo-500/30 via-[#111827] to-sky-500/20 ring-1 ring-white/10">
+          <div className="absolute inset-x-4 top-4 space-y-1.5">
+            <div className="h-2 w-2/3 rounded bg-white/25" /><div className="h-2 w-1/2 rounded bg-white/15" /><div className="h-16 rounded-lg bg-white/[0.06]" />
+          </div>
+          <span className="absolute bottom-10 left-3 grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-rose-400 to-amber-300 text-[13px] font-bold text-white ring-2 ring-white/40">A</span>
+          <span className="absolute right-6 top-8 text-lg">🔥</span>
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 pb-2 pt-6">
+            <div className="relative h-1 rounded-full bg-white/25"><div className="h-full w-[42%] rounded-full bg-sky-400" /><span className="absolute left-[30%] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-amber-300" /><span className="absolute left-[64%] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-amber-300" /></div>
+            <div className="mt-1.5 flex items-center gap-2 text-white"><Play className="h-3 w-3 fill-current" /><span className="font-mono text-[9px] text-white/80">1:12 / 2:48</span><span className="ml-auto text-[9px]">1.5×</span></div>
+          </div>
+        </div>
+        <div className="mt-2 flex items-center gap-1.5">
+          <span className="flex h-6 flex-1 overflow-hidden rounded-md ring-1 ring-amber-400/70"><span className="w-[38%] bg-sky-500/35" /><span className="w-[14%] bg-[repeating-linear-gradient(45deg,rgba(239,68,68,.45)_0,rgba(239,68,68,.45)_4px,transparent_4px,transparent_8px)]" /><span className="flex-1 bg-sky-500/35" /></span>
+          <span className="inline-flex items-center gap-1 rounded-md border border-white/15 px-1.5 py-1 text-[9px] text-slate-200"><Scissors className="h-2.5 w-2.5" />Trim</span>
+        </div>
+      </div>
+      <div className="space-y-1.5">
+        <p className="flex items-center gap-1 text-[10px] font-semibold text-white"><MessagesSquare className="h-3 w-3" />Comments</p>
+        {[['Sam', '0:52', 'Can we make this button bigger?'], ['Nora', '1:47', 'Love the new flow 👏']].map(([n, t, c]) => (
+          <div key={t} className="rounded-lg bg-white/[0.04] px-2 py-1.5 text-[9.5px] text-slate-300"><span className="font-semibold text-white">{n}</span> <span className="rounded bg-sky-500/20 px-1 font-mono text-[8.5px] text-sky-200">{t}</span><p className="mt-0.5 leading-snug">{c}</p></div>
+        ))}
+        <div className="flex items-center gap-1 text-[9px] text-slate-500"><Eye className="h-3 w-3" />24 views</div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Finance ---------- */
+
+/** Revenue at a glance and an invoice written from one sentence. */
+export function FinanceMock() {
+  return (
+    <div className="p-4">
+      <div className="grid grid-cols-3 gap-1.5">
+        {[['Revenue', '$18,400', 'from-emerald-500/20 border-emerald-500/25'], ['Waiting', '$3,200', 'from-amber-500/20 border-amber-500/25'], ['Overdue', '$450', 'from-rose-500/20 border-rose-500/25']].map(([l, v, c]) => (
+          <div key={l} className={`rounded-xl border bg-gradient-to-br to-transparent px-2.5 py-2 ${c}`}><p className="text-[9px] text-slate-400">{l}</p><p className="text-[15px] font-semibold text-white">{v}</p></div>
+        ))}
+      </div>
+      <div className="mt-3 flex items-end gap-1.5 rounded-xl border border-white/[0.07] bg-white/[0.02] px-3 pb-2 pt-3">
+        {[40, 55, 35, 70, 62, 88].map((h, i) => <span key={i} className="flex-1 rounded-t bg-emerald-400/60" style={{ height: `${h * 0.5}px` }} />)}
+      </div>
+      <div className="mt-3 rounded-xl border border-indigo-400/25 bg-indigo-500/[0.06] p-2.5">
+        <p className="flex items-center gap-1 text-[9.5px] text-indigo-200"><Sparkles className="h-3 w-3" />“Invoice Northwind for checkout $3,000, due in 2 weeks”</p>
+        <div className="mt-2 flex items-center gap-2 rounded-lg bg-white/[0.04] px-2.5 py-1.5">
+          <FileText className="h-3.5 w-3.5 text-slate-400" /><span className="text-[10.5px] font-medium text-white">INV-0042 · Checkout and payments</span>
+          <span className="ml-auto text-[10.5px] font-semibold text-white">$3,000</span>
+          <span className="rounded-full bg-amber-500/15 px-1.5 text-[9px] text-amber-300">Waiting</span>
+          <Download className="h-3 w-3 text-slate-400" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Teams ---------- */
+
+/** Teams with their lead, and a project given to a team. */
+export function TeamsMock() {
+  const teams = [
+    { n: 'Mobile', c: '#0ea5e9', lead: 'Sara', m: ['Ali', 'Omar', 'Nora'], p: ['Atlas App'] },
+    { n: 'Web', c: '#8b5cf6', lead: 'Bilal', m: ['Maya', 'Sam'], p: ['Shop site', 'Dashboard'] },
+  ];
+  return (
+    <div className="space-y-2 p-4">
+      {teams.map((t) => (
+        <div key={t.n} className="rounded-xl border px-3 py-2.5" style={{ borderColor: `${t.c}55`, background: `${t.c}12` }}>
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full" style={{ background: t.c, boxShadow: `0 0 8px ${t.c}` }} />
+            <span className="text-[12px] font-semibold text-white">{t.n}</span>
+            <span className="text-[9.5px] text-slate-400">· {t.m.length + 1} people</span>
+            <span className="ml-auto flex -space-x-1.5">{[t.lead, ...t.m].map((x) => <Face key={x} n={x} size="h-5 w-5 text-[8px] ring-2 ring-[#0b0e16]" />)}</span>
+          </div>
+          <p className="mt-1.5 flex items-center gap-1 text-[10px] text-slate-300"><Crown className="h-3 w-3 text-amber-400" />Team lead: <span className="font-medium text-white">{t.lead}</span><span className="text-slate-500"> · Members: {t.m.join(', ')}</span></p>
+          <p className="mt-1 flex flex-wrap gap-1">{t.p.map((x) => <span key={x} className="rounded-full bg-white/10 px-1.5 py-px text-[9px] text-slate-200">{x}</span>)}</p>
+        </div>
+      ))}
+      <p className="flex items-center gap-1.5 rounded-lg bg-white/[0.03] px-2.5 py-1.5 text-[9.5px] text-slate-400"><Circle className="h-2.5 w-2.5 fill-emerald-400 text-emerald-400" /><span>New project given to <span className="font-medium text-white">Mobile</span>: everyone on it can open it</span></p>
+    </div>
+  );
+}

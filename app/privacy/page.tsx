@@ -43,13 +43,67 @@ export default function PrivacyPage() {
               </ul>
               <h3>Team workspace</h3>
               <ul>
-                <li>The tickets, comments, files, chat messages, reactions, meetings, milestones and notes you create. Locked notes are encrypted on your computer before they are saved, so we cannot read them.</li>
-                <li>Calls run on our own call server. Audio, video and screens pass through it to reach the other people in the call; calls are not recorded.</li>
+                <li><strong>Chat and notes are end-to-end encrypted.</strong> We store them but cannot read them: see <a href="#e2e">What we can and can’t see</a>.</li>
+                <li>Tickets, comments, milestones, invoices, meetings and their files, which the company’s people (and, where the owner allows, its clients) work on together.</li>
+                <li>Calls run on our own call server. Audio, video and screens pass through it to reach the other people in the call. A call is recorded only when someone in it turns on AI notes or records it, and everyone in the call sees that it is.</li>
+                <li>Screen and camera recordings you save in Videos, with their comments, and the transcript and AI notes made from them.</li>
+                <li>Daily standup updates you write or speak, and what you ask the AI assistant.</li>
               </ul>
               <h3>Support and this website</h3>
               <ul>
                 <li>Messages you send to our support chat or by email.</li>
                 <li>This website uses no analytics, no advertising and no tracking cookies. We count how many times the app is downloaded without recording who downloaded it. Our servers keep short-lived logs, including IP addresses, to keep the service secure.</li>
+              </ul>
+            </>
+          ),
+        },
+        {
+          id: 'e2e', title: 'What we can and can’t see',
+          body: (
+            <>
+              <p>RepoSentry encrypts your chats and notes on your own computer before they are sent, with keys that never leave the computers of the people they belong to. Our servers store the result but have no key to open it.</p>
+              <table>
+                <thead><tr><th>We can’t read</th><th>We can read (to run the service)</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <ul>
+                        <li>Chat messages, in direct messages, groups and project chats</li>
+                        <li>Files and pictures sent in chat, including their names and types</li>
+                        <li>Notes: their titles, text, folder names and pictures</li>
+                        <li>Locked notes (also locked with your notes password)</li>
+                        <li>Your private key and recovery key</li>
+                      </ul>
+                    </td>
+                    <td>
+                      <ul>
+                        <li>Your account, company, people and roles</li>
+                        <li>Tickets, comments, milestones, invoices and their files</li>
+                        <li>Meetings, recordings in Videos, and AI notes from calls and videos</li>
+                        <li>Standup updates and questions to the AI assistant</li>
+                        <li>Computer checks, alerts and git activity described above</li>
+                      </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <h3>What our servers still know about chats and notes</h3>
+              <p>To deliver messages we see who is in each chat, who sent a message and when, its size, how many files it has, reactions, read receipts, and who was mentioned (so they can be notified, without the text). For notes we see how many you have, their sizes, dates, folders and whether they are pinned, locked or deleted.</p>
+              <h3>How the keys work</h3>
+              <ul>
+                <li>Each person has a key pair made on their computer. The private key stays in the computer’s keychain. A copy is stored on our servers locked with a <strong>recovery key</strong> that only you have, so you can open your chats and notes on a new computer.</li>
+                <li>Each chat has its own key, sent to each member locked to their key pair. When someone leaves a chat or the company, the next message makes a new key they don’t get.</li>
+                <li>Files in chat and pictures in notes are each encrypted with their own key before they are uploaded.</li>
+                <li>We use standard, well-reviewed methods: AES-256-GCM, P-256 elliptic-curve keys and HKDF, built into the operating system’s browser engine.</li>
+              </ul>
+              <h3>Limits you should know about</h3>
+              <ul>
+                <li><strong>We can’t recover your key.</strong> If you lose your recovery key and every computer you use, notes you wrote can’t be opened by anyone. Chats come back when a teammate’s app shares their keys again.</li>
+                <li><strong>Public keys pass through our servers.</strong> RepoSentry doesn’t yet show “safety numbers” to compare in person, so you are trusting us to hand out the right public keys.</li>
+                <li><strong>Your own computer can read them.</strong> The app keeps recent messages on your computer to open quickly, and anyone who can use your unlocked computer can see them.</li>
+                <li><strong>Things you choose to share leave the encryption.</strong> Turning a message into a ticket, speaking instead of typing (the recording is sent to be written out and is not kept), or copying text elsewhere sends that content to us like any other ticket or request.</li>
+                <li>Messages and notes saved before encryption arrived: notes are encrypted by the app the next time you open Notes. Chat messages sent before then stay as they were stored. Pictures added to notes before then are not re-encrypted.</li>
+                <li>Older versions of the app can’t read encrypted chats until they update.</li>
               </ul>
             </>
           ),
@@ -73,7 +127,8 @@ export default function PrivacyPage() {
           id: 'ai', title: 'AI checks',
           body: (
             <>
-              <p>Some features use AI models from outside providers: the verdict on suspicious code, writing tickets from notes and screenshots, checking tickets against pushed code, summaries, and explaining running programs. Each request carries only what that check needs, such as a few lines of code, a ticket and the names of changed files, or a program’s name and location.</p>
+              <p>Some features use AI models: the verdict on suspicious code, writing tickets from screenshots, checking tickets against pushed code, summaries, and explaining running programs. Each request carries only what that check needs, such as a few lines of code, a ticket and the names of changed files, or a program’s name and location.</p>
+              <p><strong>AI notes, transcription and the assistant</strong> run on brainOS, our own AI platform. When someone turns on AI notes in a call, records a video, speaks instead of typing, gives a standup update, asks the assistant or drafts a client update, the audio or text needed for it is sent there. The assistant answers only from what the person asking is allowed to see, and it never sees chats or notes, which we can’t read.</p>
               <p>We use these providers’ business services, which process the data to give us an answer. We do not sell your data and we do not use your content to train AI models.</p>
             </>
           ),
@@ -89,6 +144,7 @@ export default function PrivacyPage() {
                   <tr><td>Amazon Web Services</td><td>Servers, database, file storage and the call server</td><td>Australia</td></tr>
                   <tr><td>Stripe</td><td>Payments and invoices</td><td>United States and EU</td></tr>
                   <tr><td>Namecheap (Private Email)</td><td>Sending service emails</td><td>United States</td></tr>
+                  <tr><td>brainOS (run by {COMPANY.name} on Amazon Web Services)</td><td>AI notes, transcription, standups and the assistant</td><td>Australia</td></tr>
                   <tr><td>Alibaba Cloud (Model Studio)</td><td>AI checks</td><td>Singapore</td></tr>
                   <tr><td>Anthropic</td><td>AI checks</td><td>United States</td></tr>
                   <tr><td>GitHub, Google</td><td>Only if you connect them or sign in with them</td><td>United States</td></tr>
@@ -108,6 +164,7 @@ export default function PrivacyPage() {
           body: (
             <ul>
               <li><strong>Account and workspace data:</strong> while the account is active. When an account or company is closed we delete it within 30 days, unless you ask us to export it first.</li>
+              <li><strong>Encryption keys:</strong> the locked copy of your key and your chats’ locked keys are deleted with your account. If you start fresh without your recovery key, the old copies are replaced.</li>
               <li><strong>Deleted notes:</strong> kept in Recently Deleted for 30 days so they can be restored, then removed.</li>
               <li><strong>Backups:</strong> rolling backups are kept for 14 days.</li>
               <li><strong>Billing records:</strong> six years, as UK tax law requires.</li>
@@ -119,9 +176,10 @@ export default function PrivacyPage() {
           id: 'security', title: 'How we protect it',
           body: (
             <ul>
+              <li>Chats and notes are end-to-end encrypted on your computer, so a break-in at our servers would not expose them (see <a href="#e2e">What we can and can’t see</a>).</li>
               <li>All traffic is encrypted in transit (HTTPS/TLS).</li>
-              <li>Files are kept in a private, encrypted storage bucket and opened only through short-lived signed links.</li>
-              <li>Passwords are stored as one-way hashes; locked notes are encrypted on your own computer.</li>
+              <li>Files are kept in a private storage bucket encrypted at rest (AES-256) and opened only through short-lived signed links.</li>
+              <li>Passwords are stored as one-way hashes. Sign-in tokens and encryption keys on your computer are kept in the operating system’s keychain.</li>
               <li>Each company’s data is kept apart from every other company’s, and access inside our team is limited to those who need it.</li>
             </ul>
           ),

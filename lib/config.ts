@@ -33,7 +33,7 @@ export const COMPANY = {
 export const CONTACT_EMAIL = 'reposentry@coderivals.ltd';
 
 /** When the legal pages last changed. */
-export const LEGAL_UPDATED = '6 December 2026';
+export const LEGAL_UPDATED = '7 December 2026';
 
 /** RepoSentry API (the free scanner, the download counter and the support chat use it). */
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.reposentry.coderivals.ltd';

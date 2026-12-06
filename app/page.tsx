@@ -11,6 +11,7 @@ import {
   ProtectionMock, SecurityMock, VideoMock, FinanceMock, TeamsMock,
 } from '@/components/Mockups';
 import { CONTACT_EMAIL, PLAN, START_URL } from '@/lib/config';
+import { AiNotesMock, Trust, TrustBadges } from '@/components/Trust';
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
       <main className="overflow-hidden">
         <Hero />
         <Strip />
+        <Trust />
         <Tour />
         <Security />
         <More />
@@ -41,13 +43,14 @@ function Hero() {
       <div className="grid-bg pointer-events-none absolute inset-0" />
       <div className="container-x relative">
         <div className="mx-auto max-w-3xl text-center">
-          <a href="#product" className="eyebrow animate-pop"><Sparkles className="h-3.5 w-3.5" />New: the workspace for software teams</a>
+          <a href="#product" className="eyebrow animate-pop"><Lock className="h-3.5 w-3.5" />New: end-to-end encrypted chat and notes</a>
           <h1 className="mt-6 animate-pop text-balance text-[42px] font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl" style={{ animationDelay: '60ms' }}>
             Run your software team in <span className="gradient-text">one secure app</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl animate-pop text-pretty text-lg leading-relaxed text-slate-400" style={{ animationDelay: '120ms' }}>
-            Tickets the AI writes and checks against real code. Chat, calls and meetings. A portal for your clients. And protection that stops malicious repos before they run.
+            Built in Rust, with chat and notes encrypted end to end. Tickets the AI writes and checks against real code, calls with AI notes, a portal for your clients, and protection that stops malicious repos before they run.
           </p>
+          <div className="animate-pop" style={{ animationDelay: '150ms' }}><TrustBadges /></div>
           <div className="mt-9 flex animate-pop flex-wrap items-center justify-center gap-3" style={{ animationDelay: '180ms' }}>
             <a href={START_URL} className="btn-primary">Start your {PLAN.trialDays}-day free trial <ArrowRight className="h-4 w-4" /></a>
             <a href="#product" className="btn-ghost">See the product</a>
@@ -83,7 +86,9 @@ const PARTS = [
   { icon: Clapperboard, label: 'Videos' },
   { icon: Landmark, label: 'Finance and invoices' },
   { icon: Users, label: 'Teams' },
+  { icon: Sparkles, label: 'AI notes and assistant' },
   { icon: NotebookPen, label: 'Notes' },
+  { icon: Lock, label: 'End-to-end encryption' },
   { icon: ShieldCheck, label: 'Security' },
 ];
 
@@ -137,9 +142,9 @@ function Tour() {
           />
           <Row
             kicker="Chat, calls and meetings"
-            title="Talk where the work is"
-            text="A chat for every project, direct messages and groups. HD calls with screen sharing start from any chat. Schedule meetings, repeat them every day, and let people in from a waiting room."
-            points={['Replies, reactions, files and read receipts', 'See who’s online, or when they were last seen; block anyone', 'Calls with video, screen share and in-call chat', 'Daily standups and meetings with a waiting room']}
+            title="Talk where the work is, privately"
+            text="A chat for every project, direct messages and groups, end-to-end encrypted so only the people in them can read them. HD calls with screen sharing start from any chat. Schedule meetings, repeat them every day, and let people in from a waiting room."
+            points={['End-to-end encrypted messages, files and pictures', 'Replies, reactions, files and read receipts', 'See who’s online, or when they were last seen; block anyone', 'Calls with video, screen share and in-call chat', 'Daily standups and meetings with a waiting room']}
             picture={
               <div className="relative">
                 <AppWindow><ChatMock /></AppWindow>
@@ -149,6 +154,13 @@ function Tour() {
           />
           <Row
             flip
+            kicker="AI on your team’s work"
+            title="Every call and video leaves notes behind"
+            text="Turn on AI notes in a call and get the summary, decisions and action items with owners when it ends. Videos get a transcript and chapters. Ask AI answers from what you’re allowed to see, and the standup writes itself."
+            points={['AI notes in calls: live notes, then a summary, decisions and a follow-up email', 'Videos get a transcript, chapters and answers to questions', 'Action items become tickets in one click', 'A spoken daily standup, and a weekly client update the AI drafts for you']}
+            picture={<AppWindow title="AI notes"><AiNotesMock /></AppWindow>}
+          />
+          <Row
             kicker="Clients"
             title="Bring your clients in. Keep your team’s work private."
             text="Clients get the app for free. They see their project’s board, the phase it’s in and its milestones, and they chat and meet with you. You choose whether they see your team."
@@ -156,6 +168,7 @@ function Tour() {
             picture={<AppWindow><MilestoneMock /></AppWindow>}
           />
           <Row
+            flip
             kicker="Videos"
             title="Record it once. Share a link anyone can watch."
             text="Record your screen, your camera or both, right from the app. The link is ready the moment you stop, plays in any browser, and people comment and react at the exact moment they mean."
@@ -163,7 +176,6 @@ function Tour() {
             picture={<AppWindow title="Checkout walkthrough"><VideoMock /></AppWindow>}
           />
           <Row
-            flip
             kicker="Finance and invoices"
             title="Bill clients and see what came in"
             text="Write an invoice from one sentence and the AI fills it in. Send it with a milestone; the client opens the PDF, pays with your link and marks it paid. Revenue over any dates, as a PDF too."
@@ -171,6 +183,7 @@ function Tour() {
             picture={<AppWindow><FinanceMock /></AppWindow>}
           />
           <Row
+            flip
             kicker="Teams and roles"
             title="Teams with their own lead"
             text="Group people into teams with a team lead. Give a project to a team and everyone on it gets the board, the tickets and the chat. Owners, team leads, members and clients each see what fits their role, with a short guide the first time."
@@ -253,7 +266,7 @@ function More() {
           <div className="p-8 pb-0">
             <p className="text-sm font-medium text-amber-300">Notes</p>
             <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white">Your own notes, right beside the work</h3>
-            <p className="mt-2 max-w-lg text-slate-400">Folders, checklists, tables and pictures. Lock a note and it’s encrypted on your computer before it’s saved.</p>
+            <p className="mt-2 max-w-lg text-slate-400">Folders, checklists, tables and pictures, end-to-end encrypted so only you can read them. Lock a note for a second password on top.</p>
           </div>
           <div className="mt-6 px-8"><AppWindow className="rounded-b-none border-b-0"><NotesMock /></AppWindow></div>
         </div>
@@ -314,7 +327,10 @@ function Faq() {
     ['Does RepoSentry upload my code?', 'No. Repos are scanned on your computer. Only the few lines that look suspicious are sent for an AI verdict, never the whole project.'],
     ['Can my company see my code?', 'No. Owners see check results, alerts, repo and branch names and, if the company turns it on, commit titles. Never the contents of your code. The app shows each person exactly what is shared.'],
     ['What do clients see?', 'Their own project’s board, its phase and its milestones, and the chats and meetings they’re part of. The owner chooses whether clients can see the rest of the team.'],
-    ['Are calls recorded?', 'No. Calls run on RepoSentry’s own call server and are not recorded.'],
+    ['Can RepoSentry read our chats and notes?', 'No. They’re end-to-end encrypted on your computers before they’re sent. Our servers store them but have no key to open them. Tickets, milestones and videos stay readable so the AI can help with them.'],
+    ['Why Rust?', 'Security software must not become the weak spot. RepoSentry’s engine is written in Rust, which rules out whole classes of memory bugs that attackers use, and it runs fast and light in the background.'],
+    ['What if I get a new computer?', 'Sign in and enter the recovery key you saved when you set up RepoSentry. Your chats and notes open again. We can’t reset it for you, because we never have it.'],
+    ['Are calls recorded?', 'Only when someone in the call turns on AI notes or records it, and everyone in the call sees that it’s on. Otherwise calls pass through RepoSentry’s own call server and are not kept.'],
     ['What happens when AI checks run out?', `You stay protected: repos are still checked with local rules. Only AI explanations pause until next month, or you can add ${PLAN.aiPack.checks} more for $${PLAN.aiPack.dollars}.`],
     ['Which computers does it run on?', 'Windows 10 and 11 today, with Git installed. The Mac app is coming soon.'],
   ];

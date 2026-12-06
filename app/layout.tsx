@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import { SupportWidget } from '@/components/SupportWidget';
+import { SiteSupport } from '@/components/SiteSupport';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'https://api.reposentry.coderivals.ltd';
 
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
         {children}
-        <SupportWidget api={API} storageKey="rs_support_site" dark />
+        <SiteSupport api={API} />
       </body>
     </html>
   );

@@ -336,7 +336,8 @@ function Player({ data, slug, headers, onComment }: { data: Data; slug: string; 
                 <button
                   onClick={() => setBubble((b) => (b === 'small' ? 'big' : 'small'))}
                   title="Make the camera bigger or smaller"
-                  className={`absolute bottom-[84px] left-3 overflow-hidden rounded-full bg-black shadow-2xl ring-2 ring-white/20 transition-all duration-300 sm:bottom-24 sm:left-6 ${bubble === 'big' ? 'w-[30%]' : 'w-[16%] min-w-[84px]'}`}
+                  // In the corner; it moves up only while the controls show, so it never covers them.
+                  className={`absolute left-3 overflow-hidden rounded-full bg-black shadow-2xl ring-2 ring-white/20 transition-all duration-300 sm:left-4 ${controls ? 'bottom-[72px]' : 'bottom-3 sm:bottom-4'} ${bubble === 'big' ? 'w-[30%]' : 'w-[16%] min-w-[84px]'}`}
                   style={{ aspectRatio: '1 / 1' }}
                 >
                   <video ref={cam} src={`${data.camSrc}#t=0.1`} muted playsInline preload="auto" className="h-full w-full scale-x-[-1] object-cover" />

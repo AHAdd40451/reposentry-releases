@@ -63,7 +63,7 @@ export default function TermsPage() {
           id: 'monitoring', title: 'Using RepoSentry fairly with your team',
           body: (
             <>
-              <p>RepoSentry shows owners information about their team’s computers and work: check results, alerts, git activity and, if you turn it on, commit titles. If you use it with employees, contractors or clients:</p>
+              <p>RepoSentry shows owners information about their team’s computers and work: check results, alerts, git activity and, if you turn it on, commit titles. If you use it with members, contractors or clients:</p>
               <ul>
                 <li>tell them clearly what RepoSentry does and what you can see, before you install it on their computers;</li>
                 <li>have a lawful reason to use it, and follow the employment and data protection laws that apply to you;</li>

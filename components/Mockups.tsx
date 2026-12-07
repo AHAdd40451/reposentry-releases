@@ -27,7 +27,7 @@ export function AppWindow({ children, title = 'RepoSentry', className = '' }: { 
   );
 }
 
-const TABS = [
+export const TABS = [
   { id: 'activity', label: 'Activity', icon: Activity },
   { id: 'people', label: 'People', icon: Users },
   { id: 'finance', label: 'Finance', icon: Landmark },

@@ -11,6 +11,7 @@ import {
   ProtectionMock, SecurityMock, VideoMock, FinanceMock, TeamsMock,
 } from '@/components/Mockups';
 import { CONTACT_EMAIL, PLAN, START_URL } from '@/lib/config';
+import { HeroShowcase } from '@/components/HeroShowcase';
 import { AiNotesMock, Trust, TrustBadges } from '@/components/Trust';
 
 export default function Home() {
@@ -64,12 +65,7 @@ function Hero() {
 
         <div className="relative mx-auto mt-16 max-w-5xl animate-pop" style={{ animationDelay: '300ms' }}>
           <div className="pointer-events-none absolute -inset-x-10 -top-10 bottom-0 rounded-[48px] bg-gradient-to-b from-indigo-500/20 via-sky-500/5 to-transparent blur-2xl" />
-          <AppWindow className="relative">
-            <AppHeader active="board" />
-            <BoardMock />
-          </AppWindow>
-          <AiCheckCard className="absolute -right-16 top-24 hidden animate-float xl:block" />
-          <ProtectionMock className="absolute -bottom-24 -left-28 hidden animate-float [animation-delay:1.5s] xl:block" />
+          <HeroShowcase />
         </div>
       </div>
     </section>

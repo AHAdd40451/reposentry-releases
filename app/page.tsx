@@ -5,7 +5,7 @@ import {
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
 import { Pricing } from '@/components/Pricing';
-import { DownloadCount } from '@/components/Download';
+import { DownloadCount, PrimaryDownload } from '@/components/Download';
 import {
   AiCheckCard, AiWriteCard, AppHeader, AppWindow, BoardMock, CallMock, ChatMock, CloneCheck, MilestoneMock, NotesMock, OverviewMock,
   ProtectionMock, SecurityMock, VideoMock, FinanceMock, TeamsMock,
@@ -54,7 +54,7 @@ function Hero() {
           <div className="animate-pop" style={{ animationDelay: '150ms' }}><TrustBadges /></div>
           <div className="mt-9 flex animate-pop flex-wrap items-center justify-center gap-3" style={{ animationDelay: '180ms' }}>
             <a href={START_URL} className="btn-primary">Start your {PLAN.trialDays}-day free trial <ArrowRight className="h-4 w-4" /></a>
-            <a href="#product" className="btn-ghost">See the product</a>
+            <PrimaryDownload className="btn-ghost" />
           </div>
           <div className="mt-5 flex animate-pop flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-slate-500" style={{ animationDelay: '240ms' }}>
             <span>Windows · Mac coming soon</span><span className="hidden sm:inline">·</span>

@@ -100,13 +100,60 @@ export function HeroShowcase() {
   const [still, setStill] = useState(false);
   useEffect(() => { setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches); }, []);
 
+  const next = () => go((at + 1) % SLIDES.length);
+  const back = () => go((at - 1 + SLIDES.length) % SLIDES.length);
+
+  // Swipe the picture (finger or mouse) or scroll sideways on a trackpad to move between the parts.
+  const drag = useRef<{ x: number; y: number } | null>(null);
+  const wheel = useRef({ sum: 0, until: 0 });
+  const onPointerDown = (e: React.PointerEvent) => { drag.current = { x: e.clientX, y: e.clientY }; };
+  const onPointerUp = (e: React.PointerEvent) => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - d.y)) (dx < 0 ? next : back)();
+  };
+  const onWheel = (e: React.WheelEvent) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    const w = wheel.current;
+    const now = Date.now();
+    if (now < w.until) return;
+    w.sum += e.deltaX;
+    if (Math.abs(w.sum) > 60) { (w.sum > 0 ? next : back)(); w.sum = 0; w.until = now + 700; }
+  };
+
+  // Seen from above: wide at the top and narrower at the bottom, settling flatter as it scrolls up the page.
+  const box = useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = useState(14);
+  useEffect(() => {
+    if (still) { setTilt(0); return; }
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = box.current?.getBoundingClientRect();
+      if (!r) return;
+      // 1 while its top is low on the screen, 0 once it's near the top.
+      const k = Math.min(1, Math.max(0, (r.top - window.innerHeight * 0.1) / (window.innerHeight * 0.6)));
+      setTilt(5 + 9 * k);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(raf); };
+  }, [still]);
+
   const s = SLIDES[at];
   return (
-    <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      {/* The deck: two cards waiting behind the window, nudged up each time one is dealt. */}
+    <div ref={box} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} style={{ perspective: '1800px' }}>
+      <div className="relative" style={{ transform: `rotateX(${-tilt}deg)`, transformOrigin: '50% 0%', transformStyle: 'preserve-3d', transition: 'transform 120ms linear' }}>
+      {/* The deck: the next parts waiting behind the window, nudged up each time one is dealt. Click one to bring it up. */}
       <div className="relative">
-        <div key={`d2-${tick}`} className="absolute inset-x-12 -top-6 h-24 rounded-2xl border border-white/[0.06] bg-[#0b0e16]/60 animate-deck2" />
-        <div key={`d1-${tick}`} className="absolute inset-x-6 -top-3 h-24 rounded-2xl border border-white/[0.08] bg-[#0b0e16]/80 animate-deck1" />
+        <button type="button" key={`d2-${tick}`} onClick={() => go((at + 2) % SLIDES.length)} aria-label={`Show ${SLIDES[(at + 2) % SLIDES.length].title}`} title={SLIDES[(at + 2) % SLIDES.length].title}
+          className="absolute inset-x-12 -top-6 h-24 cursor-pointer rounded-2xl border border-white/[0.06] bg-[#0b0e16]/60 transition-transform duration-300 animate-deck2 hover:-translate-y-1.5 hover:border-white/20" />
+        <button type="button" key={`d1-${tick}`} onClick={next} aria-label={`Show ${SLIDES[(at + 1) % SLIDES.length].title}`} title={SLIDES[(at + 1) % SLIDES.length].title}
+          className="absolute inset-x-6 -top-3 h-24 cursor-pointer rounded-2xl border border-white/[0.08] bg-[#0b0e16]/80 transition-transform duration-300 animate-deck1 hover:-translate-y-1.5 hover:border-white/25" />
 
         <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e16]/95 shadow-[0_40px_120px_-30px_rgba(79,70,229,.45),inset_0_1px_0_rgba(255,255,255,.06)] backdrop-blur-xl">
           <div className="flex h-9 items-center gap-2 border-b border-white/[0.06] bg-white/[0.02] px-3.5">
@@ -141,7 +188,9 @@ export function HeroShowcase() {
           </div>
 
           {/* The cards: the open one on top, the last one sliding off, the rest waiting below. */}
-          <div className="relative h-[430px] overflow-hidden sm:h-[400px]">
+          <div className="relative h-[430px] cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing sm:h-[400px]"
+            onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => { drag.current = null; }} onWheel={onWheel}
+            onDragStart={(e) => e.preventDefault()}>
             {SLIDES.map((x, i) => {
               const state = i === at ? 'in' : i === prev ? 'out' : 'wait';
               return (
@@ -157,11 +206,13 @@ export function HeroShowcase() {
           </div>
 
           {/* Where we are, and how long until the next one. */}
-          <div className="flex items-center justify-center gap-1.5 border-t border-white/[0.06] py-2.5">
+          <div className="flex items-center justify-center border-t border-white/[0.06] py-1">
             {SLIDES.map((x, i) => (
-              <button key={x.title} type="button" onClick={() => go(i)} aria-label={x.title} title={x.title}
-                className={`relative h-1.5 overflow-hidden rounded-full transition-all duration-500 ${i === at ? 'w-10 bg-white/15' : 'w-1.5 bg-white/20 hover:bg-white/40'}`}>
-                {i === at && <span key={`p-${tick}-${paused}`} className="absolute inset-y-0 left-0 rounded-full bg-white" style={{ animation: paused ? 'none' : `rs-progress ${STEP}ms linear forwards`, width: paused ? '100%' : undefined }} />}
+              // A big target around a small dot.
+              <button key={x.title} type="button" onClick={() => go(i)} aria-label={x.title} title={x.title} className="group grid h-7 place-items-center px-1">
+                <span className={`relative block h-1.5 overflow-hidden rounded-full transition-all duration-500 ${i === at ? 'w-10 bg-white/15' : 'w-1.5 bg-white/20 group-hover:w-3 group-hover:bg-white/50'}`}>
+                  {i === at && <span key={`p-${tick}-${paused}`} className="absolute inset-y-0 left-0 rounded-full bg-white" style={{ animation: paused ? 'none' : `rs-progress ${STEP}ms linear forwards`, width: paused ? '100%' : undefined }} />}
+                </span>
               </button>
             ))}
           </div>
@@ -175,6 +226,7 @@ export function HeroShowcase() {
             </div>
           ))}
         </div>
+      </div>
       </div>
     </div>
   );

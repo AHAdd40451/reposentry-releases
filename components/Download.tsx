@@ -65,7 +65,7 @@ export function useLatestRelease() {
 }
 
 /** Big OS-aware button for the hero. */
-export function PrimaryDownload() {
+export function PrimaryDownload({ className = 'btn-primary' }: { className?: string }) {
   const [os, setOs] = useState<OS>('other');
   const { exe, msi } = useLatestRelease();
   useEffect(() => setOs(detectOS()), []);
@@ -76,7 +76,7 @@ export function PrimaryDownload() {
   const Icon = os === 'windows' ? Monitor : DownloadIcon;
 
   return (
-    <a href={asset ? counted(asset === msi ? 'msi' : 'exe') : '#download'} className="btn-primary">
+    <a href={asset ? counted(asset === msi ? 'msi' : 'exe') : '/download'} className={className}>
       <Icon className="h-4 w-4" />
       {label}
     </a>

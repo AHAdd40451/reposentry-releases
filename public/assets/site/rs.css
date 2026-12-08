@@ -1,0 +1,93 @@
+/* RepoSentry landing: the page's own sections on the kit's tokens (system.css). Light ground, one ink, one blue. */
+
+html { scroll-behavior: auto; }
+body { background: var(--bg); }
+::selection { background: color-mix(in oklab, var(--accent) 22%, transparent); }
+.nav__logo img { display: block; height: 26px; width: auto; }
+
+/* ---------------------------------------------------------------- hero: big words, the app's own pieces set in the line */
+main > section.rs-hero { height: auto; min-height: 100svh; padding: calc(var(--nav) + 40px) 0 56px; display: flex; flex-direction: column; }
+.rs-hero > .wrap { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.rs-hero__meta { display: flex; justify-content: space-between; gap: 24px; font: 500 14px/1.4 var(--font-text); color: var(--muted); }
+.rs-hero__title {
+  margin: 0; font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(56px, 7.9vw, 120px); line-height: 1; letter-spacing: -0.05em; color: var(--ink);
+}
+.rs-line { display: block; white-space: nowrap; padding-block: .02em; }
+.rs-line--split { display: flex; align-items: flex-start; justify-content: space-between; gap: 64px; }
+.rs-w { display: inline-block; }
+.rs-dot { display: inline-block; color: var(--accent); }
+.rs-hero__side {
+  white-space: normal; max-width: 34ch; margin-top: .55em; font: 400 18px/1.5 var(--font-text); letter-spacing: 0; color: var(--ink);
+}
+/* the app's pieces: a real crop at its own shape, a rounded card in the line, never a pill that cuts it */
+.rs-pill {
+  --h: .86em; display: inline-block; vertical-align: -0.1em; height: var(--h); width: calc(var(--h) * var(--ar)); border-radius: .14em; overflow: clip;
+  background: #eef0f3; box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 9%, transparent), 0 .12em .3em -.12em rgb(18 18 18 / .25);
+}
+.rs-pill img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.rs-hero__foot { display: flex; justify-content: space-between; align-items: end; gap: 24px 64px; padding-top: 28px; border-top: 1px solid var(--line); }
+.rs-hero__price { margin: 0; font: 400 15px/1.55 var(--font-text); color: var(--muted); }
+.rs-hero__price b { color: var(--ink); font-weight: 600; }
+
+/* the entrance: each word rises out of its line, the pieces open, the rest follows. Visible without script
+   (no rs-js) and after 2.6 s whatever happened (rs-safe). */
+.rs-js:not(.rs-safe) .rs-hero .rs-line { clip-path: inset(-0.1em -0.2em -0.16em -0.2em); }
+.rs-js .rs-hero .rs-w, .rs-js .rs-hero .rs-dot { transform: translateY(110%); transition: transform 1.2s cubic-bezier(.16, 1, .3, 1); }
+.rs-js .rs-hero .rs-pill { clip-path: inset(0 100% 0 0 round .14em); transition: clip-path 1.25s cubic-bezier(.65, 0, .2, 1); }
+.rs-js .rs-hero .rs-pill img { transform: scale(1.25); transition: transform 1.7s cubic-bezier(.16, 1, .3, 1); }
+.rs-js .rs-hero [data-rise] { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform 1s cubic-bezier(.16, 1, .3, 1); }
+.rs-in .rs-hero .rs-w, .rs-in .rs-hero .rs-dot, .rs-safe .rs-hero .rs-w, .rs-safe .rs-hero .rs-dot { transform: none; }
+.rs-in .rs-hero .rs-pill, .rs-safe .rs-hero .rs-pill { clip-path: inset(0 0 0 0 round .14em); }
+.rs-in .rs-hero .rs-pill img, .rs-safe .rs-hero .rs-pill img { transform: none; }
+.rs-in .rs-hero [data-rise], .rs-safe .rs-hero [data-rise] { opacity: 1; transform: none; }
+
+/* ---------------------------------------------------------------- the story: one window, the camera moves to what each step is about */
+main > section.rs-story { position: relative; height: 520vh; padding: 0; }
+.rs-story__stage { position: sticky; top: 0; height: 100vh; overflow: clip; display: flex; align-items: center; padding-top: var(--nav); }
+.rs-story__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: center; }
+.rs-story__title { margin: 0 0 56px; font: 500 clamp(36px, 3.6vw, 56px)/1.02 var(--font-display); letter-spacing: -0.04em; max-width: 12ch; }
+.rs-story__steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.rs-step { grid-area: 1 / 1; }
+.rs-step__n { display: block; font: 500 14px/1 var(--font-text); color: var(--accent); margin-bottom: 16px; }
+.rs-step h3 { margin: 0; font: 500 30px/1.12 var(--font-display); letter-spacing: -0.025em; }
+.rs-step p { margin: 14px 0 0; font: 400 18px/1.55 var(--font-text); color: var(--ink); max-width: 36ch; }
+.rs-step > * { transition: opacity .5s ease, transform .7s cubic-bezier(.16, 1, .3, 1); }
+.rs-step:not(.is-on) > * { opacity: 0; transform: translateY(18px); pointer-events: none; }
+.rs-step:not(.is-on).is-past > * { transform: translateY(-18px); }
+.rs-step.is-on > :nth-child(2) { transition-delay: .06s; } .rs-step.is-on > :nth-child(3) { transition-delay: .12s; }
+.rs-story__bar { display: flex; gap: 6px; margin-top: 40px; max-width: 240px; }
+.rs-story__bar i { flex: 1; height: 3px; border-radius: 2px; background: color-mix(in oklab, var(--ink) 12%, transparent); overflow: clip; position: relative; }
+.rs-story__bar i::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--f, 0)); }
+
+.rs-story__frame {
+  position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: clip; background: #eef0f3;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 50px 90px -50px rgb(18 18 18 / .45), 0 0 0 1px color-mix(in oklab, var(--ink) 9%, transparent);
+}
+.rs-story__cam { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+.rs-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+.rs-shot.is-on { opacity: 1; }
+.rs-ring {
+  position: absolute; border-radius: 12px; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 0 calc(2px / var(--s, 1)) var(--accent), 0 0 0 calc(8px / var(--s, 1)) color-mix(in oklab, var(--accent) 16%, transparent);
+  transition: opacity .5s ease;
+}
+
+/* without script or with reduced motion: the steps as a list beside the board */
+html:not(.rs-js) main > section.rs-story, .rs-still main > section.rs-story { height: auto; }
+html:not(.rs-js) .rs-story__stage, .rs-still .rs-story__stage { position: static; height: auto; padding-block: 120px; }
+html:not(.rs-js) .rs-step, .rs-still .rs-step { grid-area: auto; margin-bottom: 32px; }
+html:not(.rs-js) .rs-step > *, .rs-still .rs-step > * { opacity: 1; transform: none; }
+
+/* ---------------------------------------------------------------- foot (placeholder until the close is designed) */
+footer.closing { height: auto; min-height: 0; padding: 48px 0; }
+.rs-foot { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }
+.rs-foot a { color: inherit; }
+
+@media (max-width: 1023px) {
+  .rs-story__grid { grid-template-columns: minmax(0, 1fr); }
+  .rs-line--split { display: block; } .rs-hero__side { display: block; margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rs-js .rs-hero .rs-w, .rs-js .rs-hero .rs-dot, .rs-js .rs-hero .rs-pill, .rs-js .rs-hero .rs-pill img, .rs-js .rs-hero [data-rise] { transition: none; transform: none; opacity: 1; clip-path: none; }
+}

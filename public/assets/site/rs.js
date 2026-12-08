@@ -1,0 +1,89 @@
+/* RepoSentry landing: smooth scroll (Lenis), the hero's entrance, and the scroll-driven story. */
+(function () {
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) root.classList.add('rs-still');
+
+  // the hero enters once the fonts are in, so no line jumps as the face swaps
+  const enter = () => requestAnimationFrame(() => {
+    document.querySelectorAll('.rs-hero .rs-w, .rs-hero .rs-dot').forEach((w, i) => { w.style.transitionDelay = (0.08 + i * 0.08).toFixed(2) + 's'; });
+    document.querySelectorAll('.rs-hero .rs-pill').forEach((p, i) => {
+      const d = (0.3 + i * 0.3) + 's'; p.style.transitionDelay = d; const im = p.querySelector('img'); if (im) im.style.transitionDelay = d;
+    });
+    document.querySelectorAll('.rs-hero [data-rise]').forEach((el, i) => { el.style.transitionDelay = (0.1 + i * 0.35) + 's'; });
+    root.classList.add('rs-in');
+  });
+  (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 900))]) : Promise.resolve()).then(enter);
+
+  // smooth scroll: the wheel eases, anchors glide; native scroll under reduced motion
+  if (!reduced && window.Lenis) {
+    const lenis = new window.Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      const el = a && a.getAttribute('href').length > 1 && document.querySelector(a.getAttribute('href'));
+      if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: 0 }); }
+    });
+  }
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const mix = (a, b, t) => a + (b - a) * t;
+
+  // ---------------------------------------------------------------- the story: the camera on one window
+  // each step: the screen it shows and the part of it to look at (x, y, w, h as fractions of the screenshot)
+  const STEPS = [
+    { shot: 'board', r: [0.012, 0.385, 0.185, 0.54] },     // the To do column, where new tickets land
+    { shot: 'board', r: [0.372, 0.395, 0.182, 0.235] },    // the ticket moved to review without code
+    { shot: 'milestones', r: [0.01, 0.32, 0.62, 0.42] },   // the price, what's approved and the timeline
+    { shot: 'security', r: [0.108, 0.205, 0.78, 0.24] },   // the four protections, all on
+  ];
+  const FULL = [0, 0, 1, 1];
+  const story = document.querySelector('.rs-story');
+  if (story && !reduced) {
+    const frame = story.querySelector('.rs-story__frame');
+    const cam = story.querySelector('.rs-story__cam');
+    const ring = story.querySelector('.rs-ring');
+    const shots = [...story.querySelectorAll('.rs-shot')];
+    const steps = [...story.querySelectorAll('.rs-step')];
+    const bars = [...story.querySelectorAll('.rs-story__bar i')];
+    let shown = 'board', active = 0;
+
+    const lerpR = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
+    const place = (r, settled) => {
+      const FW = frame.clientWidth, FH = frame.clientHeight;
+      const [x, y, w, h] = r;
+      const s = clamp(Math.min(0.88 / w, 0.88 / h), 1, 2.6);
+      const cx = x + w / 2, cy = y + h / 2;
+      const lim = (s - 1) / 2;
+      const tx = clamp((0.5 - cx) * s, -lim, lim) * FW, ty = clamp((0.5 - cy) * s, -lim, lim) * FH;
+      cam.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
+      cam.style.setProperty('--s', s.toFixed(3));
+      ring.style.left = (x * 100).toFixed(2) + '%'; ring.style.top = (y * 100).toFixed(2) + '%';
+      ring.style.width = (w * 100).toFixed(2) + '%'; ring.style.height = (h * 100).toFixed(2) + '%';
+      ring.style.opacity = settled ? '1' : '0';
+    };
+    const show = (id) => { if (id === shown) return; shown = id; shots.forEach((im) => im.classList.toggle('is-on', im.dataset.shot === id)); };
+
+    function update() {
+      const r = story.getBoundingClientRect();
+      const p = clamp(-r.top / (r.height - innerHeight));
+      const N = STEPS.length, f = Math.min(p * N, N - 0.0001);
+      const i = Math.floor(f), t = f - i;
+      const cur = STEPS[i], prev = i ? STEPS[i - 1] : { shot: cur.shot, r: FULL };
+      const k = ease(clamp(t / 0.45));
+      let rect;
+      if (prev.shot !== cur.shot) {        // another screen: out to the whole window, swap, in again
+        if (k < 0.5) { rect = lerpR(prev.r, FULL, k * 2); show(prev.shot); }
+        else { rect = lerpR(FULL, cur.r, (k - 0.5) * 2); show(cur.shot); }
+      } else { rect = lerpR(prev.r, cur.r, k); show(cur.shot); }
+      place(rect, k >= 1);
+      if (i !== active) active = i;
+      steps.forEach((el, n) => { el.classList.toggle('is-on', n === i); el.classList.toggle('is-past', n < i); });
+      bars.forEach((b, n) => b.style.setProperty('--f', n < i ? 1 : n === i ? t.toFixed(3) : 0));
+    }
+    const loop = () => { update(); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+})();

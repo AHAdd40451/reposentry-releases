@@ -94,13 +94,13 @@
     line.innerHTML = line.textContent.split(' ').map((w) => `<span class="w${HOT.test(w) ? ' is-hot' : ''}">${w}</span>`).join(' ');
     const words = [...line.querySelectorAll('.w')];
     const say = threat.querySelector('.rs-threat__say');
-    const grid = threat.querySelector('.rs-threat__grid');
-    const textParts = [...threat.querySelectorAll('.rs-threat__text > *:not(.rs-threat__title)')];
+    const ans = threat.querySelector('.rs-ans');
+    const ins = [...threat.querySelectorAll('.rs-ans [data-in]')];
     const cards = [...threat.querySelectorAll('.rs-card')];
     const points = [...threat.querySelectorAll('.rs-tp')];
-    const title = threat.querySelector('.rs-threat__title');
-    const strip = threat.querySelector('.rs-tnum__strip');
-    // each point types out as its card comes in, and unwrites as you scroll back
+    const navs = [...threat.querySelectorAll('.rs-ans__nav li')];
+    const sm = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); };
+    // each point types out as its picture comes in, and unwrites as you scroll back
     const typed = points.map((li) => {
       const h = li.querySelector('h3'), q = li.querySelector('p');
       const full = [h.textContent, q.textContent];
@@ -114,55 +114,37 @@
       const total = o.full[0].length + o.full[1].length, n = Math.round(f * total);
       if (n === o.last) return; o.last = n;
       const a = Math.min(n, o.full[0].length), b = Math.max(0, n - o.full[0].length);
-      const done = n >= total;
-      o.h.innerHTML = esc(o.full[0].slice(0, a)) + (a < o.full[0].length || (!b && !done) ? caret : '');
-      o.q.innerHTML = esc(o.full[1].slice(0, b)) + (b > 0 && !done ? caret : '') + (done ? caret : '');
+      o.h.innerHTML = esc(o.full[0].slice(0, a)) + (b === 0 ? caret : '');
+      o.q.innerHTML = esc(o.full[1].slice(0, b)) + (b > 0 ? caret : '');
     };
-    const sm = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); };
     function upd() {
       const r = threat.getBoundingClientRect();
       const p = clamp(-r.top / (r.height - innerHeight));
-      // 1. the words ink in, one after another
+      // 1. the words ink in, one after another, then leave upward
       const w = clamp(p / 0.24) * words.length;
       words.forEach((el, n) => el.style.setProperty('--i', clamp(w - n).toFixed(3)));
-      // 2. the words leave upward; the answer comes in
       const out = sm(p, 0.26, 0.33);
       say.style.opacity = (1 - out).toFixed(3);
       say.style.transform = `translate3d(0, ${(-140 * out).toFixed(1)}px, 0) scale(${(1 - 0.06 * out).toFixed(4)})`;
-      grid.style.visibility = p > 0.32 ? 'visible' : 'hidden';
-      textParts.forEach((el, n) => el.style.setProperty('--o', sm(p, 0.44 + n * 0.02, 0.5 + n * 0.02).toFixed(3)));
-      // the answer arrives big in the middle of the screen, then settles into its column
-      const h = sm(p, 0.37, 0.46);
-      title.style.transform = '';
-      const tb = title.getBoundingClientRect(), gb = threat.querySelector('.rs-threat__stage').getBoundingClientRect();
-      const tw = Math.max(...[...title.children].map((c) => { const rg = document.createRange(); rg.selectNodeContents(c); return rg.getBoundingClientRect().width; }));
-      const S = Math.min(2.1, (innerWidth * 0.8) / tw);
-      const cx = (innerWidth - tw * S) / 2 - tb.left, cy = (gb.top + innerHeight / 2 - tb.height * S / 2) - tb.top;
-      const k = 1 - h;
-      title.style.transform = `translate3d(${(cx * k).toFixed(1)}px, ${(cy * k).toFixed(1)}px, 0) scale(${(1 + (S - 1) * k).toFixed(4)})`;
-      title.style.opacity = sm(p, 0.32, 0.36).toFixed(3);
-      // 3. the deck: card n rises from below and lands; the ones under it step back
-      const D0 = 0.47, span = (0.98 - D0) / cards.length;
-      const enter = cards.map((_, n) => sm(p, D0 + n * span, D0 + n * span + span * 0.3));
-      const leave = cards.map((_, n) => (n === cards.length - 1 ? 0 : sm(p, D0 + (n + 0.78) * span, D0 + (n + 1) * span)));
+      ans.style.visibility = p > 0.3 ? 'visible' : 'hidden';
+      // 2. the answer: the heading, the steps, the panel come in one after another
+      ins.forEach((el, n) => el.style.setProperty('--o', sm(p, 0.32 + n * 0.035, 0.4 + n * 0.035).toFixed(3)));
+      // 3. the steps: each picture comes in from below while its words type, and leaves upward
+      const D0 = 0.42, span = (0.99 - D0) / cards.length;
       let top = 0;
-      enter.forEach((e, n) => { if (e > 0.5) top = n; });
-      // one picture at a time: it comes in from below, stays while its words type, and leaves upward
       cards.forEach((c, n) => {
-        const e = enter[n], l = leave[n];
-        const y = (1 - e) * 90 - l * 110;
-        const sc = 0.92 + 0.08 * e - 0.04 * l;
-        const rx = (1 - e) * 10 - l * 6;
-        c.style.transform = `translate3d(-50%, calc(-50% + ${y.toFixed(1)}px), 0) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+        const st = D0 + n * span;
+        const e = sm(p, st, st + span * 0.25);
+        const l = n === cards.length - 1 ? 0 : sm(p, st + span * 0.82, st + span);
+        if (p >= st) top = n;
+        c.style.transform = `translate3d(0, ${((1 - e) * 120 - l * 80).toFixed(1)}px, 0) scale(${(0.97 + 0.03 * e).toFixed(4)})`;
         c.style.opacity = (e * (1 - l)).toFixed(3);
-        c.style.filter = l > 0.01 ? `blur(${(l * 8).toFixed(1)}px)` : '';
-        c.style.setProperty('--dim', '0');
-        c.style.zIndex = String(n + 1);
+        const f = clamp((p - st) / span);
+        navs[n].style.setProperty('--f', (p >= st + span ? 1 : f).toFixed(3));
       });
-      const pos = Math.max(0, enter.reduce((s, x) => s + x, 0) - 1);
-      strip.style.transform = `translate3d(0, ${(-pos * (strip.firstElementChild.offsetHeight || 72)).toFixed(1)}px, 0)`;
-      points.forEach((el, n) => { el.classList.toggle('is-on', n === top); el.classList.toggle('is-past', n < top); });
-      typed.forEach((o, n) => typeTo(o, n === top ? sm(p, D0 + n * span + span * 0.18, D0 + n * span + span * 0.8) : n < top ? 1 : 0));
+      navs.forEach((el, n) => { el.classList.toggle('is-on', n === top); el.classList.toggle('is-past', n < top); });
+      points.forEach((el, n) => el.classList.toggle('is-on', n === top));
+      typed.forEach((o, n) => typeTo(o, n === top ? sm(p, D0 + n * span + span * 0.12, D0 + n * span + span * 0.75) : n < top ? 1 : 0));
     }
     const lp = () => { upd(); requestAnimationFrame(lp); };
     requestAnimationFrame(lp);

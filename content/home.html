@@ -107,23 +107,30 @@
         <p class="rs-threat__line" data-words>A fake job test hides malware in its install script. One npm install, and a developer’s passwords, keys and wallets are gone.</p>
         <p class="rs-threat__src">In March 2026 researchers counted more than 750 infected repositories used in fake job interviews. <a href="https://www.trendmicro.com/fr_fr/research/26/d/void-dokkaebi-uses-fake-job-interview-lure-to-spread-malware-via-code-repositories.html" rel="noopener">Trend Micro</a></p>
       </div>
-      <div class="wrap rs-threat__grid">
-        <div class="rs-threat__text">
-          <h2 id="threat-h" class="rs-threat__title"><span class="a">RepoSentry</span> <span class="a">stops it</span> <span class="b">before it runs.</span></h2>
-          <div class="rs-tnum" aria-hidden="true"><span class="rs-tnum__strip"><span>01</span><span>02</span><span>03</span><span>04</span></span><span class="rs-tnum__of">/ 04</span></div>
-          <ol class="rs-threat__points">
-            <li class="rs-tp is-on"><h3>Caught on the developer’s computer</h3><p>James cloned take-home-assessment. RepoSentry read it before npm install could run it, and raised the alert at once.</p></li>
-            <li class="rs-tp"><h3>The AI reads the code</h3><p>Every flagged line, what it does and why it’s dangerous, in plain words.</p></li>
-            <li class="rs-tp"><h3>A clear verdict</h3><p>Safe to install and run: no. And what to do right now.</p></li>
-            <li class="rs-tp"><h3>Steps if it already ran</h3><p>What to change, how to clean it up, and where the repo came from.</p></li>
-          </ol>
-          <a class="link" href="/scan">Check a public repo for free</a>
-        </div>
-        <div class="rs-deck" role="img" aria-label="The RepoSentry alert for take-home-assessment: malicious code found on James’s computer, the AI review of the flagged lines, the verdict that it is not safe to install or run, and the steps to take">
-          <div class="rs-card" style="--ar: 1541 / 1120"><img src="/shots/t1.webp" alt="" loading="lazy"></div>
-          <div class="rs-card" style="--ar: 1500 / 900"><img src="/shots/t2.webp" alt="" loading="lazy"></div>
-          <div class="rs-card" style="--ar: 1500 / 330"><img src="/shots/t3.webp" alt="" loading="lazy"></div>
-          <div class="rs-card" style="--ar: 1060 / 610"><img src="/shots/t4.webp" alt="" loading="lazy"></div>
+      <div class="wrap rs-ans">
+        <h2 id="threat-h" class="rs-ans__title" data-in>RepoSentry stops it <span>before it runs.</span></h2>
+        <ol class="rs-ans__nav" data-in aria-hidden="true">
+          <li><i><b></b></i><span>01</span>Caught on the developer’s computer</li>
+          <li><i><b></b></i><span>02</span>The AI reads the code</li>
+          <li><i><b></b></i><span>03</span>A clear verdict</li>
+          <li><i><b></b></i><span>04</span>Steps if it already ran</li>
+        </ol>
+        <div class="rs-ans__panel" data-in>
+          <div class="rs-ans__copy">
+            <ol class="rs-threat__points">
+              <li class="rs-tp is-on"><h3>Caught on the developer’s computer</h3><p>James cloned take-home-assessment. RepoSentry read it before npm install could run it, and raised the alert at once.</p></li>
+              <li class="rs-tp"><h3>The AI reads the code</h3><p>Every flagged line, what it does and why it’s dangerous, in plain words.</p></li>
+              <li class="rs-tp"><h3>A clear verdict</h3><p>Safe to install and run: no. And what to do right now.</p></li>
+              <li class="rs-tp"><h3>Steps if it already ran</h3><p>What to change, how to clean it up, and where the repo came from.</p></li>
+            </ol>
+            <a class="link" href="/scan">Check a public repo for free</a>
+          </div>
+          <div class="rs-ans__pics" role="img" aria-label="The RepoSentry alert for take-home-assessment: malicious code found on James’s computer, the AI review of the flagged lines, the verdict that it is not safe to install or run, and the steps to take">
+            <div class="rs-card"><img src="/shots/t1.webp" alt="" loading="lazy"></div>
+            <div class="rs-card"><img src="/shots/t2.webp" alt="" loading="lazy"></div>
+            <div class="rs-card"><img src="/shots/t3.webp" alt="" loading="lazy"></div>
+            <div class="rs-card"><img src="/shots/t4.webp" alt="" loading="lazy"></div>
+          </div>
         </div>
       </div>
     </div>

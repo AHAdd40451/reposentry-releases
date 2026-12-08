@@ -96,30 +96,38 @@
     const say = threat.querySelector('.rs-threat__say');
     const grid = threat.querySelector('.rs-threat__grid');
     const textParts = [...threat.querySelectorAll('.rs-threat__text > *')];
-    const alert = threat.querySelector('.rs-threat__alert');
-    const review = threat.querySelector('.rs-threat__review');
+    const cards = [...threat.querySelectorAll('.rs-card')];
+    const points = [...threat.querySelectorAll('.rs-tp')];
     const sm = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); };
     function upd() {
       const r = threat.getBoundingClientRect();
       const p = clamp(-r.top / (r.height - innerHeight));
       // 1. the words ink in, one after another
-      const w = clamp(p / 0.36) * words.length;
+      const w = clamp(p / 0.26) * words.length;
       words.forEach((el, n) => el.style.setProperty('--i', clamp(w - n).toFixed(3)));
-      words.forEach((el, n) => el.classList.toggle('is-on', w - n >= 1));
-      // 2. the words leave upward; the alert opens from its foot and settles
-      const out = sm(p, 0.42, 0.56);
+      // 2. the words leave upward; the answer comes in
+      const out = sm(p, 0.3, 0.4);
       say.style.opacity = (1 - out).toFixed(3);
-      say.style.transform = `translate3d(0, ${(-120 * out).toFixed(1)}px, 0)`;
-      grid.style.visibility = p > 0.4 ? 'visible' : 'hidden';
-      const a = sm(p, 0.5, 0.66);
-      alert.style.opacity = Math.min(1, a * 6).toFixed(3);
-      alert.style.clipPath = `inset(${((1 - a) * 100).toFixed(2)}% 0 0 0 round 16px)`;
-      alert.style.transform = `translate3d(0, ${((1 - a) * 80).toFixed(1)}px, 0) scale(${(0.94 + 0.06 * a).toFixed(4)})`;
-      textParts.forEach((el, n) => el.style.setProperty('--o', sm(p, 0.52 + n * 0.05, 0.64 + n * 0.05).toFixed(3)));
-      // 3. the AI review slides in over its right side
-      const v = sm(p, 0.66, 0.84);
-      review.style.opacity = v.toFixed(3);
-      review.style.transform = `translate3d(${((1 - v) * 140).toFixed(1)}px, ${((1 - v) * 40 + 0).toFixed(1)}px, 0) rotate(${((1 - v) * 3).toFixed(2)}deg)`;
+      say.style.transform = `translate3d(0, ${(-140 * out).toFixed(1)}px, 0) scale(${(1 - 0.06 * out).toFixed(4)})`;
+      grid.style.visibility = p > 0.3 ? 'visible' : 'hidden';
+      textParts.forEach((el, n) => el.style.setProperty('--o', sm(p, 0.36 + n * 0.03, 0.46 + n * 0.03).toFixed(3)));
+      // 3. the deck: card n rises from below and lands; the ones under it step back
+      const D0 = 0.38, span = (0.98 - D0) / cards.length;
+      const enter = cards.map((_, n) => sm(p, D0 + n * span, D0 + n * span + span * 0.55));
+      let top = 0;
+      enter.forEach((e, n) => { if (e > 0.5) top = n; });
+      cards.forEach((c, n) => {
+        const e = enter[n];
+        const above = enter.slice(n + 1).reduce((s, x) => s + x, 0);   // how many cards now lie over it
+        const y = (1 - e) * innerHeight * 0.9 - above * 26;
+        const sc = (1 - above * 0.05) * (0.96 + 0.04 * e);
+        const rx = (1 - e) * 14;
+        c.style.transform = `translate3d(-50%, calc(-50% + ${y.toFixed(1)}px), 0) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+        c.style.opacity = (n === 0 ? sm(p, D0 - 0.02, D0 + 0.06) : Math.min(1, e * 3)).toFixed(3);
+        c.style.setProperty('--dim', Math.min(0.55, above * 0.28).toFixed(3));
+        c.style.zIndex = String(n + 1);
+      });
+      points.forEach((el, n) => { el.classList.toggle('is-on', n === top); el.classList.toggle('is-past', n < top); });
     }
     const lp = () => { upd(); requestAnimationFrame(lp); };
     requestAnimationFrame(lp);

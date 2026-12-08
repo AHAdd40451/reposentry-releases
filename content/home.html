@@ -110,16 +110,19 @@
       <div class="wrap rs-threat__grid">
         <div class="rs-threat__text">
           <h2 id="threat-h" class="rs-threat__title">RepoSentry stops it <span>before it runs.</span></h2>
-          <ul class="rs-threat__facts">
-            <li><b>Checked on the computer</b>Every clone and pull, before npm install, an editor or a script can start it.</li>
-            <li><b>The AI says what it does</b>Line by line, in plain words, with a clear verdict.</li>
-            <li><b>Steps if someone ran it</b>What to change, who to sign out, and where the repo came from.</li>
-          </ul>
+          <ol class="rs-threat__points">
+            <li class="rs-tp is-on"><span class="rs-tp__n">01</span><h3>Caught on the developer’s computer</h3><p>James cloned take-home-assessment. RepoSentry read it before npm install could run it, and raised the alert at once.</p></li>
+            <li class="rs-tp"><span class="rs-tp__n">02</span><h3>The AI reads the code</h3><p>Every flagged line, what it does and why it’s dangerous, in plain words.</p></li>
+            <li class="rs-tp"><span class="rs-tp__n">03</span><h3>A clear verdict</h3><p>Safe to install and run: no. And what to do right now.</p></li>
+            <li class="rs-tp"><span class="rs-tp__n">04</span><h3>Steps if it already ran</h3><p>What to change, how to clean it up, and where the repo came from.</p></li>
+          </ol>
           <a class="link" href="/scan">Check a public repo for free</a>
         </div>
-        <div class="rs-threat__art">
-          <div class="rs-threat__alert"><img src="/shots/alert.webp" alt="A RepoSentry alert: malicious code found in take-home-assessment, risk 100 of 100, with what happened and what to do" width="1760" height="1136" loading="lazy"></div>
-          <div class="rs-threat__review"><img src="/shots/review.webp" alt="The AI security review of take-home-assessment: a credential-stealing trojan that runs on npm install; safe to install and run: no" width="1230" height="1286" loading="lazy"></div>
+        <div class="rs-deck" role="img" aria-label="The RepoSentry alert for take-home-assessment: malicious code found on James’s computer, the AI review of the flagged lines, the verdict that it is not safe to install or run, and the steps to take">
+          <div class="rs-card" style="--ar: 2120 / 612"><img src="/shots/t1.webp" alt="" loading="lazy"></div>
+          <div class="rs-card" style="--ar: 1500 / 900"><img src="/shots/t2.webp" alt="" loading="lazy"></div>
+          <div class="rs-card" style="--ar: 1500 / 330"><img src="/shots/t3.webp" alt="" loading="lazy"></div>
+          <div class="rs-card" style="--ar: 1060 / 610"><img src="/shots/t4.webp" alt="" loading="lazy"></div>
         </div>
       </div>
     </div>

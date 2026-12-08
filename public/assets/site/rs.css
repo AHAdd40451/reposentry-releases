@@ -88,21 +88,21 @@ main > section.rs-threat { position: relative; height: 560vh; padding: 0; }
 .rs-threat__line .w.is-hot { color: color-mix(in oklab, #c8361f calc(14% + 86% * var(--i, 0)), var(--bg)); }
 .rs-threat__src { margin: 0; max-width: 52ch; font: 400 15px/1.5 var(--font-text); color: var(--muted); }
 .rs-threat__src a { color: var(--ink); text-underline-offset: 3px; }
-.rs-threat__grid { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 4.3fr) minmax(0, 7.7fr); gap: 48px; align-items: center; padding-top: var(--nav); }
+.rs-threat__grid { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; padding-top: var(--nav); }
 .rs-threat__text > * { opacity: var(--o, 0); transform: translateY(calc((1 - var(--o, 0)) * 24px)); }
-.rs-threat__title { margin: 0; font: 500 clamp(44px, 4.6vw, 68px)/.98 var(--font-display); letter-spacing: -0.05em; transform-origin: 0 0; will-change: transform; }
-.rs-threat__title span { display: block; }
+.rs-threat__title { margin: 0; font: 500 clamp(30px, 2.9vw, 44px)/1 var(--font-display); letter-spacing: -0.05em; transform-origin: 0 0; will-change: transform; }
+.rs-threat__title span { display: inline; }
 .rs-threat__title .b { color: #c8361f; }
 .rs-threat__text > .rs-threat__title { opacity: 1; transform: none; }
-.rs-tnum { display: flex; align-items: flex-start; gap: 10px; margin-top: 44px; height: 92px; overflow: clip; }
-.rs-tnum__strip { display: flex; flex-direction: column; font: 500 92px/1 var(--font-display); letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.5px #c8361f; will-change: transform; }
-.rs-tnum__strip span { display: block; height: 92px; }
+.rs-tnum { display: flex; align-items: flex-start; gap: 10px; margin-top: 48px; height: 72px; overflow: clip; }
+.rs-tnum__strip { display: flex; flex-direction: column; font: 500 72px/1 var(--font-display); letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.5px #c8361f; will-change: transform; }
+.rs-tnum__strip span { display: block; height: 72px; }
 .rs-tnum__of { align-self: flex-end; font: 500 16px/1 var(--font-text); color: var(--muted); padding-bottom: 12px; }
-.rs-threat__points { list-style: none; margin: 18px 0 32px; padding: 0; display: grid; }
+.rs-threat__points { list-style: none; margin: 20px 0 40px; padding: 0; display: grid; }
 .rs-tp { grid-area: 1 / 1; }
 .rs-tp__n { display: block; font: 500 14px/1 var(--font-text); color: #c8361f; margin-bottom: 14px; }
-.rs-tp h3 { margin: 0; font: 500 clamp(28px, 2.5vw, 36px)/1.1 var(--font-display); letter-spacing: -0.03em; max-width: 16ch; min-height: 2.2em; }
-.rs-tp p { margin: 14px 0 0; font: 400 19px/1.55 var(--font-text); max-width: 34ch; min-height: 4.65em; }
+.rs-tp h3 { margin: 0; font: 500 clamp(40px, 4.3vw, 64px)/1.02 var(--font-display); letter-spacing: -0.045em; max-width: 15ch; min-height: 2.04em; }
+.rs-tp p { margin: 22px 0 0; font: 400 clamp(19px, 1.6vw, 23px)/1.5 var(--font-text); max-width: 40ch; min-height: 3em; color: color-mix(in oklab, var(--ink) 82%, var(--bg)); }
 .rs-tp > * { transition: opacity .35s ease; }
 .rs-tp h3, .rs-tp p { min-height: 1lh; }
 .rs-caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: #c8361f; animation: rs-blink 1s steps(1) infinite; }
@@ -110,9 +110,9 @@ main > section.rs-threat { position: relative; height: 560vh; padding: 0; }
 .rs-tp:not(.is-on) > * { opacity: 0; }
 
 /* the deck: each card rises over the last; the ones under it step back into a stack */
-.rs-deck { position: relative; height: calc(100vh - var(--nav) - 64px); perspective: 1600px; }
+.rs-deck { position: relative; height: calc(100vh - var(--nav) - 120px); perspective: 1600px; }
 .rs-card {
-  position: absolute; left: 50%; top: 50%; width: min(100%, calc((100vh - var(--nav) - 96px) * var(--ar))); aspect-ratio: var(--ar); border-radius: 18px; overflow: clip;
+  position: absolute; left: 50%; top: 50%; width: min(100%, calc((100vh - var(--nav) - 160px) * var(--ar))); aspect-ratio: var(--ar); border-radius: 18px; overflow: clip;
   background: #fff; transform-origin: 50% 0;
   box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 30px 70px -30px rgb(18 18 18 / .35), 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent);
   will-change: transform, opacity;

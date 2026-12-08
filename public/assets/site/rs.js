@@ -143,22 +143,24 @@
       title.style.opacity = sm(p, 0.32, 0.36).toFixed(3);
       // 3. the deck: card n rises from below and lands; the ones under it step back
       const D0 = 0.47, span = (0.98 - D0) / cards.length;
-      const enter = cards.map((_, n) => sm(p, D0 + n * span, D0 + n * span + span * 0.55));
+      const enter = cards.map((_, n) => sm(p, D0 + n * span, D0 + n * span + span * 0.3));
+      const leave = cards.map((_, n) => (n === cards.length - 1 ? 0 : sm(p, D0 + (n + 0.78) * span, D0 + (n + 1) * span)));
       let top = 0;
       enter.forEach((e, n) => { if (e > 0.5) top = n; });
+      // one picture at a time: it comes in from below, stays while its words type, and leaves upward
       cards.forEach((c, n) => {
-        const e = enter[n];
-        const above = enter.slice(n + 1).reduce((s, x) => s + x, 0);   // how many cards now lie over it
-        const y = (1 - e) * innerHeight * 0.9 - above * 26;
-        const sc = (1 - above * 0.05) * (0.96 + 0.04 * e);
-        const rx = (1 - e) * 14;
+        const e = enter[n], l = leave[n];
+        const y = (1 - e) * 90 - l * 110;
+        const sc = 0.92 + 0.08 * e - 0.04 * l;
+        const rx = (1 - e) * 10 - l * 6;
         c.style.transform = `translate3d(-50%, calc(-50% + ${y.toFixed(1)}px), 0) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
-        c.style.opacity = (n === 0 ? sm(p, D0 - 0.02, D0 + 0.06) : Math.min(1, e * 3)).toFixed(3);
-        c.style.setProperty('--dim', Math.min(0.55, above * 0.28).toFixed(3));
+        c.style.opacity = (e * (1 - l)).toFixed(3);
+        c.style.filter = l > 0.01 ? `blur(${(l * 8).toFixed(1)}px)` : '';
+        c.style.setProperty('--dim', '0');
         c.style.zIndex = String(n + 1);
       });
       const pos = Math.max(0, enter.reduce((s, x) => s + x, 0) - 1);
-      strip.style.transform = `translate3d(0, ${(-pos * 92).toFixed(1)}px, 0)`;
+      strip.style.transform = `translate3d(0, ${(-pos * (strip.firstElementChild.offsetHeight || 72)).toFixed(1)}px, 0)`;
       points.forEach((el, n) => { el.classList.toggle('is-on', n === top); el.classList.toggle('is-past', n < top); });
       typed.forEach((o, n) => typeTo(o, n === top ? sm(p, D0 + n * span + span * 0.18, D0 + n * span + span * 0.8) : n < top ? 1 : 0));
     }

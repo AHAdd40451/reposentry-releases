@@ -98,6 +98,24 @@
     const textParts = [...threat.querySelectorAll('.rs-threat__text > *')];
     const cards = [...threat.querySelectorAll('.rs-card')];
     const points = [...threat.querySelectorAll('.rs-tp')];
+    // each point types out as its card comes in, and unwrites as you scroll back
+    const typed = points.map((li) => {
+      const h = li.querySelector('h3'), q = li.querySelector('p');
+      const full = [h.textContent, q.textContent];
+      li.setAttribute('aria-label', full.join(' '));
+      h.setAttribute('aria-hidden', 'true'); q.setAttribute('aria-hidden', 'true');
+      return { h, q, full, last: -1 };
+    });
+    const caret = '<span class="rs-caret"></span>';
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const typeTo = (o, f) => {
+      const total = o.full[0].length + o.full[1].length, n = Math.round(f * total);
+      if (n === o.last) return; o.last = n;
+      const a = Math.min(n, o.full[0].length), b = Math.max(0, n - o.full[0].length);
+      const done = n >= total;
+      o.h.innerHTML = esc(o.full[0].slice(0, a)) + (a < o.full[0].length || (!b && !done) ? caret : '');
+      o.q.innerHTML = esc(o.full[1].slice(0, b)) + (b > 0 && !done ? caret : '') + (done ? caret : '');
+    };
     const sm = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); };
     function upd() {
       const r = threat.getBoundingClientRect();
@@ -128,6 +146,7 @@
         c.style.zIndex = String(n + 1);
       });
       points.forEach((el, n) => { el.classList.toggle('is-on', n === top); el.classList.toggle('is-past', n < top); });
+      typed.forEach((o, n) => typeTo(o, n === top ? sm(p, D0 + n * span + span * 0.18, D0 + n * span + span * 0.8) : n < top ? 1 : 0));
     }
     const lp = () => { upd(); requestAnimationFrame(lp); };
     requestAnimationFrame(lp);

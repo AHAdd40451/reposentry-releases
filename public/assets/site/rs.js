@@ -230,7 +230,8 @@
       const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
       nav.style.setProperty('--k', (() => { const t = clamp(y / 140); return (t * t * (3 - 2 * t)).toFixed(4); })());
       // dark while the dark ground fills the top of the window
-      const overDark = dark.some((d) => { const r = d.getBoundingClientRect(); return r.top <= 10 && r.bottom >= 60; });
+      const mb = document.querySelector('main#top').getBoundingClientRect().bottom;
+      const overDark = mb <= 60 || dark.some((d) => { const r = d.getBoundingClientRect(); return r.top <= 10 && r.bottom >= 60; });
       root.classList.toggle('rs-dark-nav', overDark);
       prog.style.setProperty('--sp', clamp(y / Math.max(1, H)).toFixed(4));
       // the section under the middle of the window
@@ -354,26 +355,23 @@
     requestAnimationFrame(lp);
   }
 
-  // ---------------------------------------------------------------- the close: the two lines meet as you scroll; the button leans toward the pointer
-  const close = document.querySelector('.rs-close');
-  if (close) {
-    const l1 = close.querySelector('.rs-close__l1'), l2 = close.querySelector('.rs-close__l2');
-    const btn = close.querySelector('.rs-close__btn');
-    const word = [...document.querySelectorAll('.rs-foot__word span')];
-    word.forEach((w, i) => { w.style.transitionDelay = (i * 0.04) + 's'; });
-    const tickC = () => {
-      const r = close.getBoundingClientRect();
-      const k = reduced ? 1 : clamp((innerHeight - r.top) / (innerHeight * 0.95));   // 0 as it enters, 1 once it fills the window
-      const off = (1 - (1 - Math.pow(1 - k, 3))) * innerWidth * 0.45;
-      l1.style.setProperty('--c1', off.toFixed(1)); l2.style.setProperty('--c2', off.toFixed(1));
-      // the footer's name rises once the footer is uncovered
-      const f = document.querySelector('footer.closing').getBoundingClientRect();
-      const show = f.top < innerHeight - 40 && r.bottom < innerHeight * 0.75;
-      word.forEach((w) => w.style.setProperty('--fw', show || reduced ? 1 : 0));
-      requestAnimationFrame(tickC);
+  // ---------------------------------------------------------------- the end: as the page lifts off the footer, its words rise; the button leans toward the pointer
+  const foot = document.querySelector('footer.closing');
+  if (foot) {
+    const word = [...foot.querySelectorAll('.rs-foot__word span')];
+    word.forEach((w, i) => { w.style.transitionDelay = (0.15 + i * 0.04) + 's'; });
+    const btn = foot.querySelector('.rs-close__btn');
+    const mainEl = document.querySelector('main#top');
+    const tickF = () => {
+      const m = mainEl.getBoundingClientRect();
+      const open = reduced ? 1 : (m.bottom < innerHeight * 0.55 ? 1 : 0);     // most of the footer is uncovered
+      foot.style.setProperty('--fr', open);
+      word.forEach((w) => w.style.setProperty('--fw', reduced ? 1 : (m.bottom < innerHeight * 0.25 ? 1 : 0)));
+      requestAnimationFrame(tickF);
     };
-    requestAnimationFrame(tickC);
-    if (!reduced) {
+    if (!reduced) foot.style.setProperty('--fr', 0);
+    requestAnimationFrame(tickF);
+    if (!reduced && btn) {
       btn.addEventListener('pointermove', (e) => { const b = btn.getBoundingClientRect(); btn.style.setProperty('--mx', ((e.clientX - b.left - b.width / 2) * 0.25).toFixed(1) + 'px'); btn.style.setProperty('--my', ((e.clientY - b.top - b.height / 2) * 0.35).toFixed(1) + 'px'); });
       btn.addEventListener('pointerleave', () => { btn.style.setProperty('--mx', '0px'); btn.style.setProperty('--my', '0px'); });
     }

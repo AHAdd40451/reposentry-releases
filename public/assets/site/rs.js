@@ -174,10 +174,15 @@
       ground.style.setProperty('--cr', (k * 28).toFixed(1) + 'px');
       // the track: across, from the title to the last slide
       const p = clamp(-r.top / (r.height - vh));
-      const run = Math.max(0, track.scrollWidth - vw);
-      const t = sm(p, 0.06, 0.97);
-      track.style.transform = `translate3d(${(-run * t).toFixed(1)}px, 0, 0)`;
-      wordsRow.style.transform = `translate3d(${(vw * 0.9 - run * t * 1.45).toFixed(1)}px, -50%, 0)`;
+      // stops: the title, then each screen at the middle of the window; the track moves between them and rests on each
+      const stops = [0, ...slides.map((sl) => { const pic = sl.querySelector('.rs-slide__pic'); return pic.offsetLeft + sl.offsetLeft + pic.offsetWidth / 2 - vw * 0.62; })];
+      const MOVE = 0.55, REST = 0.45, segs = stops.length - 1;     // each leg: move for 55% of it, rest for 45%
+      const q = clamp((p - 0.04) / 0.94) * segs;
+      const i = Math.min(segs - 1, Math.floor(q)), f = q - i;
+      const x = stops[i] + (stops[i + 1] - stops[i]) * sm(f, 0, MOVE);
+      const t = x / Math.max(1, stops[segs]);
+      track.style.transform = `translate3d(${(-x).toFixed(1)}px, 0, 0)`;
+      wordsRow.style.transform = `translate3d(${(vw * 0.9 - x * 1.45).toFixed(1)}px, -50%, 0)`;
       // the title steps back and blurs as the first screen comes in
       const go = sm(p, 0.1, 0.3);
       intro.style.transform = `scale(${(1 - 0.12 * go).toFixed(4)})`;

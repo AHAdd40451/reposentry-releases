@@ -129,7 +129,7 @@ html:not(.rs-js) .rs-ans__pics, .rs-still .rs-ans__pics { display: grid; gap: 24
 html:not(.rs-js) .rs-card, .rs-still .rs-card { position: relative; left: auto; top: auto; transform: none; }
 
 /* ---------------------------------------------------------------- clients: on the dark ground, a track that runs sideways as you scroll */
-main > section.rs-cl { position: relative; height: 520vh; padding: 0; }
+main > section.rs-cl { position: relative; height: 700vh; padding: 0; }
 .rs-cl__stage { position: sticky; top: 0; height: 100vh; overflow: clip; color: #fff; }
 .rs-cl__ground { position: absolute; inset: 0; background: #121212; clip-path: inset(var(--ct, 0px) var(--cx, 0px) var(--cb, 0px) var(--cx, 0px) round var(--cr, 0px)); }
 .rs-cl__ground::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 80% 10%, rgb(37 104 243 / .22), transparent 70%); opacity: var(--glow, 1); }

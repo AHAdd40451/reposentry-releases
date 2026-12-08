@@ -149,4 +149,41 @@
     const lp = () => { upd(); requestAnimationFrame(lp); };
     requestAnimationFrame(lp);
   }
+
+  // ---------------------------------------------------------------- clients: the dark ground grows out of the panel above, then the track runs sideways
+  const cl = document.querySelector('.rs-cl');
+  if (cl && !reduced) {
+    const ground = cl.querySelector('.rs-cl__ground');
+    const track = cl.querySelector('.rs-cl__track');
+    const intro = cl.querySelector('.rs-cl__intro');
+    const pics = [...cl.querySelectorAll('.rs-slide__pic')];
+    const bar = cl.querySelector('.rs-cl__bar');
+    const sm = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); };
+    function upd() {
+      const r = cl.getBoundingClientRect(), vh = innerHeight, vw = innerWidth;
+      // the ground: from the size of the security panel as the section comes up, to the whole screen as it docks
+      const enter = sm(1 - r.top / vh, 0.15, 1);
+      const gut = parseFloat(getComputedStyle(root).getPropertyValue('--gut')) || 80;
+      const k = 1 - enter;
+      ground.style.setProperty('--ct', (k * vh * 0.3).toFixed(1) + 'px');
+      ground.style.setProperty('--cb', (k * 32).toFixed(1) + 'px');
+      ground.style.setProperty('--cx', (k * gut).toFixed(1) + 'px');
+      ground.style.setProperty('--cr', (k * 28).toFixed(1) + 'px');
+      // the track: across, from the title to the last slide
+      const p = clamp(-r.top / (r.height - vh));
+      const run = Math.max(0, track.scrollWidth - vw);
+      const t = sm(p, 0.08, 0.96);
+      track.style.transform = `translate3d(${(-run * t).toFixed(1)}px, 0, 0)`;
+      intro.style.setProperty('--io', (1 - sm(p, 0.2, 0.34) * 0.75).toFixed(3));
+      // each picture drifts a little against the track, so it feels deeper than its words
+      pics.forEach((pic) => {
+        const b = pic.getBoundingClientRect();
+        const c = (b.left + b.width / 2 - vw / 2) / vw;
+        pic.style.transform = `translate3d(${(c * -60).toFixed(1)}px, 0, 0) scale(${(1 - Math.min(0.06, Math.abs(c) * 0.08)).toFixed(4)})`;
+      });
+      bar.style.setProperty('--f', t.toFixed(3));
+    }
+    const lp = () => { upd(); requestAnimationFrame(lp); };
+    requestAnimationFrame(lp);
+  }
 })();

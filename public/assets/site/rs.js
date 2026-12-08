@@ -298,4 +298,59 @@
     };
     requestAnimationFrame(tick);
   }
+
+  // ---------------------------------------------------------------- meetings: the drawn call changes scene with the scroll
+  const meet = document.querySelector('.rs-meet');
+  if (meet && !reduced) {
+    const mv = meet.querySelector('.rs-mv');
+    const steps = [...meet.querySelectorAll('.rs-ms')];
+    const lines = [...meet.querySelectorAll('[data-line]')].map((li) => ({ li, full: li.textContent, last: -1 }));
+    lines.forEach((o) => { o.li.setAttribute('aria-label', o.full); o.li.textContent = ''; });
+    const items = [...meet.querySelectorAll('.rs-mv__item')];
+    const evs = [...meet.querySelectorAll('.rs-mv__ev')];
+    const sm = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); };
+    const N = 4;
+    function upd() {
+      const r = meet.getBoundingClientRect();
+      const p = clamp(-r.top / (r.height - innerHeight));
+      const s = p * N;                                        // 0..4: which scene, and how far into it
+      const e = (i) => sm(s, i, i + 0.35);                    // scene i comes in
+      const x = (i) => sm(s, i + 0.75, i + 1);                // scene i leaves (to the next)
+      mv.style.setProperty('--e1', e(1).toFixed(3)); mv.style.setProperty('--x1', x(1).toFixed(3));
+      mv.style.setProperty('--e2', e(2).toFixed(3)); mv.style.setProperty('--x2', x(2).toFixed(3));
+      mv.style.setProperty('--e3', e(3).toFixed(3));
+      // scene 2: the notes type themselves, line after line
+      const typed = sm(s, 1.2, 1.85) * lines.length;
+      lines.forEach((o, n) => {
+        const f = clamp(typed - n), c = Math.round(f * o.full.length);
+        if (c !== o.last) { o.last = c; o.li.innerHTML = o.full.slice(0, c).replace(/&/g, '&amp;').replace(/</g, '&lt;') + (f > 0 && f < 1 ? '<span class="rs-mv__caret"></span>' : ''); }
+        o.li.style.setProperty('--lo', f > 0 ? 1 : 0);
+      });
+      // scene 3: "Make tickets" is pressed, and the action items fly from the summary to the board
+      const press = sm(s, 2.4, 2.48) * (1 - sm(s, 2.5, 2.58));
+      mv.style.setProperty('--press', press.toFixed(3));
+      const fly = sm(s, 2.5, 2.78);
+      mv.style.setProperty('--fly', fly.toFixed(3));
+      items.forEach((it, n) => {
+        const f = sm(s, 2.5 + n * 0.05, 2.72 + n * 0.05);
+        const from = { l: 7.4, t: 57 + n * 8.9, w: 47, h: 7 };          // a row in the summary
+        const to = { l: 63.6, t: 22 + n * 15, w: 29.8, h: 12 };          // a card in To do
+        it.style.left = (from.l + (to.l - from.l) * f).toFixed(2) + '%';
+        it.style.top = (from.t + (to.t - from.t) * f - Math.sin(f * Math.PI) * 6).toFixed(2) + '%';
+        it.style.width = (from.w + (to.w - from.w) * f).toFixed(2) + '%';
+        it.style.height = (from.h + (to.h - from.h) * f).toFixed(2) + '%';
+        it.style.paddingTop = (f * 1.6).toFixed(2) + 'cqw';
+        it.style.setProperty('--lift', Math.sin(f * Math.PI).toFixed(3));
+        it.style.zIndex = f > 0 && f < 1 ? 5 : 2;
+      });
+      // scene 4: the week fills in, then the reminder
+      evs.forEach((ev, n) => ev.style.setProperty('--evo', sm(s, 3.05 + n * 0.05, 3.3 + n * 0.05).toFixed(3)));
+      mv.querySelector('.rs-mv__toast').style.setProperty('--to', sm(s, 3.55, 3.75).toFixed(3));
+      // the words on the left follow the scene
+      const at = Math.min(N - 1, Math.floor(s + 0.1));
+      steps.forEach((el, n) => { el.classList.toggle('is-on', n === at); el.classList.toggle('is-past', n < at); });
+    }
+    const lp = () => { upd(); requestAnimationFrame(lp); };
+    requestAnimationFrame(lp);
+  }
 })();

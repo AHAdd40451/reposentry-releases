@@ -228,7 +228,7 @@
     let lastActive = null;
     const navTick = () => {
       const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
-      root.classList.toggle('rs-pill-nav', y > 40);
+      nav.style.setProperty('--k', (() => { const t = clamp(y / 140); return (t * t * (3 - 2 * t)).toFixed(4); })());
       // dark while the dark ground fills the top of the window
       const overDark = dark.some((d) => { const r = d.getBoundingClientRect(); return r.top <= 10 && r.bottom >= 60; });
       root.classList.toggle('rs-dark-nav', overDark);
@@ -244,8 +244,8 @@
         const lb = act.getBoundingClientRect(), pb = act.parentElement.parentElement.getBoundingClientRect();
         ind.style.width = lb.width + 'px';
         ind.style.transform = `translateX(${(lb.left - pb.left).toFixed(1)}px)`;
-        ind.style.opacity = '';
-      } else ind.style.opacity = '0';
+        ind.style.setProperty('--on', '1');
+      } else ind.style.setProperty('--on', '0');
       requestAnimationFrame(navTick);
     };
     requestAnimationFrame(navTick);

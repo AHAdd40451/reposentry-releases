@@ -353,4 +353,29 @@
     const lp = () => { upd(); requestAnimationFrame(lp); };
     requestAnimationFrame(lp);
   }
+
+  // ---------------------------------------------------------------- the close: the two lines meet as you scroll; the button leans toward the pointer
+  const close = document.querySelector('.rs-close');
+  if (close) {
+    const l1 = close.querySelector('.rs-close__l1'), l2 = close.querySelector('.rs-close__l2');
+    const btn = close.querySelector('.rs-close__btn');
+    const word = [...document.querySelectorAll('.rs-foot__word span')];
+    word.forEach((w, i) => { w.style.transitionDelay = (i * 0.04) + 's'; });
+    const tickC = () => {
+      const r = close.getBoundingClientRect();
+      const k = reduced ? 1 : clamp((innerHeight - r.top) / (innerHeight * 0.95));   // 0 as it enters, 1 once it fills the window
+      const off = (1 - (1 - Math.pow(1 - k, 3))) * innerWidth * 0.45;
+      l1.style.setProperty('--c1', off.toFixed(1)); l2.style.setProperty('--c2', off.toFixed(1));
+      // the footer's name rises once the footer is uncovered
+      const f = document.querySelector('footer.closing').getBoundingClientRect();
+      const show = f.top < innerHeight - 40 && r.bottom < innerHeight * 0.75;
+      word.forEach((w) => w.style.setProperty('--fw', show || reduced ? 1 : 0));
+      requestAnimationFrame(tickC);
+    };
+    requestAnimationFrame(tickC);
+    if (!reduced) {
+      btn.addEventListener('pointermove', (e) => { const b = btn.getBoundingClientRect(); btn.style.setProperty('--mx', ((e.clientX - b.left - b.width / 2) * 0.25).toFixed(1) + 'px'); btn.style.setProperty('--my', ((e.clientY - b.top - b.height / 2) * 0.35).toFixed(1) + 'px'); });
+      btn.addEventListener('pointerleave', () => { btn.style.setProperty('--mx', '0px'); btn.style.setProperty('--my', '0px'); });
+    }
+  }
 })();

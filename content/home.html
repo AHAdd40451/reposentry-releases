@@ -1,0 +1,760 @@
+<!--@head-->
+<script>(function(d){var h=d.documentElement;h.setAttribute('data-type','software');h.setAttribute('data-radius','soft');h.setAttribute('data-ground','sky');h.setAttribute('data-buttons','solid');h.setAttribute('data-motion','');h.classList.add('m-enter','mo-js','sc-js');setTimeout(function(){h.classList.add('m-enter-done')},700);setTimeout(function(){h.classList.add('mo-safe');h.classList.add('sc-safe')},2500)})(document)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Figtree:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f4f4f4; --p-ink: #121212; --p-muted: #696969;
+  --p-accent: #2568f3; --p-accent-ink: #ffffff; --p-action: #2568f3; --p-action-ink: #ffffff;
+  --p-inv-bg: #121212; --p-inv-surface: #1f1f1f; --p-inv-ink: #ffffff; --p-inv-muted: #9b9b9b;
+  --p-inv-accent: #2568f3; --p-inv-accent-ink: #ffffff; --p-inv-action: #2568f3; --p-inv-action-ink: #ffffff;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --display-stretch: 96%;
+}
+</style>
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/ui/window/fragment.css">
+<link rel="stylesheet" href="/assets/ui/diff-review/fragment.css">
+<link rel="stylesheet" href="/assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="/assets/ui/voice/fragment.css">
+<link rel="stylesheet" href="/assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="/assets/ui/cursor/fragment.css">
+<link rel="stylesheet" href="/assets/diagrams/diagram.css">
+<link rel="stylesheet" href="/assets/scenes/scenes.css">
+<link rel="stylesheet" href="/assets/scenes/parts-lock-into-the-whole/scene.css">
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/line-carries-colour/moment.js">
+<link rel="modulepreload" href="/assets/moments/counter-rolls/moment.js">
+<script src="/assets/backgrounds/backgrounds.js"></script>
+<style>
+  /* the nav's logo: the client's own SVG */
+  .nav__logo img { display: block; height: 26px; width: auto; }
+  .nav__logo .logo-mark { display: none; height: 28px; }
+  @media (max-width: 639px) { .nav__logo .logo-full { display: none; } .nav__logo .logo-mark { display: block; } }
+  .footer .nav__logo img { height: 30px; }
+
+  /* the hero collage: the app's own pieces, drawn in the kit's UI tokens */
+  .ly-piece.pc { padding: 16px; font: 400 13px/1.45 var(--font-text); color: var(--u-ink, var(--ink)); background: var(--u-bg, #fff); }
+  .pc h4 { margin: 0; font: 500 14px/1.3 var(--font-text); letter-spacing: -0.005em; }
+  .pc .lbl { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+  .pc .lbl b { color: var(--ink); font-weight: 500; }
+  .pc .chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 999px; font-size: 13px; font-weight: 500; background: color-mix(in oklab, var(--ink) 6%, transparent); white-space: nowrap; }
+  .pc .chip--ok { background: color-mix(in oklab, #16a34a 14%, transparent); color: #166534; }
+  .pc .chip--bad { background: color-mix(in oklab, #dc2626 12%, transparent); color: #991b1b; }
+  .pc .chip--acc { background: color-mix(in oklab, var(--accent) 14%, transparent); color: #1d4fc4; }
+  .pc .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+  .pc .row { display: flex; align-items: center; gap: 8px; }
+  .pc .sp { flex: 1; }
+  .pc .btns { display: flex; gap: 8px; margin-top: 14px; }
+  .pc .b { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 8px; font-size: 13px; font-weight: 500; border: 1px solid var(--line-strong, #d4d4d4); }
+  .pc .b--p { background: var(--action); color: var(--action-ink); border-color: var(--action); }
+  .pc .b--d { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+  /* board */
+  .pc-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: var(--surface) !important; }
+  .pc-board .col > p { margin: 0 0 8px; color: var(--muted); font-size: 13px; font-weight: 500; }
+  .pc-board .tk { background: #fff; border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent); border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+  .pc-board .tk span { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .pc-board .tk.is-hot { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  /* AI check */
+  .pc-check p { margin: 10px 0 0; }
+  .pc-check code, .pc-term, .pc-git code { font-family: var(--font-mono); font-size: 13px; }
+  .pc-check .commit { display: flex; gap: 10px; align-items: center; margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: var(--surface); }
+  .pc-flag { background: #fff7ed !important; }
+  .pc-flag p { margin: 8px 0 0; }
+  /* terminal */
+  .pc-term { background: #121212 !important; color: #e8e8e8; line-height: 1.75; padding: 18px !important; }
+  .pc-term .pr { color: #8a8a8a; }
+  .pc-term .ok { color: #7dd3a0; }
+  .pc-term .bad { color: #ff8f8f; }
+  .pc-alert p { margin: 10px 0 0; }
+  .pc-alert .file { margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: #fef2f2; font-family: var(--font-mono); font-size: 13px; color: #7f1d1d; }
+  .pc-git p { margin: 10px 0 0; }
+  /* milestone, chat, invoice, call */
+  .pc-ms .amt { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; margin-top: 12px; }
+  .pc-ms ul { margin: 12px 0 0; padding: 0; list-style: none; }
+  .pc-ms li { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid color-mix(in oklab, var(--ink) 8%, transparent); }
+  .pc-msg { display: flex; flex-direction: column; gap: 8px; background: var(--surface) !important; }
+  .pc-msg .m { align-self: flex-start; max-width: 92%; padding: 8px 11px; border-radius: 12px 12px 12px 4px; background: #fff; }
+  .pc-msg .m.me { align-self: flex-end; border-radius: 12px 12px 4px 12px; background: var(--action); color: #fff; }
+  .pc-inv .amt { font-size: 22px; font-weight: 500; margin-top: 8px; }
+  .pc-call ul { margin: 10px 0 0; padding-left: 18px; }
+  .pc-call li { margin: 2px 0; }
+  .pc-day p { margin: 8px 0 0; }
+
+  /* the board in the app frame (app-frame recipe, page CSS) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  /* the bento's panels, one height for the group */
+  #workspace .panel { --p-h: 320px; }
+  @media (min-width: 1024px) { #workspace .group + .grid .panel { flex: 0 0 auto; height: min(56svh, 500px); } }
+  @media (max-width: 639px) { #workspace .panel { --p-h: 216px; } }
+
+  /* security: the facts as plain lines */
+  .facts { margin: var(--s-5) 0 0; padding: 0; list-style: none; }
+  .facts li { padding: var(--s-3) 0; border-top: 1px solid var(--line); font-size: var(--t-body); }
+  .facts li b { font-weight: 500; }
+
+  /* clients: the screens of the tabs */
+  .cl { width: min(440px, 100%); padding: 20px; font-size: 14px; }
+  .cl h4 { margin: 0; font: 500 16px/1.3 var(--font-text); }
+  .cl p { margin: 6px 0 0; color: var(--u-muted, var(--muted)); }
+  .cl .fld { margin-top: 14px; }
+  .cl .fld label { display: block; font-size: 13px; color: var(--u-muted, var(--muted)); margin-bottom: 6px; }
+  .cl .in { display: flex; align-items: center; height: 40px; padding: 0 12px; border: 1px solid var(--u-line-2, #ddd); border-radius: 8px; background: var(--u-bg); }
+  .cl .row { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .cl .sp { flex: 1; }
+  .cl .amt { font-size: 32px; font-weight: 500; letter-spacing: -0.02em; margin-top: 12px; }
+  .cl ul { list-style: none; margin: 14px 0 0; padding: 0; }
+  .cl li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--u-line); }
+  .cl .n { margin-left: auto; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: var(--u-accent); color: var(--u-accent-ink); font-size: 12px; display: grid; place-items: center; }
+  .cl .sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  #clients .frame { --fade-h: 0px; }
+
+  /* pricing: the figures across the wrap, then what the plan holds */
+  .price-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--s-8); }
+  .price-stats .t-stat { font-size: clamp(34px, 1.4vw + 24px, 44px); line-height: 1.1; }
+  .included { margin-top: var(--s-8); }
+  .included ul { margin: var(--s-4) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3) 24px; }
+  .included li { font-size: var(--t-body); }
+  @media (max-width: 639px) { .price-stats .t-stat { font-size: 28px; } }
+  @media (max-width: 1023px) { .price-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .included ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .included ul { grid-template-columns: minmax(0, 1fr); } .included .t-label { margin-bottom: var(--s-3); } }
+
+  /* clients: room between the tabs and the words of the open one */
+  #clients .tabs { margin-top: var(--s-6); }
+  #clients [role="tabpanel"] { margin-top: var(--s-5); max-width: 46ch; }
+  #clients [role="tabpanel"] p { margin: 0; font-size: var(--t-lead); line-height: 1.5; }
+
+
+  /* close-word: the name runs from line to line */
+  .close__word { font-size: min(calc((100vw - 2 * var(--gut)) / 5), 254px); white-space: nowrap; line-height: 1; padding-top: .04em; }
+
+  /* the scene's screen: the RepoSentry project overview, cut along its panels */
+  .rs .pl__bar { display: flex; align-items: center; gap: 14px; padding: 0 16px; color: var(--muted); }
+  .rs .pl__bar b { color: var(--ink); font-weight: 500; }
+  .rs .pl__bar .dots { display: inline-flex; gap: 5px; margin-right: 6px; } .rs .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
+  .rs .pl__bar .tab { padding: 4px 10px; border-radius: 6px; } .rs .pl__bar .tab.on { background: var(--surface); color: var(--ink); }
+  .rs .pl__side { padding: 14px 12px; display: grid; align-content: start; gap: 4px; color: var(--muted); }
+  .rs .pl__side span { padding: 6px 8px; border-radius: 6px; display: flex; align-items: center; gap: 8px; } .rs .pl__side span.on { background: var(--surface); color: var(--ink); }
+  .rs .pl__side span i { width: 8px; height: 8px; border-radius: 3px; flex: none; }
+  .rs .pl__side small { margin: 10px 8px 2px; font-size: 13px; color: var(--muted); }
+  .rs .pl__main { padding: 18px 20px; display: grid; align-content: start; gap: 12px; }
+  .rs .pl__title { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; margin: 0; }
+  .rs .phase { display: flex; gap: 6px; }
+  .rs .phase span { flex: 1; padding: 6px 8px; border-radius: 6px; background: var(--surface); color: var(--muted); font-size: 13px; }
+  .rs .phase span.on { background: color-mix(in oklab, var(--accent) 14%, transparent); color: #1d4fc4; font-weight: 500; }
+  .rs table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .rs th { text-align: left; font-weight: 400; color: var(--muted); padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .rs td { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .rs td.n, .rs th.n { text-align: right; }
+  .rs th + th, .rs td + td { padding-left: 14px; }
+  .rs .bar { position: relative; display: block; height: 8px; border-radius: 4px; background: var(--surface); overflow: clip; width: min(120px, 100%); }
+  .rs .bar b { position: absolute; inset: 0; width: calc(var(--v) * 100%); background: var(--accent); border-radius: 4px; }
+  .rs .talk { background: color-mix(in oklab, var(--accent) 12%, transparent); border-radius: 4px; padding: 0 4px; margin: 0 -4px; }
+  .rs .pl__insp { padding: 16px 14px; display: grid; align-content: start; gap: 10px; }
+  .rs .pl__insp h4 { margin: 0; font: 500 13px/1.4 var(--font-text); color: var(--muted); }
+  .rs .note { display: grid; gap: 4px; padding: 10px; border-radius: 8px; background: var(--surface); font-size: 13px; }
+  .rs .note b { font-weight: 500; display: flex; align-items: center; gap: 6px; }
+  .rs .note b i { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-style: normal; background: var(--accent); color: var(--accent-ink); }
+  .rs .agent b i { background: var(--ink); color: var(--bg); }
+  @media (max-width: 767px) { .rs .pl__bar .tab:last-child { display: none; } .rs .pl__main { padding: 16px; } }
+
+  /* one big button for the main action: the hero's and the close's are the same */
+  .close--word .btn { height: 64px; padding-inline: var(--s-6); font-size: var(--t-lead); }
+  @media (max-width: 1023px) { .close--word .btn { height: 56px; } }
+
+  /* the tools RepoSentry works with, beside the questions */
+  .works { margin-top: var(--s-7); }
+  .works ul { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; gap: var(--s-3); }
+  .works li { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-body); }
+  .works img { width: 24px; height: 24px; }
+
+  @media (max-width: 639px) {
+    .nav__actions .nav__link { display: none; }
+    /* the collage is smaller on a phone: each piece keeps only what fits */
+    .pc-board { height: 46% !important; }
+    .pc-check { left: 4% !important; width: 92% !important; top: 54% !important; height: 42% !important; }
+    .pc-flag, .pc-day, .pc-board .col > p, .pc-board .tk span { display: none; }
+    .pc-board .tk:nth-of-type(n+2), .pc-day p, .pc-check .commit, .pc-alert .file, .pc-alert p, .pc-git p, .pc-ms ul, .pc-call ul, .pc-flag p, .pc-msg .m:nth-of-type(n+3) { display: none; }
+    .ly-piece.pc { padding: 10px; }
+    .pc-term { padding: 10px !important; line-height: 1.5; }
+    .pc-term div:nth-child(2) { display: none; }
+  }
+
+  #clients .frame { aspect-ratio: auto; height: clamp(320px, 46svh, 420px); }
+  @media (max-width: 639px) {
+    #faq .works { margin-top: var(--s-5); }
+    #faq .works ul { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
+    #faq .works__more { display: none; }
+    .pc-board .tk, .pc-board .tk.is-hot { background: transparent; border: 0; box-shadow: none; padding: 2px 0; }
+  }
+  /* clients: three facts under the tour */
+  .cl-facts { margin-top: var(--s-8); }
+  .cl-facts h3 { margin: 0; font: 500 var(--t-card)/1.3 var(--font-text); }
+  .cl-facts p { margin: var(--s-2) 0 0; }
+
+  /* the hero's lead keeps one more line of room */
+  .hero--triptych .hero__lead { max-width: 32ch; }
+</style>
+<!--@header-->
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top" aria-label="RepoSentry"><img class="logo-full" src="/brand/reposentry-logo.svg" alt="RepoSentry" width="145" height="26"><img class="logo-mark" src="/brand/reposentry-mark.svg" alt="" width="28" height="28"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#product">Board <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Run the work</p>
+              <a href="#product">Board<span>Tickets the AI checks</span></a>
+              <a href="#workspace">Calls and chat<span>AI notes after every call</span></a>
+              <a href="#clients">Clients<span>Milestones, invoices, free accounts</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Keep it safe</p>
+              <a href="#security">Repo checks<span>Before npm install runs</span></a>
+              <a href="/scan">Free repo check<span>Paste any public GitHub link</span></a>
+            </div>
+            <div class="menu-col span-3 start-10">
+              <p class="t-label">Get the app</p>
+              <a href="/download">Download<span>Windows 10 and 11</span></a>
+              <a href="#pricing">Pricing<span>$10 a month for 5 people</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#workspace">Workspace</a></div>
+      <div class="nav__item"><a class="nav__link" href="#security">Security</a></div>
+      <div class="nav__item"><a class="nav__link" href="#clients">Clients</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pricing">Pricing</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="/scan">Check a repo</a>
+      <a class="btn btn--primary" href="/download">Start free trial</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+<!--@main-->
+  <!-- type: software
+       deal: hero triptych, nav nav-centre, close close-word, footer footer-columns (dealt footer-dark; the client asked for a light page), rhythm space, buttons solid, mark: the client's own logo, ground sky, effect grain-gradient in the clients frame
+       moments: line-carries-colour (security, on the surface ground), counter-rolls (pricing) -->
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">Secure app for software houses</h1>
+        <p class="hero__lead">Board, client portal, encrypted chat and calls, and a malware check on every repo your team clones. $10 a month for 5 people.</p>
+      </div>
+      <div class="ly-collage span-6 start-4" role="img" aria-label="Three views of RepoSentry: a board where the AI marks a ticket done from a push, a take-home test repo blocked before npm install, and a client approving a milestone">
+        <div class="ly-collage__set is-on">
+          <div class="ly-piece pc pc-board" style="left: 4%; top: 4%; width: 92%; height: 42%">
+            <div class="col"><p>To do</p><div class="tk">Add Apple Pay<span>RS-158</span></div><div class="tk">Coupon field on mobile<span>RS-160</span></div><div class="tk">Saved cards screen<span>RS-133</span></div></div>
+            <div class="col"><p>In review</p><div class="tk is-hot">Safari login redirect<span>RS-142 · 1 push</span></div><div class="tk">Order emails in Urdu<span>RS-149</span></div><div class="tk">Tax by province<span>RS-129</span></div></div>
+            <div class="col"><p>Done</p><div class="tk">Retry failed payments<span>RS-151</span></div><div class="tk">Cart badge count<span>RS-137</span></div><div class="tk">Guest checkout<span>RS-126</span></div></div>
+          </div>
+          <div class="ly-piece pc pc-check" style="left: 4%; top: 50%; width: 56%; height: 24%">
+            <div class="row"><span class="dot"></span><h4>AI check on RS-142</h4><span class="sp"></span><span class="chip chip--ok">Done</span></div>
+            <p>The return path now survives the Safari redirect.</p>
+            <div class="commit"><code>a3f9c21</code><span>fix: keep return path</span></div>
+          </div>
+          <div class="ly-piece pc pc-flag" style="left: 64%; top: 50%; width: 32%; height: 24%">
+            <span class="chip chip--bad">No code</span>
+            <h4 style="margin-top:10px">RS-137 moved to Done</h4>
+            <p>No push touches the cart badge yet.</p>
+          </div>
+          <div class="ly-piece pc pc-day" style="left: 4%; top: 78%; width: 92%; height: 18%">
+            <div class="row"><span class="dot"></span><h4>Daily report, Tuesday</h4><span class="sp"></span><span class="lbl">14 pushes</span></div>
+            <p>6 tickets finished by code, 1 moved to Done without it. Hamza and Sana pushed the most.</p>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece pc pc-term" style="left: 4%; top: 4%; width: 92%; height: 27%">
+            <div><span class="pr">$</span> git clone take-home-test</div>
+            <div><span class="pr">RepoSentry</span> checking 214 files before anything runs</div>
+            <div class="bad">Blocked: package.json postinstall downloads and runs a file</div>
+            <div class="ok">npm install stopped. Nothing ran.</div>
+          </div>
+          <div class="ly-piece pc pc-alert" style="left: 4%; top: 35%; width: 56%; height: 39%">
+            <div class="row"><span class="chip chip--bad">Malicious repo</span><span class="sp"></span><span class="lbl">just now</span></div>
+            <h4 style="margin-top:10px">take-home-test was blocked</h4>
+            <p>An install script fetches code from an IP address and starts it hidden.</p>
+            <div class="file">scripts/setup.js · line 12</div>
+            <div class="btns"><span class="b b--d">Delete repo</span><span class="b">Ask AI</span></div>
+          </div>
+          <div class="ly-piece pc pc-git" style="left: 64%; top: 35%; width: 32%; height: 39%">
+            <span class="chip chip--acc">GitHub Watch</span>
+            <h4 style="margin-top:10px">Force-push on main undone</h4>
+            <p>3 commits restored on <code>checkout-app</code>.</p>
+            <p class="lbl" style="margin-top:12px">Restored 40 seconds after the push</p>
+          </div>
+          <div class="ly-piece pc pc-day" style="left: 4%; top: 78%; width: 92%; height: 18%">
+            <div class="row"><span class="chip chip--bad">Commit stopped</span><span class="sp"></span><span class="lbl">checkout-api</span></div>
+            <p>A .env file with a Stripe key was left out of the commit. Nothing reached GitHub.</p>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece pc pc-ms" style="left: 4%; top: 4%; width: 58%; height: 38%">
+            <div class="lbl">Milestone 2 · <b>Checkout flow</b></div>
+            <div class="amt">$1,200</div>
+            <ul><li><span class="chip chip--ok">Approved</span><span>by the client today</span></li><li><span class="chip">Due</span><span>14 December</span></li></ul>
+          </div>
+          <div class="ly-piece pc pc-msg" style="left: 66%; top: 4%; width: 30%; height: 38%">
+            <span class="lbl">Encrypted chat</span>
+            <span class="m">Tested on my phone. Works well.</span>
+            <span class="m me">Great, invoice is on the milestone.</span>
+            <span class="m">Paid.</span>
+          </div>
+          <div class="ly-piece pc pc-inv" style="left: 4%; top: 46%; width: 44%; height: 22%">
+            <div class="row"><span class="lbl">Invoice INV-0042</span><span class="sp"></span><span class="chip chip--ok">Paid</span></div>
+            <div class="amt">$1,200.00</div>
+          </div>
+          <div class="ly-piece pc pc-call" style="left: 52%; top: 46%; width: 44%; height: 22%">
+            <div class="row"><span class="chip chip--acc">AI notes</span><span class="lbl">Client call, 24 min</span></div>
+            <ul><li>Ship Apple Pay next</li><li>Invoice on approval</li></ul>
+          </div>
+          <div class="ly-piece pc pc-day" style="left: 4%; top: 72%; width: 92%; height: 24%">
+            <div class="row"><span class="lbl">Client view · <b>Checkout app</b></span><span class="sp"></span><span class="chip chip--acc">Testing phase</span></div>
+            <p>12 tickets done, 4 in progress. The client sees the board, the milestones and this chat, not your team’s other work.</p>
+          </div>
+        </div>
+      </div>
+      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="/download">Start free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+    </div></div>
+  </section>
+
+  <section class="sc" id="overview" data-big-scene="parts-lock-into-the-whole" data-big-scene-opts='{"hold": 1}' style="--h: 1" aria-labelledby="pl-h">
+    <div class="sc__stage">
+      <p class="pl__word" aria-hidden="true">Checkout</p>
+      <div class="pl__ui rs" data-ui role="img" aria-label="The RepoSentry overview of the Checkout app project: its phase, the open tickets with their progress, and comments from the team and the AI">
+        <div class="pl__panel pl__bar"><span class="dots"><i></i><i></i><i></i></span><b>RepoSentry</b> <span class="tab">Board</span><span class="tab on">Overview</span><span class="tab">Vault</span><span class="tab">Milestones</span></div>
+        <div class="pl__panel pl__side"><small>Projects</small><span class="on"><i style="background:#2568f3"></i>Checkout app</span><span><i style="background:#16a34a"></i>Rider app</span><span><i style="background:#f59e0b"></i>Admin portal</span><small>Team</small><span>Web team</span><span>Mobile team</span></div>
+        <div class="pl__panel pl__main">
+          <p class="pl__title"><span class="pl__title-word">Checkout</span> app</p>
+          <div class="phase"><span>Planning</span><span>Build</span><span class="on">Testing</span><span>Launch</span></div>
+          <table>
+            <thead><tr><th>Ticket</th><th>Who</th><th class="n">Pushes</th><th>Done</th></tr></thead>
+            <tbody>
+              <tr><td>Safari login redirect</td><td>Hamza</td><td class="n" data-layer="1">3</td><td><span class="bar"><b data-layer="1" data-ink="x" style="--v:1"></b></span></td></tr>
+              <tr><td class="talk" data-layer="2">Add Apple Pay</td><td>Sana</td><td class="n" data-layer="1">5</td><td><span class="bar"><b data-layer="1" data-ink="x" style="--v:.6"></b></span></td></tr>
+              <tr><td>Order emails in Urdu</td><td>Bilal</td><td class="n" data-layer="1">2</td><td><span class="bar"><b data-layer="1" data-ink="x" style="--v:.4"></b></span></td></tr>
+              <tr><td>Cart badge count</td><td>Hamza</td><td class="n" data-layer="3">0</td><td><span class="bar"><b data-layer="1" data-ink="x" style="--v:.1"></b></span></td></tr>
+              <tr><td>Retry failed payments</td><td>Mahnoor</td><td class="n" data-layer="1">4</td><td><span class="bar"><b data-layer="1" data-ink="x" style="--v:1"></b></span></td></tr>
+              <tr><td>Tax by province</td><td>Bilal</td><td class="n" data-layer="1">6</td><td><span class="bar"><b data-layer="1" data-ink="x" style="--v:1"></b></span></td></tr>
+              <tr><td>Coupon field on mobile</td><td>Zeeshan</td><td class="n" data-layer="1">1</td><td><span class="bar"><b data-layer="1" data-ink="x" style="--v:.2"></b></span></td></tr>
+              <tr><td>Saved cards screen</td><td>Sana</td><td class="n" data-layer="1">3</td><td><span class="bar"><b data-layer="1" data-ink="x" style="--v:.9"></b></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pl__panel pl__insp">
+          <h4>Comments</h4>
+          <div class="note" data-layer="2"><b><i>SA</i>Sana</b>Apple Pay needs the client’s merchant ID. Asked in their chat.</div>
+          <div class="note agent" data-layer="3"><b><i>AI</i>RepoSentry AI</b>Cart badge count has no pushes. Moved it back to In review.</div>
+          <div class="note" data-layer="4"><b><i>NS</i>Client</b>Approved milestone 2. Invoice paid.</div>
+        </div>
+      </div>
+      <div class="pl__spec">
+        <h2 id="pl-h">The whole RepoSentry app in one window</h2>
+        <dl><div><dt>Runs on</dt><dd>Windows 10 and 11</dd></div><div><dt>Engine</dt><dd>Written in Rust</dd></div><div><dt>Chat and notes</dt><dd>End-to-end encrypted</dd></div><div><dt>Clients</dt><dd>Free accounts</dd></div></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="product" aria-labelledby="product-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 class="span-5" id="product-h">RepoSentry’s board checks tickets against code</h2>
+        <div class="span-6 start-7 stack-4">
+          <p>Write a few lines or paste a screenshot and the AI writes the ticket. Every day it reads the team’s pushes and marks the tickets the code really finished.</p>
+          <a class="link" href="#workspace">See calls, chat and videos</a>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="The RepoSentry board for a checkout app: the list of tickets beside an open push, where the AI says the push finishes ticket RS-142" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="To do" data-work="In review" data-done="Done">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Checkout app <i>/</i> <b>Board</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3" width="3" height="10" rx="1"/><rect x="6.5" y="3" width="3" height="7" rx="1"/><rect x="10.5" y="3" width="3" height="5" rx="1"/></svg>Board<em>24</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Overview</span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Milestones<em>3</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Vault</span>
+                <span class="ui-win__label">Repos</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>checkout-web</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>checkout-api</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Who</span><span>Ticket</span><span>Status</span><span>Age</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">HA</span><span class="ui-win__who">Hamza</span><span class="ui-win__sub">RS-142 · Safari login redirect</span><span class="ui-win__st is-done" data-st>Done</span><span class="ui-win__age">2m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">SA</span><span class="ui-win__who">Sana</span><span class="ui-win__sub">RS-158 · Add Apple Pay</span><span class="ui-win__st" data-st>To do</span><span class="ui-win__age">1h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">BI</span><span class="ui-win__who">Bilal</span><span class="ui-win__sub">RS-149 · Order emails in Urdu</span><span class="ui-win__st is-you" data-st>In review</span><span class="ui-win__age">3h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">ZE</span><span class="ui-win__who">Zeeshan</span><span class="ui-win__sub">RS-160 · Coupon field on mobile</span><span class="ui-win__st" data-st>To do</span><span class="ui-win__age">5h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">MA</span><span class="ui-win__who">Mahnoor</span><span class="ui-win__sub">RS-151 · Retry failed payments</span><span class="ui-win__st is-done" data-st>Done</span><span class="ui-win__age">1d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">HA</span><span class="ui-win__who">Hamza</span><span class="ui-win__sub">RS-137 · Cart badge count</span><span class="ui-win__st is-you" data-st>No code</span><span class="ui-win__age">1d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">SA</span><span class="ui-win__who">Sana</span><span class="ui-win__sub">RS-133 · Saved cards screen</span><span class="ui-win__st is-done" data-st>Done</span><span class="ui-win__age">2d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">BI</span><span class="ui-win__who">Bilal</span><span class="ui-win__sub">RS-129 · Tax by province</span><span class="ui-win__st is-done" data-st>Done</span><span class="ui-win__age">3d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">ZE</span><span class="ui-win__who">Zeeshan</span><span class="ui-win__sub">RS-126 · Guest checkout</span><span class="ui-win__st is-done" data-st>Done</span><span class="ui-win__age">4d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">MA</span><span class="ui-win__who">Mahnoor</span><span class="ui-win__sub">RS-121 · Address autocomplete</span><span class="ui-win__st is-done" data-st>Done</span><span class="ui-win__age">5d</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-diff" data-ui="diff-review">
+            <div class="ui-diff__head">
+              <svg class="ui-icon ui-diff__fold" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg>
+              <span class="ui-diff__tool" aria-hidden="true"><img src="/assets/ui/icons/typescript.svg" alt=""></span>
+              <span class="ui-diff__repo">checkout-web</span><i class="ui-diff__slash" aria-hidden="true">/</i>
+              <span class="ui-diff__path"><span class="ui-diff__dir">src/auth/</span><b>redirect.ts</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-diff__stat"><b class="is-add"><span class="ui-diff__was">+3</span><span class="ui-diff__now">+4</span></b><b class="is-del"><span class="ui-diff__was">&minus;2</span><span class="ui-diff__now">&minus;3</span></b><span class="ui-diff__bar" aria-hidden="true"><i class="is-add"></i><i class="is-add"></i><i class="is-add"></i><i class="is-del"></i><i class="is-del"></i></span></span>
+            </div>
+            <div class="ui-diff__hunk"><span>@@ -18,10 +18,11 @@</span> <em class="ui-diff__sig">export function afterLogin(req) {</em></div>
+            <div class="ui-diff__lines">
+              <div class="ui-diff__ln"><i>18</i><i>18</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">const</span> url = <span class="k">new</span> <span class="f">URL</span>(req.url);</span></div>
+              <div class="ui-diff__ln is-del"><i>19</i><i></i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">const</span> back = <mark class="ui-diff__w">url.searchParams.<span class="f">get</span>(<span class="s">"next"</span>)</mark>;</span></div>
+              <div class="ui-diff__ln is-add"><i></i><i>19</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">const</span> back = <mark class="ui-diff__w"><span class="f">readReturnPath</span>(req)</mark>;</span></div>
+              <div class="ui-diff__ln is-target" data-diff-target><i>20</i><i>20</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">if</span> (!back) <span class="k">return</span> <mark class="ui-diff__w"><span class="s">"/"</span></mark>;</span></div>
+              <div class="ui-diff__sug" data-diff-sug><div class="ui-diff__ln is-add"><i></i><i>20</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">if</span> (!back) <span class="k">return</span> <mark class="ui-diff__w"><span class="s">"/account"</span></mark>;</span></div></div>
+              <div class="ui-diff__thread">
+                <div class="ui-diff__by">
+                  <span class="ui-agent" aria-hidden="true"></span>
+                  <span class="ui-diff__name">RepoSentry AI</span>
+                  <span class="ui-diff__time">2m</span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-diff__act" data-diff-act>
+                    <button class="ui-btn ui-btn--sm ui-diff__apply" type="button" tabindex="-1" data-diff-apply><span class="ui-diff__lbl">Move RS-142 to Done</span><i class="ui-diff__spin" aria-hidden="true"></i></button>
+                    <span class="ui-chip ui-diff__done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span>
+                  </span>
+                </div>
+                <div class="ui-diff__msg">This push finishes RS-142: the return path now survives the Safari redirect.</div>
+              </div>
+              <div class="ui-diff__ln"><i>21</i><i>21</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">if</span> (!<span class="f">sameSite</span>(back)) <span class="k">return</span> <span class="s">"/"</span>;</span></div>
+              <div class="ui-diff__ln is-del"><i>22</i><i></i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>cookies.<span class="f">delete</span>(<mark class="ui-diff__w"><span class="s">"next"</span></mark>);</span></div>
+              <div class="ui-diff__ln is-add"><i></i><i>22</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>cookies.<span class="f">delete</span>(<mark class="ui-diff__w"><span class="s">"rs_return"</span></mark>);</span></div>
+              <div class="ui-diff__ln is-add"><i></i><i>23</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>log.<span class="f">info</span>(<span class="s">"login return"</span>, back);</span></div>
+              <div class="ui-diff__ln"><i>23</i><i>24</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">return</span> back;</span></div>
+              <div class="ui-diff__ln"><i>24</i><i>25</i><span class="ui-diff__code" data-i="0">}</span></div>
+              <div class="ui-diff__ln"><i>25</i><i>26</i><span class="ui-diff__code" data-i="0"></span></div>
+              <div class="ui-diff__ln"><i>26</i><i>27</i><span class="ui-diff__code" data-i="0"><span class="k">function</span> <span class="f">readReturnPath</span>(req) {</span></div>
+              <div class="ui-diff__ln"><i>27</i><i>28</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">return</span> req.cookies.<span class="f">get</span>(<span class="s">"rs_return"</span>);</span></div>
+              <div class="ui-diff__ln"><i>28</i><i>29</i><span class="ui-diff__code" data-i="0">}</span></div>
+              <div class="ui-diff__ln"><i>29</i><i>30</i><span class="ui-diff__code" data-i="0"></span></div>
+              <div class="ui-diff__ln"><i>30</i><i>31</i><span class="ui-diff__code" data-i="0"><span class="k">export default</span> afterLogin;</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="workspace" aria-labelledby="workspace-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="workspace-h">Chat, calls and videos in one workspace. <span class="muted">Every call can leave notes behind.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Ask AI what the team decided</h3>
+            <p>Answers come from your calls, chats and tickets, and only from what you’re allowed to see.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:40px;--ay-sm:16px" data-ui-loop>
+                <div class="ui ui-panel ui-chat" data-ui="chat">
+                  <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Ask AI · Checkout app</div><span class="ui-spacer"></span></div>
+                  <div class="ui-chat__body">
+                    <div class="ui-chat__day">Today, 10:12</div>
+                    <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">What did we agree on failed payments?</span></div>
+                    <div class="ui-msg ui-msg--bot" data-chat-a>
+                      <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                      <span class="ui-msg__col">
+                        <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="ui-chat__answer">Retry three times, then email the customer. Bilal owns it, and <b>RS-151</b> was made from the call.</span>
+                        <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Call notes, Tuesday</span></span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="ui-chat__input"><span class="ui-chat__ph">Ask about this project</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Calls with AI notes</h3>
+            <p>Decisions and action items, with owners, when the call ends.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max:264px;--ax:max(24px, 50% - 132px);--ay:32px">
+                <div class="ui ui-panel ui-voice" data-ui="voice" data-ui-still>
+                  <div class="ui-voice__top"><span class="ui-chip ui-chip--ink">AI notes on</span><span class="ui-spacer"></span><span class="ui-voice__time" data-voice-time>14:02</span></div>
+                  <div class="ui-voice__orb" data-voice-orb></div>
+                  <div class="ui-voice__who"><span class="ui-voice__name">Weekly sync</span><span class="ui-voice__with">5 people</span></div>
+                  <div class="ui-voice__cap" data-voice-cap>Bilal ships the retry fix by Friday.</div>
+                  <div class="ui-voice__bar">
+                    <span class="ui-voice__btn" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="6" y="2" width="4" height="8" rx="2"/><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5V14"/></svg></span>
+                    <span class="ui-voice__wave" aria-hidden="true"><i style="--h:4"></i><i style="--h:7"></i><i style="--h:12"></i><i style="--h:9"></i><i style="--h:16"></i><i style="--h:11"></i><i style="--h:20"></i><i style="--h:14"></i><i style="--h:8"></i><i style="--h:17"></i><i style="--h:12"></i><i style="--h:6"></i><i style="--h:10"></i><i style="--h:18"></i><i style="--h:13"></i><i style="--h:7"></i></span>
+                    <span class="ui-voice__btn ui-voice__end" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.2 9.6c3.4-2.6 8.2-2.6 11.6 0l-1.1 1.9-2.5-.9V8.9a7.5 7.5 0 0 0-4.4 0v1.7l-2.5.9z"/></svg></span>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Chat only your team reads</h3>
+          <p>Encrypted on your computers before it’s sent.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-corner" style="--ax:max(24px, 50% - 190px);--ay:48px">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="1">HA</span><span class="ui-note__text"><span class="ui-note__title">Hamza in #checkout<time>now</time></span><span class="ui-note__body">Pushed the Safari fix, can you test?</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Reply</span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="3">SA</span><span class="ui-note__text"><span class="ui-note__title">Sana<time>4m</time></span><span class="ui-note__body">Sent you the Apple Pay keys, in the Vault</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span><span class="ui-note__text"><span class="ui-note__title">End-to-end encrypted<time>12m</time></span><span class="ui-note__body">Only people in this chat can read it</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Videos with one link</h3>
+          <p>Record your screen and camera, then share it to any browser.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-corner" style="--ax:max(24px, 50% - 190px);--ay:48px">
+              <div class="ui ui-panel ui-cursor" data-ui="cursor">
+                <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Walkthrough</div><span class="ui-spacer"></span><span class="ui-chip ui-cursor__state" data-cur-state data-done="Shared">4:12</span></div>
+                <div class="ui-cursor__body">
+                  <div class="ui-cursor__text">A comment at 1:42: “Can the coupon field sit above the total?”</div>
+                  <div class="ui-cursor__row">
+                    <span class="ui-cursor__ico" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m7 6.5 3 1.5-3 1.5z"/></svg></span>
+                    <span class="ui-cursor__what"><span class="ui-cursor__name">Transcript and chapters</span><span class="ui-cursor__sub" data-cur-sub data-done="Link copied">Ready when you stop</span></span>
+                  </div>
+                </div>
+                <div class="ui-cursor__foot">
+                  <span class="ui-spacer"></span>
+                  <button class="ui-btn ui-cursor__go" type="button" data-cur-btn data-busy="Copying" data-done="Copied"><span class="ui-spin ui-cursor__spin" aria-hidden="true"></span><svg class="ui-cursor__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-cur-label>Copy link</span></button>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="security" aria-labelledby="security-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="security-h">Security that checks every clone before it runs</h2>
+          <p class="t-lead" style="margin-top: var(--s-5)">Fake job tests hide malware in install scripts. RepoSentry reads each repo on the developer’s computer before npm install, an editor or a script can start it.</p>
+          <ul class="facts">
+            <li><b>Install scripts blocked.</b> The hidden code behind most fake tests never runs.</li>
+            <li><b>Secrets stay out of git.</b> Keys and .env files can’t be committed.</li>
+            <li><b>Force-pushes undone.</b> GitHub Watch restores what malware rewrites.</li>
+            <li><b>Your code stays on the computer.</b> Only suspicious lines go to the AI.</li>
+          </ul>
+          <a class="link" href="/scan" style="display:inline-block;margin-top:var(--s-5)">Check a public repo for free</a>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <div class="dg" data-diagram><script type="application/json">{"layout": "lanes", "alt": "A cloned repo goes through RepoSentry first: npm install is blocked, VS Code opens the code, and the .env file is kept out of git.", "curve": "curve", "ground": "dots", "input": {"label": "git clone", "icon": "github", "meta": "take-home-test"}, "core": {"label": "RepoSentry", "icon": "ui:shield"}, "lanes": [{"label": "npm install", "icon": "npm", "meta": "blocked"}, {"label": "VS Code", "icon": "file:file-type-vscode", "meta": "opened safely", "done": true}, {"label": ".env", "icon": "ui:lock", "meta": "kept out of git", "done": true}]}</script></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" aria-labelledby="pricing-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="grid">
+        <h2 class="span-5" id="pricing-h">One plan for the whole app</h2>
+        <div class="span-6 start-7 stack-4">
+          <p>Every part of RepoSentry, with 50 AI checks per person a month. Add 250 checks for $5 when you need more. Cancel any time.</p>
+          <a class="link" href="#faq">Read the questions about billing</a>
+        </div>
+      </div>
+      <div class="stats price-stats" data-moment="counter-rolls">
+        <div class="stat"><p class="t-stat">$10</p><p class="t-small muted">a month for your first 5 people</p></div>
+        <div class="stat"><p class="t-stat">$3</p><p class="t-small muted">a month for each person after that</p></div>
+        <div class="stat"><p class="t-stat">7 days</p><p class="t-small muted">free before the first charge</p></div>
+        <div class="stat"><p class="t-stat">$0</p><p class="t-small muted">for clients, on every project</p></div>
+      </div>
+      <div class="included">
+        <p class="t-label">In the plan</p>
+        <ul>
+          <li>Board and AI tickets</li><li>AI checks on pushes</li><li>Daily reports</li>
+          <li>Encrypted chat</li><li>Calls with AI notes</li><li>Meetings and standups</li>
+          <li>Screen videos</li><li>Encrypted notes</li><li>Vault for files</li>
+          <li>Client portal</li><li>Milestones and invoices</li><li>Teams and roles</li>
+          <li>Repo checks on every clone</li><li>Secrets kept out of git</li><li>GitHub Watch</li><li>Free public repo check</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="clients" aria-labelledby="clients-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="clients-h">Clients follow the work in RepoSentry for free</h2>
+            <p>Invite them by email or a link. They never take a paid seat.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="What clients do">
+            <button class="tab" role="tab" type="button" id="tab-invite" aria-selected="true" aria-controls="panel-invite screen-invite">Invite a client</button>
+            <button class="tab" role="tab" type="button" id="tab-approve" aria-selected="false" aria-controls="panel-approve screen-approve">Approve work</button>
+            <button class="tab" role="tab" type="button" id="tab-pay" aria-selected="false" aria-controls="panel-pay screen-pay">Pay an invoice</button>
+            <button class="tab" role="tab" type="button" id="tab-follow" aria-selected="false" aria-controls="panel-follow screen-follow">Switch company</button>
+          </div>
+          <div role="tabpanel" id="panel-invite" aria-labelledby="tab-invite"><p>Pick the project and send an invite. Your client makes a free account in the app and joins it.</p></div>
+          <div role="tabpanel" id="panel-approve" aria-labelledby="tab-approve" hidden><p>Submit the work on a milestone with its price and due date. The client approves it or asks for changes.</p></div>
+          <div role="tabpanel" id="panel-pay" aria-labelledby="tab-pay" hidden><p>The invoice goes with the milestone. Your client opens the PDF, pays with your link and marks it paid.</p></div>
+          <div role="tabpanel" id="panel-follow" aria-labelledby="tab-follow" hidden><p>One client login follows projects at every company that invites them, with one list of notifications.</p></div>
+        </div>
+        <div class="frame frame--split frame--lit span-6 start-7">
+          <div class="stage">
+            <div class="at-rise fit" id="screen-invite" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:56px">
+              <div class="ui ui-panel cl">
+                <h4>Invite a client</h4>
+                <p>They follow Checkout app for free.</p>
+                <div class="fld"><label>Project</label><div class="in">Checkout app</div></div>
+                <div class="fld"><label>Their email</label><div class="in">Ayesha at Tarnfield</div></div>
+                <div class="row"><span class="ui-btn ui-btn--ghost">Copy invite link</span><span class="sp"></span><span class="ui-btn">Send invite</span></div>
+              </div>
+            </div>
+            <div class="at-rise fit" id="screen-approve" hidden style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:56px">
+              <div class="ui ui-panel cl">
+                <p>Milestone 2 · Submitted today</p>
+                <h4 style="margin-top:6px">Checkout flow</h4>
+                <div class="amt">$1,200</div>
+                <ul><li>Due<span class="sp"></span>14 December</li><li>Work<span class="sp"></span>Video and 12 tickets</li></ul>
+                <div class="row"><span class="ui-btn ui-btn--ghost">Ask for changes</span><span class="sp"></span><span class="ui-btn">Approve</span></div>
+              </div>
+            </div>
+            <div class="at-rise fit" id="screen-pay" hidden style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:56px">
+              <div class="ui ui-panel cl">
+                <p>Invoice INV-0042 · Milestone 2</p>
+                <div class="amt">$1,200.00</div>
+                <ul><li>Tarnfield Studio<span class="sp"></span>Due 21 December</li><li>Checkout flow<span class="sp"></span>PDF</li></ul>
+                <div class="row"><span class="ui-btn ui-btn--ghost">Open PDF</span><span class="sp"></span><span class="ui-btn">Pay with link</span></div>
+              </div>
+            </div>
+            <div class="at-rise fit" id="screen-follow" hidden style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:56px">
+              <div class="ui ui-panel cl">
+                <h4>Your companies</h4>
+                <ul>
+                  <li><span class="sw" style="background:#2568f3"></span>Tarnfield Studio<span class="n">2</span></li>
+                  <li><span class="sw" style="background:#16a34a"></span>Brightlane Apps<span class="n">1</span></li>
+                  <li><span class="sw" style="background:#f59e0b"></span>Kitepath Labs</li>
+                </ul>
+                <div class="row"><span class="ui-btn ui-btn--ghost">Join a project</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grid cl-facts">
+        <div class="span-4"><h3>Free client accounts</h3><p>Clients never use a paid seat, on any project.</p></div>
+        <div class="span-4"><h3>One login, every company</h3><p>A client follows projects at every company that invites them.</p></div>
+        <div class="span-4"><h3>Your team stays private</h3><p>You choose whether clients see the rest of your team.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Questions</h2>
+          <p>Something else? We answer by email.</p>
+          <a class="link" href="mailto:reposentry@coderivals.ltd">Email the RepoSentry team</a>
+          <div class="works">
+            <p class="t-label">Works with</p>
+            <ul>
+              <li><img data-icon="windows" src="/assets/icons/windows.svg" alt="">Windows<span class="works__more"> 10 and 11, Mac coming soon</span></li>
+              <li><img data-icon="logos:git-icon" src="/assets/icons/git-icon.svg" alt="">Git</li>
+              <li><img data-icon="github" src="/assets/icons/github.svg" alt="">GitHub</li>
+              <li><img data-icon="npm" src="/assets/icons/npm.svg" alt="">npm</li>
+              <li><img data-icon="file:file-type-vscode" src="/assets/icons/vscode.svg" alt="">VS Code</li>
+            </ul>
+          </div>
+        </div>
+        <div class="span-6 start-7 faq">
+          <div class="faq__item"><h3>How do I start a RepoSentry trial?</h3><p>Download the app, choose “Start a 7-day free trial” and enter your company, team size and card. Nothing is charged for 7 days.</p></div>
+          <div class="faq__item"><h3>Does RepoSentry upload our code?</h3><p>No. Repos are checked on each computer. Only the few lines that look suspicious go to the AI, never the project.</p></div>
+          <div class="faq__item"><h3>Can RepoSentry read our chats and notes?</h3><p>No. They’re encrypted on your computers before they’re sent, and our servers hold no key to open them.</p></div>
+          <div class="faq__item"><h3>What do clients see in RepoSentry?</h3><p>Their own project’s board, phase and milestones, and the chats and meetings they’re in. You choose whether they see your team.</p></div>
+                    <div class="faq__item"><h3>What if our RepoSentry AI checks run out?</h3><p>Repos are still checked with local rules. Only the AI explanations pause until next month, or you add 250 checks for $5.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+<!--@footer-->
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Run your next project in RepoSentry</h2><p class="t-lead">Seven days free, on Windows 10 and 11.</p></div>
+        <a class="btn btn--primary" href="/download">Start free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">RepoSentry</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <p class="footer__lede">Workspace and repo checks for software houses.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Product</h3><ul><li><a href="#product">Board</a></li><li><a href="#workspace">Workspace</a></li><li><a href="#security">Security</a></li><li><a href="#clients">Clients</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Pricing</h3><ul><li><a href="#pricing">Plan</a></li><li><a href="#faq">Questions</a></li><li><a href="/refunds">Refunds</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Get it</h3><ul><li><a href="/download">Download</a></li><li><a href="/scan">Free repo check</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Legal</h3><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/cookies">Cookies</a></li><li><a href="/dpa">DPA</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Code Rivals Ltd</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+<!--@scripts-->
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+<script type="module" src="/assets/diagrams/mount.js"></script>
+<script type="module" src="/assets/scenes/scenes.js"></script>

@@ -6,3 +6,10 @@ next-env.d.ts
 .DS_Store
 .env*
 .env.local
+
+# taste skill working files (screenshots, browser profiles, check output)
+.taste-skill/chrome-*
+.taste-skill/shots/
+.taste-skill/*.txt
+.taste-skill/*.html
+.taste-skill/gate/

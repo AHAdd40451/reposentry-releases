@@ -95,9 +95,11 @@
     const words = [...line.querySelectorAll('.w')];
     const say = threat.querySelector('.rs-threat__say');
     const grid = threat.querySelector('.rs-threat__grid');
-    const textParts = [...threat.querySelectorAll('.rs-threat__text > *')];
+    const textParts = [...threat.querySelectorAll('.rs-threat__text > *:not(.rs-threat__title)')];
     const cards = [...threat.querySelectorAll('.rs-card')];
     const points = [...threat.querySelectorAll('.rs-tp')];
+    const title = threat.querySelector('.rs-threat__title');
+    const strip = threat.querySelector('.rs-tnum__strip');
     // each point types out as its card comes in, and unwrites as you scroll back
     const typed = points.map((li) => {
       const h = li.querySelector('h3'), q = li.querySelector('p');
@@ -121,16 +123,26 @@
       const r = threat.getBoundingClientRect();
       const p = clamp(-r.top / (r.height - innerHeight));
       // 1. the words ink in, one after another
-      const w = clamp(p / 0.26) * words.length;
+      const w = clamp(p / 0.24) * words.length;
       words.forEach((el, n) => el.style.setProperty('--i', clamp(w - n).toFixed(3)));
       // 2. the words leave upward; the answer comes in
-      const out = sm(p, 0.3, 0.4);
+      const out = sm(p, 0.26, 0.33);
       say.style.opacity = (1 - out).toFixed(3);
       say.style.transform = `translate3d(0, ${(-140 * out).toFixed(1)}px, 0) scale(${(1 - 0.06 * out).toFixed(4)})`;
-      grid.style.visibility = p > 0.3 ? 'visible' : 'hidden';
-      textParts.forEach((el, n) => el.style.setProperty('--o', sm(p, 0.36 + n * 0.03, 0.46 + n * 0.03).toFixed(3)));
+      grid.style.visibility = p > 0.32 ? 'visible' : 'hidden';
+      textParts.forEach((el, n) => el.style.setProperty('--o', sm(p, 0.44 + n * 0.02, 0.5 + n * 0.02).toFixed(3)));
+      // the answer arrives big in the middle of the screen, then settles into its column
+      const h = sm(p, 0.37, 0.46);
+      title.style.transform = '';
+      const tb = title.getBoundingClientRect(), gb = threat.querySelector('.rs-threat__stage').getBoundingClientRect();
+      const tw = Math.max(...[...title.children].map((c) => { const rg = document.createRange(); rg.selectNodeContents(c); return rg.getBoundingClientRect().width; }));
+      const S = Math.min(2.1, (innerWidth * 0.8) / tw);
+      const cx = (innerWidth - tw * S) / 2 - tb.left, cy = (gb.top + innerHeight / 2 - tb.height * S / 2) - tb.top;
+      const k = 1 - h;
+      title.style.transform = `translate3d(${(cx * k).toFixed(1)}px, ${(cy * k).toFixed(1)}px, 0) scale(${(1 + (S - 1) * k).toFixed(4)})`;
+      title.style.opacity = sm(p, 0.32, 0.36).toFixed(3);
       // 3. the deck: card n rises from below and lands; the ones under it step back
-      const D0 = 0.38, span = (0.98 - D0) / cards.length;
+      const D0 = 0.47, span = (0.98 - D0) / cards.length;
       const enter = cards.map((_, n) => sm(p, D0 + n * span, D0 + n * span + span * 0.55));
       let top = 0;
       enter.forEach((e, n) => { if (e > 0.5) top = n; });
@@ -145,6 +157,8 @@
         c.style.setProperty('--dim', Math.min(0.55, above * 0.28).toFixed(3));
         c.style.zIndex = String(n + 1);
       });
+      const pos = Math.max(0, enter.reduce((s, x) => s + x, 0) - 1);
+      strip.style.transform = `translate3d(0, ${(-pos * 92).toFixed(1)}px, 0)`;
       points.forEach((el, n) => { el.classList.toggle('is-on', n === top); el.classList.toggle('is-past', n < top); });
       typed.forEach((o, n) => typeTo(o, n === top ? sm(p, D0 + n * span + span * 0.18, D0 + n * span + span * 0.8) : n < top ? 1 : 0));
     }

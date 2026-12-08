@@ -361,6 +361,10 @@
     const word = [...foot.querySelectorAll('.rs-foot__word span')];
     word.forEach((w, i) => { w.style.transitionDelay = (0.15 + i * 0.04) + 's'; });
     const btn = foot.querySelector('.rs-close__btn');
+    // the name is set to the exact width of the page's lines
+    const wordEl = foot.querySelector('.rs-foot__word');
+    const fitWord = () => { wordEl.style.setProperty('--fs', '100px'); const rg = document.createRange(); rg.selectNodeContents(wordEl); const w = rg.getBoundingClientRect().width, box = wordEl.parentElement.clientWidth; wordEl.style.setProperty('--fs', (100 * box / w * 0.995).toFixed(2) + 'px'); };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitWord); addEventListener('resize', fitWord);
     const mainEl = document.querySelector('main#top');
     const tickF = () => {
       const m = mainEl.getBoundingClientRect();

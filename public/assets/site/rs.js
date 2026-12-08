@@ -175,7 +175,7 @@
       // the track: across, from the title to the last slide
       const p = clamp(-r.top / (r.height - vh));
       // stops: the title, then each screen at the middle of the window; the track moves between them and rests on each
-      const stops = [0, ...slides.map((sl) => { const pic = sl.querySelector('.rs-slide__pic'); return pic.offsetLeft + sl.offsetLeft + pic.offsetWidth / 2 - vw * 0.62; })];
+      const stops = [0, ...slides.map((sl) => { const pic = sl.querySelector('.rs-slide__pic'); return pic.offsetLeft + sl.offsetLeft + pic.offsetWidth / 2 - vw * (vw < 900 ? 0.5 : 0.62); })];
       const MOVE = 0.55, REST = 0.45, segs = stops.length - 1;     // each leg: move for 55% of it, rest for 45%
       const q = clamp((p - 0.04) / 0.94) * segs;
       const i = Math.min(segs - 1, Math.floor(q)), f = q - i;
@@ -193,7 +193,7 @@
       slides.forEach((sl, n) => {
         const pic = sl.querySelector('.rs-slide__pic');
         const b = pic.getBoundingClientRect();
-        const c = clamp((b.left + b.width / 2 - vw * 0.62) / (vw * 0.75), -1.4, 1.4);
+        const c = clamp((b.left + b.width / 2 - vw * (vw < 900 ? 0.5 : 0.62)) / (vw * 0.75), -1.4, 1.4);
         const a = Math.abs(c);
         pic.style.transform = `rotateY(${(-c * 16).toFixed(2)}deg) scale(${(1 - Math.min(0.1, a * 0.09)).toFixed(4)})`;
         pic.style.filter = a > 0.05 ? `brightness(${(1 - Math.min(0.35, a * 0.3)).toFixed(3)})` : '';
@@ -363,7 +363,7 @@
     const btn = foot.querySelector('.rs-close__btn');
     // the name is set to the exact width of the page's lines
     const wordEl = foot.querySelector('.rs-foot__word');
-    const fitWord = () => { wordEl.style.setProperty('--fs', '100px'); const rg = document.createRange(); rg.selectNodeContents(wordEl); const w = rg.getBoundingClientRect().width, box = wordEl.parentElement.clientWidth; wordEl.style.setProperty('--fs', (100 * box / w * 0.995).toFixed(2) + 'px'); };
+    const fitWord = () => { wordEl.style.setProperty('--fs', '100px'); const rg = document.createRange(); rg.selectNodeContents(wordEl); const w = rg.getBoundingClientRect().width, cs = getComputedStyle(wordEl.parentElement), box = wordEl.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); wordEl.style.setProperty('--fs', (100 * box / w * 0.995).toFixed(2) + 'px'); };
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitWord); addEventListener('resize', fitWord);
     const mainEl = document.querySelector('main#top');
     const tickF = () => {

@@ -86,4 +86,42 @@
     const loop = () => { update(); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
   }
+  // ---------------------------------------------------------------- the threat: words ink in, then the alert that stopped it
+  const threat = document.querySelector('.rs-threat');
+  if (threat && !reduced) {
+    const line = threat.querySelector('[data-words]');
+    const HOT = /^(malware|gone\.?|passwords,|keys|wallets)$/;
+    line.innerHTML = line.textContent.split(' ').map((w) => `<span class="w${HOT.test(w) ? ' is-hot' : ''}">${w}</span>`).join(' ');
+    const words = [...line.querySelectorAll('.w')];
+    const say = threat.querySelector('.rs-threat__say');
+    const grid = threat.querySelector('.rs-threat__grid');
+    const textParts = [...threat.querySelectorAll('.rs-threat__text > *')];
+    const alert = threat.querySelector('.rs-threat__alert');
+    const review = threat.querySelector('.rs-threat__review');
+    const sm = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); };
+    function upd() {
+      const r = threat.getBoundingClientRect();
+      const p = clamp(-r.top / (r.height - innerHeight));
+      // 1. the words ink in, one after another
+      const w = clamp(p / 0.36) * words.length;
+      words.forEach((el, n) => el.style.setProperty('--i', clamp(w - n).toFixed(3)));
+      words.forEach((el, n) => el.classList.toggle('is-on', w - n >= 1));
+      // 2. the words leave upward; the alert opens from its foot and settles
+      const out = sm(p, 0.42, 0.56);
+      say.style.opacity = (1 - out).toFixed(3);
+      say.style.transform = `translate3d(0, ${(-120 * out).toFixed(1)}px, 0)`;
+      grid.style.visibility = p > 0.4 ? 'visible' : 'hidden';
+      const a = sm(p, 0.5, 0.66);
+      alert.style.opacity = Math.min(1, a * 6).toFixed(3);
+      alert.style.clipPath = `inset(${((1 - a) * 100).toFixed(2)}% 0 0 0 round 16px)`;
+      alert.style.transform = `translate3d(0, ${((1 - a) * 80).toFixed(1)}px, 0) scale(${(0.94 + 0.06 * a).toFixed(4)})`;
+      textParts.forEach((el, n) => el.style.setProperty('--o', sm(p, 0.52 + n * 0.05, 0.64 + n * 0.05).toFixed(3)));
+      // 3. the AI review slides in over its right side
+      const v = sm(p, 0.66, 0.84);
+      review.style.opacity = v.toFixed(3);
+      review.style.transform = `translate3d(${((1 - v) * 140).toFixed(1)}px, ${((1 - v) * 40 + 0).toFixed(1)}px, 0) rotate(${((1 - v) * 3).toFixed(2)}deg)`;
+    }
+    const lp = () => { upd(); requestAnimationFrame(lp); };
+    requestAnimationFrame(lp);
+  }
 })();

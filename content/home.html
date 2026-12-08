@@ -26,7 +26,7 @@
     <a class="nav__logo" href="#top" aria-label="RepoSentry"><img src="/brand/reposentry-logo.svg" alt="RepoSentry" width="145" height="26"></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#app">Product</a></div>
-      <div class="nav__item"><a class="nav__link" href="#app">Security</a></div>
+      <div class="nav__item"><a class="nav__link" href="#security">Security</a></div>
       <div class="nav__item"><a class="nav__link" href="#app">Clients</a></div>
       <div class="nav__item"><a class="nav__link" href="#app">Pricing</a></div>
     </nav>
@@ -96,6 +96,30 @@
             <img class="rs-shot" data-shot="security" src="/shots/security.webp" alt="" width="2400" height="1500" loading="lazy">
             <span class="rs-ring" aria-hidden="true"></span>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rs-threat" id="security" aria-labelledby="threat-h">
+    <div class="rs-threat__stage">
+      <div class="wrap rs-threat__say">
+        <p class="rs-threat__line" data-words>A fake job test hides malware in its install script. One npm install, and a developer’s passwords, keys and wallets are gone.</p>
+        <p class="rs-threat__src">In March 2026 researchers counted more than 750 infected repositories used in fake job interviews. <a href="https://www.trendmicro.com/fr_fr/research/26/d/void-dokkaebi-uses-fake-job-interview-lure-to-spread-malware-via-code-repositories.html" rel="noopener">Trend Micro</a></p>
+      </div>
+      <div class="wrap rs-threat__grid">
+        <div class="rs-threat__text">
+          <h2 id="threat-h" class="rs-threat__title">RepoSentry stops it <span>before it runs.</span></h2>
+          <ul class="rs-threat__facts">
+            <li><b>Checked on the computer</b>Every clone and pull, before npm install, an editor or a script can start it.</li>
+            <li><b>The AI says what it does</b>Line by line, in plain words, with a clear verdict.</li>
+            <li><b>Steps if someone ran it</b>What to change, who to sign out, and where the repo came from.</li>
+          </ul>
+          <a class="link" href="/scan">Check a public repo for free</a>
+        </div>
+        <div class="rs-threat__art">
+          <div class="rs-threat__alert"><img src="/shots/alert.webp" alt="A RepoSentry alert: malicious code found in take-home-assessment, risk 100 of 100, with what happened and what to do" width="1760" height="1136" loading="lazy"></div>
+          <div class="rs-threat__review"><img src="/shots/review.webp" alt="The AI security review of take-home-assessment: a credential-stealing trojan that runs on npm install; safe to install and run: no" width="1230" height="1286" loading="lazy"></div>
         </div>
       </div>
     </div>

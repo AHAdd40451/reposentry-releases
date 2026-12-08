@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, ArrowUp, Check, Copy, Eye, ListVideo, Loader2, Lock, Sparkles, Maximize, MessageSquare, Minimize, Pause, Play, Send, User, Video, VideoOff, Volume2, VolumeX } from 'lucide-react';
+import { ArrowRight, ArrowUp, Check, Copy, Download, Eye, ListVideo, Loader2, Lock, Sparkles, Maximize, MessageSquare, Minimize, Pause, Play, Send, User, Video, VideoOff, Volume2, VolumeX } from 'lucide-react';
 import { API_URL } from '@/lib/config';
 import { Logo } from '@/components/Nav';
 
@@ -11,6 +11,8 @@ type Data = {
   durationSec: number; width: number; height: number; views: number;
   author: { name: string; avatarUrl: string | null }; company: string;
   src: string | null; camSrc: string | null; poster: string | null;
+  /** Links that save the files ("<title>.mp4") instead of playing them. */
+  download?: string | null; camDownload?: string | null;
   comments: Comment[]; reactions: Reaction[];
   ai?: Ai | null;
 };
@@ -400,7 +402,11 @@ function Player({ data, slug, headers, onComment }: { data: Data; slug: string; 
               <span className="inline-flex items-center gap-1"><Eye className="h-3.5 w-3.5" />{data.views} {data.views === 1 ? 'view' : 'views'}</span>
             </div>
           </div>
-          <button onClick={copyLink} className="btn-ghost px-3.5 py-2 text-xs">{copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}{copied ? 'Copied' : 'Copy link'}</button>
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            {data.download && <a href={data.download} download className="btn-ghost px-3.5 py-2 text-xs" title="Save the video to this computer"><Download className="h-3.5 w-3.5" />Download</a>}
+            {data.camDownload && <a href={data.camDownload} download className="btn-ghost px-3.5 py-2 text-xs" title="Save the camera recording, kept separately"><Download className="h-3.5 w-3.5" />Camera</a>}
+            <button onClick={copyLink} className="btn-ghost px-3.5 py-2 text-xs">{copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}{copied ? 'Copied' : 'Copy link'}</button>
+          </div>
         </div>
 
         {ready && (

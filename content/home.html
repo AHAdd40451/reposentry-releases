@@ -177,16 +177,29 @@
     </div>
     <div class="wrap">
       <div class="rs-calc">
+        <span class="rs-calc__spot" aria-hidden="true"></span>
         <div class="rs-calc__left">
-          <label class="rs-calc__label" for="seats">People on your team</label>
+          <label class="rs-calc__label" for="seats">How many people are on your team?</label>
           <div class="rs-calc__people"><output id="seats-out" for="seats">8</output><span>people</span></div>
-          <input class="rs-calc__range" id="seats" type="range" min="1" max="60" value="8" aria-describedby="calc-note">
-          <p class="rs-calc__note" id="calc-note">$10 covers your first 5 people. Each person after that is $3. Clients are always free and never take a seat.</p>
+          <div class="rs-calc__slider">
+            <span class="rs-calc__bubble" aria-hidden="true">8</span>
+            <input class="rs-calc__range" id="seats" type="range" min="1" max="60" value="8" aria-describedby="calc-note">
+            <div class="rs-calc__ticks" aria-hidden="true"><span>1</span><span>15</span><span>30</span><span>45</span><span>60</span></div>
+          </div>
+          <p class="rs-calc__note" id="calc-note">$10 covers your first 5 people. Each person after that is $3 a month. Clients are always free and never take a seat.</p>
         </div>
         <div class="rs-calc__right">
-          <p class="rs-calc__price"><span class="rs-calc__cur">$</span><output id="price-out" aria-live="polite">19</output><span class="rs-calc__per">a month</span></p>
-          <p class="rs-calc__small">7 days free, then billed monthly. Cancel any time.<br>50 AI checks per person a month, and 250 more for $5.</p>
-          <a class="btn btn--primary rs-calc__btn" href="/download">Start free trial</a>
+          <div>
+            <p class="rs-calc__price" aria-live="polite"><span class="rs-calc__cur">$</span><span class="rs-odo" id="price-out" data-value="19">19</span><span class="rs-calc__per">a month</span></p>
+            <p class="rs-calc__sum"><span id="price-sum">$10 for 5 people + 3 × $3</span><span class="rs-calc__dot" aria-hidden="true"></span><span id="price-each">$2.38 per person</span></p>
+          </div>
+          <ul class="rs-calc__perks">
+            <li>7 days free</li><li>Cancel any time</li><li>Clients free</li><li>50 AI checks per person a month</li>
+          </ul>
+          <div class="rs-calc__go">
+            <a class="btn btn--primary rs-calc__btn" href="/download">Start free trial</a>
+            <span class="rs-calc__fine">250 more AI checks for $5 whenever you need them.</span>
+          </div>
         </div>
       </div>
     </div>

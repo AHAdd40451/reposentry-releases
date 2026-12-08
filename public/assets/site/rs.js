@@ -254,14 +254,31 @@
   // ---------------------------------------------------------------- pricing: the calculator, and the dark ground folding into its card
   const price = document.querySelector('.rs-price');
   if (price) {
-    const range = price.querySelector('#seats'), outP = price.querySelector('#seats-out'), outM = price.querySelector('#price-out');
+    const range = price.querySelector('#seats'), outP = price.querySelector('#seats-out'), odo = price.querySelector('#price-out');
+    const bubble = price.querySelector('.rs-calc__bubble'), sum = price.querySelector('#price-sum'), each = price.querySelector('#price-each');
     const monthly = (n) => 10 + Math.max(0, n - 5) * 3;
-    const setCalc = () => {
-      const n = +range.value, m = monthly(n);
-      outP.textContent = n; range.setAttribute('aria-valuetext', `${n} ${n === 1 ? 'person' : 'people'}, $${m} a month`);
-      range.style.setProperty('--v', ((n - 1) / 59 * 100).toFixed(1) + '%');
-      if (outM.textContent !== String(m)) { outM.textContent = m; outM.classList.remove('bump'); void outM.offsetWidth; outM.classList.add('bump'); setTimeout(() => outM.classList.remove('bump'), 220); }
+    // the price as an odometer: one strip of digits per place, each turning to its digit
+    const setOdo = (v) => {
+      const str = String(v);
+      while (odo.children.length < str.length) { const d = document.createElement('span'); d.className = 'rs-odo__d'; d.innerHTML = '<span class="rs-odo__s">' + [...'0123456789'].map((c) => `<span>${c}</span>`).join('') + '</span>'; odo.prepend(d); }
+      while (odo.children.length > str.length) odo.firstElementChild.remove();
+      [...odo.children].forEach((d, i) => { d.firstElementChild.style.transform = `translateY(-${(+str[i] * 10)}%)`; });
+      odo.setAttribute('aria-label', '$' + v);
     };
+    odo.textContent = '';
+    const setCalc = () => {
+      const n = +range.value, m = monthly(n), pos = (n - 1) / 59;
+      outP.textContent = n; bubble.textContent = n;
+      range.setAttribute('aria-valuetext', `${n} ${n === 1 ? 'person' : 'people'}, $${m} a month`);
+      range.style.setProperty('--v', (pos * 100).toFixed(1) + '%');
+      bubble.style.setProperty('--pos', `calc(${(pos * 100).toFixed(2)}% + ${(15 - pos * 30).toFixed(1)}px)`);
+      sum.textContent = n <= 5 ? `$10 covers up to 5 people` : `$10 for 5 people + ${n - 5} × $3`;
+      each.textContent = `$${(m / n).toFixed(2)} per person`;
+      setOdo(m);
+    };
+    const card = price.querySelector('.rs-calc');
+    card.addEventListener('pointermove', (e) => { const r = card.getBoundingClientRect(); card.style.setProperty('--mx', (e.clientX - r.left) + 'px'); card.style.setProperty('--my', (e.clientY - r.top) + 'px'); card.style.setProperty('--sp-o', 1); });
+    card.addEventListener('pointerleave', () => card.style.setProperty('--sp-o', 0));
     range.addEventListener('input', setCalc); setCalc();
     // marquee rows run on two copies of their words
     price.querySelectorAll('.rs-marq__row').forEach((row) => { row.innerHTML += row.innerHTML.replace(/<span>/g, '<span aria-hidden="true">'); });

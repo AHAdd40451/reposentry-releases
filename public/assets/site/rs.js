@@ -250,4 +250,35 @@
     };
     requestAnimationFrame(navTick);
   }
+
+  // ---------------------------------------------------------------- pricing: the calculator, and the dark ground folding into its card
+  const price = document.querySelector('.rs-price');
+  if (price) {
+    const range = price.querySelector('#seats'), outP = price.querySelector('#seats-out'), outM = price.querySelector('#price-out');
+    const monthly = (n) => 10 + Math.max(0, n - 5) * 3;
+    const setCalc = () => {
+      const n = +range.value, m = monthly(n);
+      outP.textContent = n; range.setAttribute('aria-valuetext', `${n} ${n === 1 ? 'person' : 'people'}, $${m} a month`);
+      range.style.setProperty('--v', ((n - 1) / 59 * 100).toFixed(1) + '%');
+      if (outM.textContent !== String(m)) { outM.textContent = m; outM.classList.remove('bump'); void outM.offsetWidth; outM.classList.add('bump'); setTimeout(() => outM.classList.remove('bump'), 220); }
+    };
+    range.addEventListener('input', setCalc); setCalc();
+    // marquee rows run on two copies of their words
+    price.querySelectorAll('.rs-marq__row').forEach((row) => { row.innerHTML += row.innerHTML.replace(/<span>/g, '<span aria-hidden="true">'); });
+    const dark = price.querySelector('.rs-price__dark'), calc = price.querySelector('.rs-calc');
+    const sm = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); };
+    const tick = () => {
+      const pr = price.getBoundingClientRect(), cb = calc.getBoundingClientRect();
+      // 0 while the section's top is at the bottom of the window, 1 once the card sits in place
+      const k = reduced ? 1 : sm((90 - pr.top) / (innerHeight * 0.5), 0, 1);
+      price.style.setProperty('--pk', k.toFixed(3));
+      const l = cb.left - pr.left, t = cb.top - pr.top, r = pr.right - cb.right, b = pr.bottom - cb.bottom;
+      dark.style.setProperty('--dl', (l * k).toFixed(1) + 'px'); dark.style.setProperty('--dr', (r * k).toFixed(1) + 'px');
+      dark.style.setProperty('--dt', (t * k).toFixed(1) + 'px'); dark.style.setProperty('--db', (b * k).toFixed(1) + 'px');
+      dark.style.setProperty('--drr', (32 * k).toFixed(1) + 'px');
+      calc.style.setProperty('--co', reduced ? 1 : sm(k, 0.7, 1).toFixed(3));
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
 })();

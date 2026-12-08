@@ -168,6 +168,33 @@
       <div class="rs-cl__bar" aria-hidden="true"><i></i></div>
     </div>
   </section>
+
+  <section class="rs-price" id="pricing" aria-labelledby="price-h">
+    <div class="rs-price__dark" aria-hidden="true"></div>
+    <div class="wrap rs-price__head">
+      <h2 id="price-h" class="rs-price__title">One plan. <span>Every part of RepoSentry.</span></h2>
+      <p class="rs-price__lead">No tiers and nothing to unlock. The board, chat, calls, clients, invoices and repo checks, for everyone on your team.</p>
+    </div>
+    <div class="wrap">
+      <div class="rs-calc">
+        <div class="rs-calc__left">
+          <label class="rs-calc__label" for="seats">People on your team</label>
+          <div class="rs-calc__people"><output id="seats-out" for="seats">8</output><span>people</span></div>
+          <input class="rs-calc__range" id="seats" type="range" min="1" max="60" value="8" aria-describedby="calc-note">
+          <p class="rs-calc__note" id="calc-note">$10 covers your first 5 people. Each person after that is $3. Clients are always free and never take a seat.</p>
+        </div>
+        <div class="rs-calc__right">
+          <p class="rs-calc__price"><span class="rs-calc__cur">$</span><output id="price-out" aria-live="polite">19</output><span class="rs-calc__per">a month</span></p>
+          <p class="rs-calc__small">7 days free, then billed monthly. Cancel any time.<br>50 AI checks per person a month, and 250 more for $5.</p>
+          <a class="btn btn--primary rs-calc__btn" href="/download">Start free trial</a>
+        </div>
+      </div>
+    </div>
+    <div class="rs-marq" aria-label="In the plan">
+      <div class="rs-marq__row"><span>Board and AI tickets</span><span>AI checks on every push</span><span>Daily reports</span><span>Encrypted chat</span><span>Calls with AI notes</span><span>Meetings and standups</span><span>Screen videos</span><span>Encrypted notes</span></div>
+      <div class="rs-marq__row rs-marq__row--b"><span>Client portal</span><span>Milestones and invoices</span><span>Teams and roles</span><span>Repo checks on every clone</span><span>Install scripts blocked</span><span>Secrets kept out of git</span><span>GitHub Watch</span><span>Vault for keys and files</span></div>
+    </div>
+  </section>
 <!--@footer-->
   <div class="wrap rs-foot">
     <span>&copy; 2026 Code Rivals Ltd</span>

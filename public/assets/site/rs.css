@@ -197,6 +197,51 @@ html:not(.rs-js) main > section.rs-cl, .rs-still main > section.rs-cl { height: 
 html:not(.rs-js) .rs-cl__stage, .rs-still .rs-cl__stage { position: relative; height: auto; background: #121212; }
 html:not(.rs-js) .rs-cl__track, .rs-still .rs-cl__track { position: relative; flex-direction: column; align-items: flex-start; padding-block: 120px; }
 
+/* ---------------------------------------------------------------- pricing: the dark ground of the clients folds into the price card */
+main > section.rs-price { position: relative; height: auto; min-height: 100vh; padding: calc(var(--nav) + 64px) 0 96px; overflow: clip; }
+.rs-price__dark { position: absolute; inset: 0; background: #121212; z-index: 0; pointer-events: none;
+  clip-path: inset(var(--dt, 0px) var(--dr, 0px) var(--db, 0px) var(--dl, 0px) round var(--drr, 0px)); will-change: clip-path; }
+.rs-price > .wrap { position: relative; z-index: 1; }
+.rs-price__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px 96px; align-items: end; margin-bottom: 48px; }
+.rs-price__title { margin: 0; font: 700 clamp(48px, 6vw, 96px)/.96 var(--font-display); letter-spacing: -0.055em; }
+.rs-price__title { color: color-mix(in oklab, var(--ink) calc(var(--pk, 1) * 100%), #fff); }
+.rs-price__title span { display: block; color: color-mix(in oklab, color-mix(in oklab, var(--ink) 35%, var(--bg)) calc(var(--pk, 1) * 100%), rgb(255 255 255 / .55)); }
+.rs-price__lead { color: color-mix(in oklab, var(--ink) calc(var(--pk, 1) * 100%), rgb(255 255 255 / .75)); }
+.rs-price__lead { margin: 0; font: 400 clamp(18px, 1.4vw, 21px)/1.5 var(--font-text); max-width: 36ch; }
+.rs-calc { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 32px; color: #fff; min-height: 420px; }
+.rs-calc__left { padding: 56px 56px 48px; border-right: 1px solid rgb(255 255 255 / .1); display: flex; flex-direction: column; }
+.rs-calc__label { font: 500 16px/1.3 var(--font-text); color: rgb(255 255 255 / .6); }
+.rs-calc__people { display: flex; align-items: baseline; gap: 14px; margin-top: 10px; }
+.rs-calc__people output { font: 700 clamp(72px, 7vw, 120px)/1 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.rs-calc__people span { font: 500 22px/1 var(--font-text); color: rgb(255 255 255 / .6); }
+.rs-calc__range { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 28px 0 0; background: transparent; cursor: pointer; --v: 12%; }
+.rs-calc__range::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, #4d86ff var(--v), rgb(255 255 255 / .14) var(--v)); }
+.rs-calc__range::-moz-range-track { height: 6px; border-radius: 6px; background: rgb(255 255 255 / .14); }
+.rs-calc__range::-moz-range-progress { height: 6px; border-radius: 6px; background: #4d86ff; }
+.rs-calc__range::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgb(77 134 255 / .35), 0 6px 18px rgb(0 0 0 / .4); transition: transform .2s ease; }
+.rs-calc__range::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgb(77 134 255 / .35); }
+.rs-calc__range:active::-webkit-slider-thumb { transform: scale(1.12); }
+.rs-calc__range:focus-visible { outline: 2px solid #4d86ff; outline-offset: 6px; border-radius: 8px; }
+.rs-calc__note { margin: auto 0 0; padding-top: 28px; max-width: 40ch; font: 400 17px/1.55 var(--font-text); color: rgb(255 255 255 / .72); }
+.rs-calc__right { padding: 56px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; background: radial-gradient(80% 90% at 100% 0%, rgb(37 104 243 / .28), transparent 70%); border-radius: 0 32px 32px 0; }
+.rs-calc__price { margin: 0; display: flex; align-items: flex-start; gap: 6px; }
+.rs-calc__cur { font: 600 44px/1.4 var(--font-display); color: rgb(255 255 255 / .7); }
+.rs-calc__price output { font: 700 clamp(110px, 12vw, 200px)/.9 var(--font-display); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; display: inline-block; transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
+.rs-calc__price output.bump { transform: translateY(-6px) scale(1.03); }
+.rs-calc__per { align-self: flex-end; margin: 0 0 18px 8px; font: 500 22px/1 var(--font-text); color: rgb(255 255 255 / .6); }
+.rs-calc__small { margin: 0; font: 400 17px/1.6 var(--font-text); color: rgb(255 255 255 / .72); }
+.rs-calc__btn { align-self: flex-start; height: 56px; padding-inline: 32px; font-size: 18px; border-radius: 999px; }
+.rs-calc > * { opacity: var(--co, 1); transform: translateY(calc((1 - var(--co, 1)) * 24px)); }
+/* what the plan holds, running edge to edge */
+.rs-marq { position: relative; z-index: 1; margin-top: 72px; display: grid; gap: 14px; overflow: clip; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.rs-marq__row { display: flex; gap: 14px; width: max-content; animation: rs-marq 42s linear infinite; }
+.rs-marq__row--b { animation-direction: reverse; animation-duration: 48s; }
+.rs-marq__row span { flex: none; padding: 16px 26px; border-radius: 999px; font: 500 clamp(18px, 1.5vw, 22px)/1 var(--font-text); background: #f2f3f5; color: var(--ink); white-space: nowrap; }
+.rs-marq__row span:nth-child(3n+1) { background: color-mix(in oklab, var(--accent) 12%, #fff); color: #1d4fc4; }
+.rs-marq:hover .rs-marq__row { animation-play-state: paused; }
+@keyframes rs-marq { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .rs-marq__row { animation: none; flex-wrap: wrap; width: auto; } }
+
 /* ---------------------------------------------------------------- foot (placeholder until the close is designed) */
 footer.closing { height: auto; min-height: 0; padding: 48px 0; }
 .rs-foot { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }

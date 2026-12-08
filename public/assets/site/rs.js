@@ -212,4 +212,42 @@
     const lp = () => { upd(); requestAnimationFrame(lp); };
     requestAnimationFrame(lp);
   }
+
+  // ---------------------------------------------------------------- the nav: a capsule once you scroll, dark over the dark ground, a light that follows the section
+  const nav = document.querySelector('header.nav');
+  if (nav) {
+    nav.querySelectorAll('.nav__links .nav__link, .nav__aside').forEach((a) => {
+      const t = a.textContent.trim();
+      a.innerHTML = `<span class="roll" aria-hidden="true"><span>${t}</span><span>${t}</span></span>`;
+      a.setAttribute('aria-label', t);
+    });
+    const ind = nav.querySelector('.nav__ind');
+    const links = [...nav.querySelectorAll('[data-spy]')];
+    const prog = nav.querySelector('.nav__progress');
+    const dark = [...document.querySelectorAll('.rs-cl')];
+    let lastActive = null;
+    const navTick = () => {
+      const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
+      root.classList.toggle('rs-pill-nav', y > 40);
+      // dark while the dark ground fills the top of the window
+      const overDark = dark.some((d) => { const r = d.getBoundingClientRect(); return r.top <= 10 && r.bottom >= 60; });
+      root.classList.toggle('rs-dark-nav', overDark);
+      prog.style.setProperty('--sp', clamp(y / Math.max(1, H)).toFixed(4));
+      // the section under the middle of the window
+      let act = null;
+      for (const a of links) { const el = document.getElementById(a.dataset.spy); if (!el) continue; const r = el.getBoundingClientRect(); if (r.top <= innerHeight * 0.5 && r.bottom > innerHeight * 0.5) act = a; }
+      if (act !== lastActive) {
+        lastActive = act;
+        links.forEach((a) => a.toggleAttribute('data-on', a === act));
+      }
+      if (act) {
+        const lb = act.getBoundingClientRect(), pb = act.parentElement.parentElement.getBoundingClientRect();
+        ind.style.width = lb.width + 'px';
+        ind.style.transform = `translateX(${(lb.left - pb.left).toFixed(1)}px)`;
+        ind.style.opacity = '';
+      } else ind.style.opacity = '0';
+      requestAnimationFrame(navTick);
+    };
+    requestAnimationFrame(navTick);
+  }
 })();

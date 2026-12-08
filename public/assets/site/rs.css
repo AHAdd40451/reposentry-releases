@@ -3,7 +3,47 @@
 html { scroll-behavior: auto; }
 body { background: var(--bg); }
 ::selection { background: color-mix(in oklab, var(--accent) 22%, transparent); }
-.nav__logo img { display: block; height: 26px; width: auto; }
+/* ---------------------------------------------------------------- the nav: open across the top, a floating capsule once you scroll, dark over the dark ground */
+header.nav { background: transparent; border-bottom: 0; pointer-events: none; height: calc(var(--nav) + 16px); }
+header.nav .nav__bar {
+  pointer-events: auto; position: relative; height: var(--nav); margin-top: 0; padding-inline: 0; border-radius: 0;
+  transition: max-width .7s cubic-bezier(.65, 0, .2, 1), height .6s cubic-bezier(.65, 0, .2, 1), margin-top .6s cubic-bezier(.65, 0, .2, 1),
+              padding .6s cubic-bezier(.65, 0, .2, 1), border-radius .6s ease, background-color .45s ease, box-shadow .45s ease, color .45s ease;
+}
+.nav__logo { position: relative; height: 30px; }
+.nav__logo img { display: block; height: 26px; width: auto; transition: opacity .35s ease, transform .5s cubic-bezier(.16, 1, .3, 1); }
+.nav__logo .logo-mark { position: absolute; left: 0; top: 0; height: 30px; opacity: 0; transform: scale(.6) rotate(-30deg); }
+.nav__links { position: relative; }
+.nav__ind { position: absolute; top: 50%; left: 0; height: 36px; width: 0; margin-top: -18px; border-radius: 999px; background: color-mix(in oklab, var(--ink) 7%, transparent); opacity: 0;
+  transition: transform .55s cubic-bezier(.16, 1, .3, 1), width .55s cubic-bezier(.16, 1, .3, 1), opacity .3s ease, background-color .45s ease; pointer-events: none; }
+header.nav .nav__link { z-index: 1; border-radius: 999px; overflow: clip; }
+header.nav .nav__link::before { display: none; }
+.nav__link .roll { display: inline-grid; height: 1.25em; overflow: clip; line-height: 1.25; }
+.nav__link .roll > span { grid-area: 1 / 1; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+.nav__link .roll > span + span { transform: translateY(110%); }
+.nav__link:hover .roll > span:first-child { transform: translateY(-110%); }
+.nav__link:hover .roll > span + span { transform: none; }
+.nav__progress { position: absolute; left: 22px; right: 22px; bottom: 0; height: 2px; border-radius: 2px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--sp, 0)); opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+.nav__aside { transition: opacity .3s ease, max-width .5s ease; max-width: 160px; }
+
+/* the capsule */
+.rs-pill-nav header.nav .nav__bar {
+  max-width: min(920px, calc(100% - 32px)); height: 60px; margin-top: 14px; padding-inline: 14px 8px; border-radius: 999px;
+  background: rgb(255 255 255 / .72); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: 0 0 0 1px rgb(18 18 18 / .08), 0 18px 40px -18px rgb(18 18 18 / .28);
+}
+.rs-pill-nav .nav__logo .logo-full { opacity: 0; transform: translateX(-8px); }
+.rs-pill-nav .nav__logo .logo-mark { opacity: 1; transform: none; }
+.rs-pill-nav .nav__aside { opacity: 0; max-width: 0; padding-inline: 0; pointer-events: none; }
+.rs-pill-nav .nav__actions .btn { height: 44px; border-radius: 999px; }
+.rs-pill-nav .nav__progress { opacity: 1; }
+.rs-pill-nav .nav__ind { opacity: 1; }
+/* over the dark ground */
+.rs-dark-nav header.nav .nav__bar { background: rgb(22 22 24 / .7); color: #fff; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 18px 40px -18px rgb(0 0 0 / .6); }
+.rs-dark-nav header.nav .nav__link { color: #fff; }
+.rs-dark-nav .nav__ind { background: rgb(255 255 255 / .12); }
+.rs-dark-nav .nav__progress { background: #4d86ff; }
+.rs-dark-nav .nav__logo .logo-mark { filter: invert(1) hue-rotate(180deg); }
 
 /* ---------------------------------------------------------------- hero: big words, the app's own pieces set in the line */
 main > section.rs-hero { height: auto; min-height: 100svh; padding: calc(var(--nav) + 40px) 0 56px; display: flex; flex-direction: column; }

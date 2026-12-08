@@ -156,8 +156,11 @@
     const ground = cl.querySelector('.rs-cl__ground');
     const track = cl.querySelector('.rs-cl__track');
     const intro = cl.querySelector('.rs-cl__intro');
-    const pics = [...cl.querySelectorAll('.rs-slide__pic')];
+    const slides = [...cl.querySelectorAll('.rs-slide')];
     const bar = cl.querySelector('.rs-cl__bar');
+    const wordsRow = cl.querySelector('.rs-cl__words');
+    const count = cl.querySelector('.rs-cl__count');
+    const strip = cl.querySelector('.rs-cl__strip');
     const sm = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); };
     function upd() {
       const r = cl.getBoundingClientRect(), vh = innerHeight, vw = innerWidth;
@@ -172,15 +175,33 @@
       // the track: across, from the title to the last slide
       const p = clamp(-r.top / (r.height - vh));
       const run = Math.max(0, track.scrollWidth - vw);
-      const t = sm(p, 0.08, 0.96);
+      const t = sm(p, 0.06, 0.97);
       track.style.transform = `translate3d(${(-run * t).toFixed(1)}px, 0, 0)`;
-      intro.style.setProperty('--io', (1 - sm(p, 0.2, 0.34) * 0.75).toFixed(3));
-      // each picture drifts a little against the track, so it feels deeper than its words
-      pics.forEach((pic) => {
+      wordsRow.style.transform = `translate3d(${(vw * 0.9 - run * t * 1.45).toFixed(1)}px, -50%, 0)`;
+      // the title steps back and blurs as the first screen comes in
+      const go = sm(p, 0.1, 0.3);
+      intro.style.transform = `scale(${(1 - 0.12 * go).toFixed(4)})`;
+      intro.style.opacity = (1 - 0.85 * go).toFixed(3);
+      intro.style.filter = go > 0.01 ? `blur(${(go * 6).toFixed(1)}px)` : '';
+      // each slide: its screen turns toward you as it reaches the middle and away as it leaves; its words rise in
+      let near = 0, best = 9;
+      slides.forEach((sl, n) => {
+        const pic = sl.querySelector('.rs-slide__pic');
         const b = pic.getBoundingClientRect();
-        const c = (b.left + b.width / 2 - vw / 2) / vw;
-        pic.style.transform = `translate3d(${(c * -60).toFixed(1)}px, 0, 0) scale(${(1 - Math.min(0.06, Math.abs(c) * 0.08)).toFixed(4)})`;
+        const c = clamp((b.left + b.width / 2 - vw * 0.62) / (vw * 0.75), -1.4, 1.4);
+        const a = Math.abs(c);
+        pic.style.transform = `rotateY(${(-c * 34).toFixed(2)}deg) translateZ(${(-a * 220).toFixed(1)}px) scale(${(1 - Math.min(0.12, a * 0.1)).toFixed(4)})`;
+        pic.style.filter = a > 0.05 ? `brightness(${(1 - Math.min(0.45, a * 0.4)).toFixed(3)})` : '';
+        const show = clamp(1 - (c - 0.05) / 0.45);
+        const tx = sl.querySelector('.rs-slide__text');
+        tx.style.setProperty('--t', sm(show, 0, 0.6).toFixed(3));
+        tx.style.setProperty('--t2', sm(show, 0.15, 0.8).toFixed(3));
+        tx.style.setProperty('--t3', sm(show, 0.3, 1).toFixed(3));
+        if (a < best) { best = a; near = n; }
       });
+      count.style.setProperty('--co', sm(p, 0.14, 0.24).toFixed(3));
+      strip.style.transform = `translate3d(0, ${(-near * 56)}px, 0)`;
+      strip.style.transition = 'transform .6s cubic-bezier(.16, 1, .3, 1)';
       bar.style.setProperty('--f', t.toFixed(3));
     }
     const lp = () => { upd(); requestAnimationFrame(lp); };

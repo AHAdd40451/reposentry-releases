@@ -133,13 +133,13 @@ main > section.rs-cl { position: relative; height: 520vh; padding: 0; }
 .rs-cl__stage { position: sticky; top: 0; height: 100vh; overflow: clip; color: #fff; }
 .rs-cl__ground { position: absolute; inset: 0; background: #121212; clip-path: inset(var(--ct, 0px) var(--cx, 0px) var(--cb, 0px) var(--cx, 0px) round var(--cr, 0px)); }
 .rs-cl__ground::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 80% 10%, rgb(37 104 243 / .22), transparent 70%); opacity: var(--glow, 1); }
-.rs-cl__track { position: absolute; top: 0; bottom: 0; left: 0; display: flex; align-items: center; gap: 4vw; padding: calc(var(--nav) + 24px) 14vw 56px var(--gut); will-change: transform; perspective: 1800px; }
+.rs-cl__track { position: absolute; top: 0; bottom: 0; left: 0; display: flex; align-items: center; gap: 9vw; padding: calc(var(--nav) + 24px) 14vw 56px var(--gut); will-change: transform; perspective: 3200px; }
 .rs-cl__intro { flex: 0 0 auto; width: min(62vw, 960px); margin-right: 6vw; transform-origin: 0 50%; will-change: transform, opacity, filter; }
 .rs-cl__title { margin: 0; font: 700 clamp(56px, 7.4vw, 124px)/.96 var(--font-display); letter-spacing: -0.055em; color: #fff; }
 .rs-cl__title span { display: block; color: #4d86ff; }
 .rs-cl__lead { margin: 36px 0 0; max-width: 44ch; font: 400 clamp(18px, 1.5vw, 22px)/1.5 var(--font-text); color: rgb(255 255 255 / .72); }
 /* a slide: its words, then the screen; the screen turns in 3D as it crosses the middle of the window */
-.rs-slide { flex: 0 0 auto; display: grid; grid-template-columns: 22vw 54vw; gap: 3vw; align-items: center; transform-style: preserve-3d; }
+.rs-slide { flex: 0 0 auto; display: grid; grid-template-columns: 22vw auto; gap: 3vw; align-items: center; transform-style: preserve-3d; }
 .rs-slide__text > * { opacity: var(--t, 0); transform: translateY(calc((1 - var(--t, 0)) * 28px)); transition: none; }
 .rs-slide__text > :nth-child(2) { opacity: var(--t2, 0); transform: translateY(calc((1 - var(--t2, 0)) * 36px)); }
 .rs-slide__text > :nth-child(3) { opacity: var(--t3, 0); transform: translateY(calc((1 - var(--t3, 0)) * 44px)); }
@@ -147,11 +147,11 @@ main > section.rs-cl { position: relative; height: 520vh; padding: 0; }
 .rs-slide h3 { margin: 0; font: 700 clamp(32px, 3vw, 50px)/1.02 var(--font-display); letter-spacing: -0.045em; }
 .rs-slide p { margin: 18px 0 0; font: 400 clamp(17px, 1.35vw, 20px)/1.55 var(--font-text); color: rgb(255 255 255 / .7); max-width: 30ch; }
 .rs-slide__pic {
-  width: 54vw; aspect-ratio: 16 / 10; max-height: 66vh; border-radius: 20px; overflow: clip; background: #eef0f3;
+  width: min(54vw, 66vh * 1.6); aspect-ratio: 16 / 10; border-radius: 18px; overflow: clip; background: #eef0f3;
   box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 50px 120px -40px rgb(0 0 0 / .9), 0 0 120px -30px rgb(37 104 243 / .35);
   transform-origin: 50% 50%; will-change: transform, filter;
 }
-.rs-slide__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.rs-slide__pic img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 0; image-rendering: auto; backface-visibility: hidden; }
 /* the big words behind, running faster than the screens */
 .rs-cl__words { position: absolute; left: 0; top: 50%; display: flex; gap: 18vw; transform: translateY(-50%); white-space: nowrap; pointer-events: none; will-change: transform; }
 .rs-cl__words span { font: 700 26vw/1 var(--font-display); letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / .14); }

@@ -190,8 +190,8 @@
         const b = pic.getBoundingClientRect();
         const c = clamp((b.left + b.width / 2 - vw * 0.62) / (vw * 0.75), -1.4, 1.4);
         const a = Math.abs(c);
-        pic.style.transform = `rotateY(${(-c * 34).toFixed(2)}deg) translateZ(${(-a * 220).toFixed(1)}px) scale(${(1 - Math.min(0.12, a * 0.1)).toFixed(4)})`;
-        pic.style.filter = a > 0.05 ? `brightness(${(1 - Math.min(0.45, a * 0.4)).toFixed(3)})` : '';
+        pic.style.transform = `rotateY(${(-c * 16).toFixed(2)}deg) scale(${(1 - Math.min(0.1, a * 0.09)).toFixed(4)})`;
+        pic.style.filter = a > 0.05 ? `brightness(${(1 - Math.min(0.35, a * 0.3)).toFixed(3)})` : '';
         const show = clamp(1 - (c - 0.05) / 0.45);
         const tx = sl.querySelector('.rs-slide__text');
         tx.style.setProperty('--t', sm(show, 0, 0.6).toFixed(3));

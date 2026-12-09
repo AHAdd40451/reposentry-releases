@@ -157,6 +157,26 @@
     const track = cl.querySelector('.rs-cl__track');
     const intro = cl.querySelector('.rs-cl__intro');
     const slides = [...cl.querySelectorAll('.rs-slide')];
+    cl.querySelectorAll('.rs-ts__h').forEach((h) => {
+      h.setAttribute('aria-label', h.textContent);
+      let i = 0;
+      const wrap = (node) => {
+        [...node.childNodes].forEach((ch) => {
+          if (ch.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            ch.textContent.split(/(\s+)/).forEach((w) => {
+              if (!w) return;
+              if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+              const o = document.createElement('span'); o.className = 'wd'; o.setAttribute('aria-hidden', 'true');
+              const inn = document.createElement('span'); inn.textContent = w; inn.style.transitionDelay = (i++ * 0.055).toFixed(3) + 's';
+              o.appendChild(inn); frag.appendChild(o);
+            });
+            ch.replaceWith(frag);
+          } else wrap(ch);
+        });
+      };
+      wrap(h);
+    });
     const bar = cl.querySelector('.rs-cl__bar');
     const wordsRow = cl.querySelector('.rs-cl__words');
     const count = cl.querySelector('.rs-cl__count');
@@ -175,7 +195,7 @@
       // the track: across, from the title to the last slide
       const p = clamp(-r.top / (r.height - vh));
       // stops: the title, then each screen at the middle of the window; the track moves between them and rests on each
-      const stops = [0, ...slides.map((sl) => { const pic = sl.querySelector('.rs-slide__pic'); return pic.offsetLeft + sl.offsetLeft + pic.offsetWidth / 2 - vw * (vw < 900 ? 0.5 : 0.62); })];
+      const stops = [0, ...slides.map((sl) => sl.offsetLeft + sl.offsetWidth / 2 - vw * 0.5)];
       const MOVE = 0.55, REST = 0.45, segs = stops.length - 1;     // each leg: move for 55% of it, rest for 45%
       const q = clamp((p - 0.04) / 0.94) * segs;
       const i = Math.min(segs - 1, Math.floor(q)), f = q - i;
@@ -191,17 +211,15 @@
       // each slide: its screen turns toward you as it reaches the middle and away as it leaves; its words rise in
       let near = 0, best = 9;
       slides.forEach((sl, n) => {
-        const pic = sl.querySelector('.rs-slide__pic');
-        const b = pic.getBoundingClientRect();
-        const c = clamp((b.left + b.width / 2 - vw * (vw < 900 ? 0.5 : 0.62)) / (vw * 0.75), -1.4, 1.4);
+        const b = sl.getBoundingClientRect();
+        const c = clamp((b.left + b.width / 2 - vw * 0.5) / (vw * 0.7), -1.5, 1.5);
         const a = Math.abs(c);
-        pic.style.transform = `rotateY(${(-c * 16).toFixed(2)}deg) scale(${(1 - Math.min(0.1, a * 0.09)).toFixed(4)})`;
-        pic.style.filter = a > 0.05 ? `brightness(${(1 - Math.min(0.35, a * 0.3)).toFixed(3)})` : '';
-        const show = clamp(1 - (c - 0.05) / 0.45);
-        const tx = sl.querySelector('.rs-slide__text');
-        tx.style.setProperty('--t', sm(show, 0, 0.6).toFixed(3));
-        tx.style.setProperty('--t2', sm(show, 0.15, 0.8).toFixed(3));
-        tx.style.setProperty('--t3', sm(show, 0.3, 1).toFixed(3));
+        // the slide in the middle is whole and sharp; the ones beside it sit back, smaller, dim and soft
+        sl.style.transform = `scale(${(1 - Math.min(0.2, a * 0.18)).toFixed(4)})`;
+        sl.style.opacity = (1 - Math.min(0.75, a * 0.7)).toFixed(3);
+        sl.style.filter = a > 0.04 ? `blur(${Math.min(6, a * 6).toFixed(1)}px)` : '';
+        const on = a < 0.3 ? 1 : 0;
+        sl.style.setProperty('--wr', on); sl.style.setProperty('--ul', on); sl.style.setProperty('--fo', on);
         if (a < best) { best = a; near = n; }
       });
       count.style.setProperty('--co', sm(p, 0.14, 0.24).toFixed(3));

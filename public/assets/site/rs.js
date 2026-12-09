@@ -36,8 +36,8 @@
   const STEPS = [
     { shot: 'board', r: [0.012, 0.385, 0.185, 0.54] },     // the To do column, where new tickets land
     { shot: 'board', r: [0.372, 0.395, 0.182, 0.235] },    // the ticket moved to review without code
-    { shot: 'milestones', r: [0.01, 0.32, 0.62, 0.42] },   // the price, what's approved and the timeline
-    { shot: 'security', r: [0.108, 0.205, 0.78, 0.24] },   // the four protections, all on
+    { shot: 'milestones', r: [0.01, 0.32, 0.62, 0.42], m: [0.01, 0.33, 0.36, 0.4] },   // the price, what's approved and the timeline (a phone: the price and the timeline)
+    { shot: 'security', r: [0.108, 0.205, 0.78, 0.24], m: [0.108, 0.205, 0.4, 0.2] },   // the four protections, all on (a phone: the first two)
   ];
   const FULL = [0, 0, 1, 1];
   const story = document.querySelector('.rs-story');
@@ -56,8 +56,10 @@
       const [x, y, w, h] = r;
       if (FW / FH < 1.4) {                                   // phones: a tall window; the 16:10 shot fills its height and the camera pans across it
         const CW = cam.offsetWidth, CH = cam.offsetHeight;
-        const s = clamp(Math.min(0.9 * FW / (w * CW), 0.9 * FH / (h * CH)), 1, 2.6);
-        const tx = clamp(FW / 2 - (x + w / 2) * CW * s, FW - CW * s, 0), ty = clamp(FH / 2 - (y + h / 2) * CH * s, FH - CH * s, 0);
+        const s = clamp(Math.min(0.9 * FW / (w * CW), 0.9 * FH / (h * CH)), FW / CW, 2.6);   // never narrower than the window: a wide part shows whole
+        const sw = CW * s, sh = CH * s;
+        const tx = sw <= FW ? (FW - sw) / 2 : clamp(FW / 2 - (x + w / 2) * sw, FW - sw, 0);
+        const ty = sh <= FH ? (FH - sh) / 2 : clamp(FH / 2 - (y + h / 2) * sh, FH - sh, 0);
         cam.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
         cam.style.setProperty('--s', s.toFixed(3));
         ring.style.left = (x * 100).toFixed(2) + '%'; ring.style.top = (y * 100).toFixed(2) + '%';
@@ -82,7 +84,8 @@
       const p = clamp(-r.top / (r.height - innerHeight));
       const N = STEPS.length, f = Math.min(p * N, N - 0.0001);
       const i = Math.floor(f), t = f - i;
-      const cur = STEPS[i], prev = i ? STEPS[i - 1] : { shot: cur.shot, r: FULL };
+      const tall = frame.clientWidth / frame.clientHeight < 1.4, R = (st) => (tall && st.m) || st.r;   // a phone's tall window looks at a smaller part
+      const cur = { shot: STEPS[i].shot, r: R(STEPS[i]) }, prev = i ? { shot: STEPS[i - 1].shot, r: R(STEPS[i - 1]) } : { shot: cur.shot, r: FULL };
       const k = ease(clamp(t / 0.45));
       let rect;
       if (prev.shot !== cur.shot) {        // another screen: out to the whole window, swap, in again
@@ -369,14 +372,14 @@
       const fly = sm(s, 2.5, 2.78);
       mv.style.setProperty('--fly', fly.toFixed(3));
       const phone = innerWidth < 700;
-      if (phone && (!slotAt || slotAt.w !== mv.clientWidth)) {          // phones: read where the summary's rows and the board sit
+      if (phone && (!slotAt || slotAt.w !== mv.clientWidth + 'x' + mv.clientHeight)) {          // phones: read where the summary's rows and the board sit
         const m = mv.getBoundingClientRect(), pc = (v, of) => (v / of) * 100;
         const unz = (el) => { const b = el.getBoundingClientRect(); return { l: b.left - m.left, t: b.top - m.top, w: b.width, h: b.height }; };
         const sumEl = mv.querySelector('.rs-mv__sum'), keep = sumEl.style.transform; sumEl.style.transform = 'none';
         const sl = [...mv.querySelectorAll('.rs-mv__slot')].map(unz); sumEl.style.transform = keep;
         const bd = unz(mv.querySelector('.rs-mv__board')), hd = unz(mv.querySelector('.rs-mv__col'));
         const gap = m.width * 0.014, ih = (bd.t + bd.h - (hd.t + hd.h) - m.width * 0.026 - gap * 3) / 3;
-        slotAt = { w: mv.clientWidth, from: sl.map((r) => ({ l: pc(r.l, m.width), t: pc(r.t, m.height), w: pc(r.w, m.width), h: pc(r.h, m.height) })),
+        slotAt = { w: mv.clientWidth + 'x' + mv.clientHeight, from: sl.map((r) => ({ l: pc(r.l, m.width), t: pc(r.t, m.height), w: pc(r.w, m.width), h: pc(r.h, m.height) })),
           to: sl.map((_, n) => ({ l: pc(hd.l, m.width), t: pc(hd.t + hd.h + gap * (n + 1) + ih * n, m.height), w: pc(bd.w - (hd.l - bd.l) * 2, m.width), h: pc(ih, m.height) })) };
       }
       items.forEach((it, n) => {

@@ -98,7 +98,11 @@ main > section.rs-hero { height: auto; min-height: 100svh; padding: calc(var(--n
 /* ---------------------------------------------------------------- the story: one window, the camera moves to what each step is about */
 main > section.rs-story { position: relative; height: 520vh; padding: 0; }
 .rs-story__stage { position: sticky; top: 0; height: 100vh; overflow: clip; display: flex; align-items: center; padding-top: var(--nav); }
-.rs-story__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: center; }
+.rs-story__grid { display: grid; grid-template-columns: minmax(300px, 3.3fr) minmax(0, 8.7fr); gap: 56px; align-items: center; }
+@media (min-width: 900px) {
+  .rs-story__stage > .wrap.rs-story__grid { width: calc(100vw - 80px); max-width: none; margin-inline: 40px; }
+  .rs-story__frame { justify-self: end; width: min(100%, (100vh - var(--nav) - 72px) * 1.6); }
+}
 .rs-story__title { margin: 0 0 56px; font: 500 clamp(36px, 3.6vw, 56px)/1.02 var(--font-display); letter-spacing: -0.04em; max-width: 12ch; }
 .rs-story__steps { list-style: none; margin: 0; padding: 0; display: grid; }
 .rs-step { grid-area: 1 / 1; }

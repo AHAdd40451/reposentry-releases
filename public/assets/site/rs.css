@@ -395,8 +395,7 @@ main > section.rs-cl { position: relative; height: 700vh; padding: 0; }
 
 /* the big words behind, running faster than the screens */
 .rs-cl__words { position: absolute; left: 0; right: 0; bottom: -4.2vw; height: 16vw; pointer-events: none; overflow: hidden; }
-.rs-cl__words > span { position: absolute; left: -.04em; bottom: 0; white-space: nowrap; line-height: 1; opacity: 0; transform: translateY(40%); transition: opacity .6s ease, transform .9s cubic-bezier(.16, 1, .3, 1); }
-.rs-cl__words > span.is-on { opacity: 1; transform: none; }
+.rs-cl__words > span { position: absolute; left: 0; bottom: 0; white-space: nowrap; line-height: 1; will-change: transform; }
 .rs-cl__words span { font: 700 16vw/1 var(--font-display); letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / .13); }
 .rs-cl__count { position: absolute; right: var(--gut); top: calc(var(--nav) + 28px); display: flex; align-items: flex-start; gap: 10px; height: 56px; overflow: clip; font: 500 16px/1 var(--font-text); color: rgb(255 255 255 / .5); opacity: var(--co, 0); }
 .rs-cl__strip { display: flex; flex-direction: column; font: 700 56px/1 var(--font-display); letter-spacing: -0.05em; color: #fff; will-change: transform; }
@@ -410,7 +409,7 @@ html:not(.rs-js) .rs-cl__stage, .rs-still .rs-cl__stage { position: relative; he
 html:not(.rs-js) .rs-cl__track, .rs-still .rs-cl__track { position: relative; flex-direction: column; align-items: flex-start; padding-block: 120px; }
 
 /* ---------------------------------------------------------------- pricing: the dark ground of the clients folds into the price card */
-main > section.rs-price { position: relative; height: auto; min-height: 100vh; padding: calc(var(--nav) + 64px) 0 96px; overflow: clip; }
+main > section.rs-price { position: relative; margin-top: -2px; height: auto; min-height: 100vh; padding: calc(var(--nav) + 64px) 0 96px; overflow: clip; }
 .rs-price__dark { position: absolute; inset: 0; background: #121212; z-index: 0; pointer-events: none;
   clip-path: inset(var(--dt, 0px) var(--dr, 0px) var(--db, 0px) var(--dl, 0px) round var(--drr, 0px)); will-change: clip-path; }
 .rs-price > .wrap { position: relative; z-index: 1; }

@@ -202,9 +202,13 @@
       const x = stops[i] + (stops[i + 1] - stops[i]) * sm(f, 0, MOVE);
       const t = x / Math.max(1, stops[segs]);
       track.style.transform = `translate3d(${(-x).toFixed(1)}px, 0, 0)`;
-      // the word behind is the one of the slide in front
-      const wi = Math.max(0, Math.min(segs, Math.round(q)));
-      [...wordsRow.children].forEach((w, n) => w.classList.toggle('is-on', n === wi));
+      // each slide's word runs under it along the bottom, a little slower than the slide, so it slides across with its own part
+      const owners = [intro, ...slides];
+      [...wordsRow.children].forEach((w, n) => {
+        const o = owners[n]; if (!o) return;
+        const left = o.offsetLeft - x;                       // the slide's left edge on screen, before its own scale
+        w.style.transform = `translate3d(${(left - vw * 0.02).toFixed(1)}px, 0, 0)`;
+      });
       // the title steps back and blurs as the first screen comes in
       const go = sm(p, 0.1, 0.3);
       intro.style.transform = `scale(${(1 - 0.12 * go).toFixed(4)})`;

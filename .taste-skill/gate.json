@@ -1,0 +1,846 @@
+{
+ "start": "2026-12-08T18:38:15.597Z",
+ "round": 2,
+ "idle": 0,
+ "errors": 0,
+ "status": "fail",
+ "history": [
+  {
+   "at": "2026-12-08T19:15:36.312Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 14,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-08T19:16:27.984Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 10,
+   "round": 2,
+   "reused": true,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "dir": "D:\\Projects\\reposentry-releases",
+  "kind": "software",
+  "start": "2026-12-08T18:38:15.597Z",
+  "by": "start.mjs",
+  "url": "http://localhost:3005/",
+  "category": "secure workspace for software houses",
+  "primary": "Start free trial"
+ },
+ "manual": true,
+ "roundKey": "eae91c82464d8847:0d9f3c43",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "eae91c82464d8847",
+ "page": "http://localhost:3005/",
+ "found": {
+  "fails": [
+   {
+    "check": "copy-headings",
+    "where": "div.group > div.grid > article.card.card--row:nth-of-type(2) > h3 \"Calls with AI notes\"",
+    "msg": "\"Calls with AI notes\" names no product, part, place or section (8 headings like it; at most one brand line per page) (and 7 more like it: \"Videos with one link\", \"Clients follow the work \", \"How do I start a RepoSen\", \"Does RepoSentry upload o\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "div.group > div.grid > article.card.card--row:nth-of-type(2) > h3 \"Calls with AI notes\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--triptych / section#overview",
+    "msg": "424px between these sections, +80% against the median 235px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--triptych / section#overview"
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#workspace / section#security",
+    "msg": "89px between these sections, -62% against the median 235px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#workspace / section#security"
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#clients / section#faq",
+    "msg": "533px between these sections, +127% against the median 235px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#clients / section#faq"
+    ]
+   },
+   {
+    "check": "empty-area",
+    "where": "section#overview",
+    "msg": "61% of the section is empty: 816px above its first content, 160px of empty rows between its content, 128px under its last (div.pl__ui.rs), in its 1800px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-area"
+    ],
+    "wheres": [
+     "section#overview"
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "section#pricing > div.wrap > div.stats.price-stats \"$12345678901012345678901234567890a month\"",
+    "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "section#pricing > div.wrap > div.stats.price-stats \"$12345678901012345678901234567890a month\""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "section#pricing > div.wrap > div.included \"In the plan Board and AI ticketsAI check\"",
+    "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "section#pricing > div.wrap > div.included \"In the plan Board and AI ticketsAI check\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#overview \"Checkout RepoSentry BoardOverviewVaultMi\"",
+    "msg": "the content of section 2 runs 280px from the left and 280px from the right (read from its outermost blocks: no .wrap): the page's container starts at 80px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#overview \"Checkout RepoSentry BoardOverviewVaultMi\""
+    ]
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ly-collage__set:nth-of-type(1) > div.ly-piece.pc:nth-of-type(1) > div.col:nth-of-type(1) > div.tk:nth-of-type(2) \"Coupon field on mobile RS-160\"",
+    "msg": "cut 8px at the bottom by the overflow of div.hero-text.grid > div.ly-collage.span-6 > div.ly-collage__set:nth-of-type(1) > div.ly-piece.pc:nth-of-type(1) (and 4 more like it: \"Order emails in Urdu RS-\", \"Cart badge count RS-137\", \"RS-137 moved to Done\", \"6 tickets finished by co\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cut-text"
+    ],
+    "wheres": [
+     "div.ly-collage__set:nth-of-type(1) > div.ly-piece.pc:nth-of-type(1) > div.col:nth-of-type(1) > div.tk:nth-of-type(2) \"Coupon field on mobile RS-160\""
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.wrap > div.stats.price-stats > div.stat:nth-of-type(3) > p.t-stat \"7 days\"",
+    "msg": "the figure \"7 days\" is set at 34px, larger than the section headings (h2 30px)",
+    "fix": "set figures at the h2 size or under: a stat reads as data, not as the heading",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "div.wrap > div.stats.price-stats > div.stat:nth-of-type(3) > p.t-stat \"7 days\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "div.closing__links > div.footer__legal > span > a:nth-of-type(2) \"Terms\"",
+    "msg": "left edge at 225px, 24px off a common edge of its section at 201px (9 elements, like a)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div.closing__links > div.footer__legal > span > a:nth-of-type(2) \"Terms\""
+    ]
+   },
+   {
+    "check": "off-viewport",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "at 320px wide it runs 25px past the screen's right edge (cut there: the page clips what runs past it)",
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-viewport"
+    ],
+    "wheres": [
+     "header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle"
+    ]
+   },
+   {
+    "check": "sparse",
+    "where": "#clients section.section \"Clients follow the work in RepoS\"",
+    "msg": "its content fills 40% of its screen; merge it or give it its visual (0.55 is the aim)",
+    "fix": "fill the section or make it a screen shorter",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "sparse"
+    ],
+    "wheres": [
+     "#clients section.section \"Clients follow the work in RepoS\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#faq section.section \"Questions Something else? We ans\"",
+    "msg": "framed, 411px of the footer shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#faq section.section \"Questions Something else? We ans\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "assets",
+    "where": "(the page)",
+    "msg": "the data file assets/icons/file-type-vscode.svg did not load (404)",
+    "fix": "fix the path, or remove the reference",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "flush",
+    "where": "section#security > div.mo-lc__stage > div.mo-lc__cover",
+    "msg": "its first line sits 17px under the top edge of section#security, where the ground changes",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "row-gap",
+    "where": "section#overview > div.sc__stage > div.pl__ui.rs > div.pl__panel.pl__main \"app Planning Build Testing Launch Ticket\"",
+    "msg": "stretched alone across the last row (496px) while the 2 like it above are 200px (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "fill the row at this width: span the columns, or stack the split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "p.t-stat.mo-cr > span.mo-cr__col:nth-of-type(2) > span.mo-cr__strip > span:nth-of-type(2) \"2\"",
+    "msg": "cut 48px at the bottom by the overflow of div.stats.price-stats > div.stat:nth-of-type(1) > p.t-stat.mo-cr > span.mo-cr__col:nth-of-type(2) (inside a held section or scroll scene, whose motion --quick does not check) (and 1 more like it: \"1\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "p.t-stat.mo-cr > span.mo-cr__col > span.mo-cr__strip > span:nth-of-type(2) \"4\"",
+    "msg": "cut 48px at the bottom by the overflow of div.stats.price-stats > div.stat:nth-of-type(2) > p.t-stat.mo-cr > span.mo-cr__col (inside a held section or scroll scene, whose motion --quick does not check) (and 2 more like it: \"8\", \"1\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#pricing > div.wrap > div.stats.price-stats \"$ 1 2 3 4 5 6 7 8 9 0 1 0 1 2 3 4 5 6 7 \"",
+    "msg": "starts an animation (1.4 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-cr__strip (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#overview > div.sc__stage \"Checkout RepoSentry Board Overview Vault\"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (a big scene on a software page: allowed, one scene at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "ui-fit",
+    "where": "section#overview > div.sc__stage > div.pl__ui.rs \"RepoSentry Board Overview Vault Mileston\"",
+    "msg": "its \"Comments\" runs 486px past the fragment's own edge: the fragment is narrower than its content (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the fragment the width it needs (its meta.json size), or use a smaller fragment",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "button#tab-invite \"Invite a client\"",
+    "msg": "the selected tab \"Invite a client\" is drawn as a filled soft in #121212 (its sliding indicator), a fill none of the page's buttons use (#2568f3): it reads as one more button style",
+    "fix": "draw the selected tab as a line under its word, or in the primary button's fill",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#overview \"The whole RepoSentry app in one window\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.ly-collage.span-6 > div.ly-collage__set:nth-of-type(2) > div.ly-piece.pc:nth-of-type(1) > div:nth-of-type(1) \"$ git clone take-home-test\"",
+    "msg": "17 lines of text in drawn mocks read under 4.5:1 (6 colour pairs), the worst \"$ git clone take-home-te\" in #121212 on #121212 at 1:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(3) > a:nth-of-type(2) \"Pricing$10 a month for 5 people\"",
+    "msg": "\"Pricing$10 a month for 5 people\" opens a section headed \"One plan for the whole app\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(5) > a.nav__link \"Pricing\"",
+    "msg": "\"Pricing\" opens a section headed \"One plan for the whole app\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "div.wrap > div.hero-text.grid > div.span-3.start-10 > a.btn.btn--primary \"Start free trial\"",
+    "msg": "stands 769px across from the nearest text of its block (\"Secure app for software houses\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tab-wrap",
+    "where": "button#tab-follow \"Switch company\"",
+    "msg": "the row of 4 tabs wraps onto 2 lines and leaves \"Switch company\" alone on the last",
+    "fix": "fit the tabs on one line at this width (shorter labels, a scrolling row), or let them stack evenly",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#faq \"Questions\"",
+    "msg": "2 sections over 90 words a screen outside the UI mocks (\"Questions\" 167, \"One plan for the whole a\" 112); 59 words a screen across the page (593 words in 10 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--centre",
+    "msg": "the nav stays on screen with 5 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "loop-cycle",
+    "where": "article.card.card--row:nth-of-type(1) > div.panel > div.stage.stage--fade-b > div.at-rise.fit",
+    "msg": "a fragment loop of 0.9 s: under the 2.5-4 s cycle, it reads as blinking",
+    "fix": "set the loop's cycle to 2.5-4 s (--m-cycle) with every keyframe on it, repeating",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#clients \"Clients follow the work in RepoSentry fo\"",
+    "msg": "44% of the section is empty: 320px under its last (div.frame.frame--split), in its 720px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary:nth-of-type(2) \"start free trial\"",
+    "msg": "\"start free trial\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "hidden-content",
+    "where": "div.ui-diff__sug > div.ui-diff__ln > span.ui-diff__code > span.k:nth-of-type(2) \"if\"",
+    "msg": "with scripts switched off (a blocked or failed script) 3 lines stay hidden on screen 3, 1.5 s after load (opacity 0) inside a drawn mock: \"return\", \"\"/account\"\": the page shows it only when a script reveals it",
+    "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "hidden-content",
+    "where": "div.ui.ui-panel > div.ui-diff__lines > div.ui-diff__ln:nth-of-type(4) > i:nth-of-type(2) \"20\"",
+    "msg": "with reduced motion asked for it stays hidden on screen 3, 0.7 s after it was scrolled to (transparent letters) inside a drawn mock: the page shows it only when a script reveals it",
+    "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#clients / section#faq",
+    "msg": "536px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#clients \"Clients follow the work in RepoSentry fo\"",
+    "msg": "the content fills 40.7% of the section's height (367 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.sc__stage > div.pl__ui.rs > div.pl__panel.pl__bar > span.tab:nth-of-type(4) \"Vault\"",
+    "msg": "cut 24px at the right by the overflow of section#overview > div.sc__stage > div.pl__ui.rs (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui.ui-panel > div.ui-diff__lines > div.ui-diff__ln:nth-of-type(18) > i:nth-of-type(2) \"31\"",
+    "msg": "cut 8px at the bottom by the overflow of section#product > div.wrap > div.ui.app > div.app__pane.app__pane--open: a fragment run out through its panel's edge (and 2 more like it: \"export default afterLogi\", \"export default\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.at-rise.to-edge > div.ui.ui-panel > div.ui-voice__cap > span:nth-of-type(1) \"Bilal\"",
+    "msg": "cut 10px at the bottom by the overflow of div.group > div.grid > article.card.card--row:nth-of-type(2) > div.panel: a fragment run out through its panel's edge (and 6 more like it: \"ships\", \"the\", \"retry\", \"fix\", ...)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) > span.dg-cap > span.dg-cap__l \"git clone\"",
+    "msg": "runs past the edge of its box div.frame.frame--split > div.dg > div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) (inside a held section or scroll scene, whose motion --quick does not check) (and 3 more like it: \"npm install\", \"VS Code\", \".env\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "ui-fit",
+    "where": "section#overview > div.sc__stage > div.pl__ui.rs \"RepoSentry Board Overview Vault Checkout\"",
+    "msg": "its \"Vault\" runs 34px past the fragment's own edge: the fragment is narrower than its content (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the fragment the width it needs (its meta.json size), or use a smaller fragment",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.ui.ui-panel > div.ui-cursor__foot > button.ui-btn.ui-cursor__go > span:nth-of-type(2) \"Copied\"",
+    "msg": "9 lines of text in drawn mocks read under 4.5:1 (5 colour pairs), the worst \"Copied\" in #ffffff on #ffffff at 1:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "proximity",
+    "where": "section#clients > div.wrap > div.grid > div.frame.frame--split \"Clients follow the work in RepoSentry fo\"",
+    "msg": "stacked at this width, the visual starts 15px under the text and buttons above it (\"Clients follow the work in Rep\"): it reads glued to them",
+    "fix": "give the stacked split the section's own gap between text and visual (40px or more on a phone)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "ul.ui-notify__list > li.ui-note:nth-of-type(3) > span.ui-note__text > span.ui-note__title \"End-to-end encrypted 12m\"",
+    "msg": "2 lines of div.ui.ui-notify fade out under its edge (\"End-to-end encrypted 1\", \"12m\"): drawn at a fraction of #121212 on #ffffff, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 171,
+   "layout": 11
+  }
+ },
+ "open": [
+  {
+   "check": "section-gaps",
+   "where": "section#workspace / section#security",
+   "msg": "89px between these sections, -62% against the median 235px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#workspace / section#security"
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#clients / section#faq",
+   "msg": "533px between these sections, +127% against the median 235px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#clients / section#faq"
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "section#pricing > div.wrap > div.stats.price-stats \"$12345678901012345678901234567890a month\"",
+   "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+   "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "section#pricing > div.wrap > div.stats.price-stats \"$12345678901012345678901234567890a month\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "section#pricing > div.wrap > div.included \"In the plan Board and AI ticketsAI check\"",
+   "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+   "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "section#pricing > div.wrap > div.included \"In the plan Board and AI ticketsAI check\""
+   ]
+  },
+  {
+   "check": "cut-text",
+   "where": "div.ly-collage__set:nth-of-type(1) > div.ly-piece.pc:nth-of-type(1) > div.col:nth-of-type(1) > div.tk:nth-of-type(2) \"Coupon field on mobile RS-160\"",
+   "msg": "cut 8px at the bottom by the overflow of div.hero-text.grid > div.ly-collage.span-6 > div.ly-collage__set:nth-of-type(1) > div.ly-piece.pc:nth-of-type(1) (and 4 more like it: \"Order emails in Urdu RS-\", \"Cart badge count RS-137\", \"RS-137 moved to Done\", \"6 tickets finished by co\")",
+   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cut-text"
+   ],
+   "wheres": [
+    "div.ly-collage__set:nth-of-type(1) > div.ly-piece.pc:nth-of-type(1) > div.col:nth-of-type(1) > div.tk:nth-of-type(2) \"Coupon field on mobile RS-160\""
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "div.wrap > div.stats.price-stats > div.stat:nth-of-type(3) > p.t-stat \"7 days\"",
+   "msg": "the figure \"7 days\" is set at 34px, larger than the section headings (h2 30px)",
+   "fix": "set figures at the h2 size or under: a stat reads as data, not as the heading",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "div.wrap > div.stats.price-stats > div.stat:nth-of-type(3) > p.t-stat \"7 days\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "div.closing__links > div.footer__legal > span > a:nth-of-type(2) \"Terms\"",
+   "msg": "left edge at 225px, 24px off a common edge of its section at 201px (9 elements, like a)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.closing__links > div.footer__legal > span > a:nth-of-type(2) \"Terms\""
+   ]
+  },
+  {
+   "check": "off-viewport",
+   "where": "header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle",
+   "msg": "at 320px wide it runs 25px past the screen's right edge (cut there: the page clips what runs past it)",
+   "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-viewport"
+   ],
+   "wheres": [
+    "header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle"
+   ]
+  },
+  {
+   "check": "sparse",
+   "where": "#clients section.section \"Clients follow the work in RepoS\"",
+   "msg": "its content fills 40% of its screen; merge it or give it its visual (0.55 is the aim)",
+   "fix": "fill the section or make it a screen shorter",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "sparse"
+   ],
+   "wheres": [
+    "#clients section.section \"Clients follow the work in RepoS\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#faq section.section \"Questions Something else? We ans\"",
+   "msg": "framed, 411px of the footer shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#faq section.section \"Questions Something else? We ans\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "copy-headings",
+   "where": "div.group > div.grid > article.card.card--row:nth-of-type(2) > h3 \"Calls with AI notes\"",
+   "msg": "\"Calls with AI notes\" names no product, part, place or section (8 headings like it; at most one brand line per page) (and 7 more like it: \"Videos with one link\", \"Clients follow the work \", \"How do I start a RepoSen\", \"Does RepoSentry upload o\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "div.group > div.grid > article.card.card--row:nth-of-type(2) > h3 \"Calls with AI notes\""
+   ],
+   "reason": "Every heading names a part of RepoSentry (board, calls, videos, clients, AI checks) or the brand; the gate has no product-parts list, so it reads the parts as bare words."
+  },
+  {
+   "check": "section-gaps",
+   "where": "main#top > section.hero.hero--triptych / section#overview",
+   "msg": "424px between these sections, +80% against the median 235px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--triptych / section#overview"
+   ],
+   "reason": "The gap is the big scene's opening stage with its word centred; it is the scene's own composition, not section padding."
+  },
+  {
+   "check": "empty-area",
+   "where": "section#overview",
+   "msg": "61% of the section is empty: 816px above its first content, 160px of empty rows between its content, 128px under its last (div.pl__ui.rs), in its 1800px of rows (WARN over 35%, FAIL over 50%)",
+   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-area"
+   ],
+   "wheres": [
+    "section#overview"
+   ],
+   "reason": "The dealt big scene parts-lock-into-the-whole opens on its one word alone in the middle of the stage by design; the stage fills as the panels lock in."
+  },
+  {
+   "check": "container-edges",
+   "where": "section#overview \"Checkout RepoSentry BoardOverviewVaultMi\"",
+   "msg": "the content of section 2 runs 280px from the left and 280px from the right (read from its outermost blocks: no .wrap): the page's container starts at 80px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#overview \"Checkout RepoSentry BoardOverviewVaultMi\""
+   ],
+   "reason": "The kit scene's opening word is centred on the stage before it steps into the window; the finished screen and spec sit on the page lines."
+  }
+ ],
+ "warnCount": 33,
+ "at": "2026-12-08T19:16:27.984Z"
+}

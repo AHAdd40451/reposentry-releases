@@ -1,9 +1,5 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
-import './globals.css';
-import { SiteSupport } from '@/components/SiteSupport';
-
-const API = process.env.NEXT_PUBLIC_API_URL || 'https://api.reposentry.coderivals.ltd';
 
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' });
@@ -31,7 +27,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
         {children}
-        <SiteSupport api={API} />
       </body>
     </html>
   );

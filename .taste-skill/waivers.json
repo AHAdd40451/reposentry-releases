@@ -1,0 +1,6 @@
+[
+  {"check": "copy-headings", "target": "Calls with AI notes", "reason": "Every heading names a part of RepoSentry (board, calls, videos, clients, AI checks) or the brand; the gate has no product-parts list, so it reads the parts as bare words."},
+  {"check": "empty-area", "target": "section#overview", "reason": "The dealt big scene parts-lock-into-the-whole opens on its one word alone in the middle of the stage by design; the stage fills as the panels lock in."},
+  {"check": "container-edges", "target": "section#overview", "reason": "The kit scene's opening word is centred on the stage before it steps into the window; the finished screen and spec sit on the page lines."},
+  {"check": "section-gaps", "target": "section.hero.hero--triptych / section#overview", "reason": "The gap is the big scene's opening stage with its word centred; it is the scene's own composition, not section padding."}
+]

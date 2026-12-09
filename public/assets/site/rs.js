@@ -202,7 +202,7 @@
       const x = stops[i] + (stops[i + 1] - stops[i]) * sm(f, 0, MOVE);
       const t = x / Math.max(1, stops[segs]);
       track.style.transform = `translate3d(${(-x).toFixed(1)}px, 0, 0)`;
-      wordsRow.style.transform = `translate3d(${(vw * 0.9 - x * 1.45).toFixed(1)}px, -50%, 0)`;
+      wordsRow.style.transform = `translate3d(${(-vw * 0.04 - x * 0.9).toFixed(1)}px, 0, 0)`;
       // the title steps back and blurs as the first screen comes in
       const go = sm(p, 0.1, 0.3);
       intro.style.transform = `scale(${(1 - 0.12 * go).toFixed(4)})`;

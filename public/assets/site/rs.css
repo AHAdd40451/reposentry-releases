@@ -345,11 +345,16 @@ html:not(.rs-js) .rs-card, .rs-still .rs-card { position: relative; left: auto; 
 main > section.rs-cl { position: relative; height: 700vh; padding: 0; }
 .rs-cl__stage { position: sticky; top: 0; height: 100vh; overflow: clip; color: #fff; }
 .rs-cl__ground { position: absolute; inset: 0; background: #121212; clip-path: inset(var(--ct, 0px) var(--cx, 0px) var(--cb, 0px) var(--cx, 0px) round var(--cr, 0px)); }
-.rs-cl__ground::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 80% 10%, rgb(37 104 243 / .22), transparent 70%); opacity: var(--glow, 1); }
+
 .rs-cl__track { position: absolute; top: 0; bottom: 0; left: 0; display: flex; align-items: center; gap: 9vw; padding: calc(var(--nav) + 24px) 14vw 56px var(--gut); will-change: transform; perspective: 3200px; }
 .rs-cl__intro { flex: 0 0 auto; width: min(62vw, 960px); margin-right: 6vw; transform-origin: 0 50%; will-change: transform, opacity, filter; }
 .rs-cl__title { margin: 0; font: 700 clamp(56px, 7.4vw, 124px)/.96 var(--font-display); letter-spacing: -0.055em; color: #fff; }
 .rs-cl__title span { display: block; color: #4d86ff; }
+.rs-cl__kick { margin: 0 0 22px; font: 500 clamp(18px, 1.5vw, 22px)/1.3 var(--font-text); color: rgb(255 255 255 / .6); }
+.rs-cl__cta { display: inline-flex; align-items: center; gap: 14px; margin-top: 36px; padding: 0 8px 0 26px; height: 60px; border-radius: 999px; background: #fff; color: #121212; text-decoration: none; font: 600 17px/1 var(--font-text); transition: transform .3s cubic-bezier(.16, 1, .3, 1), background-color .3s ease; }
+.rs-cl__cta:hover { transform: translateY(-2px); background: #e9efff; }
+.rs-cl__cta i { width: 44px; height: 44px; border-radius: 50%; background: #2568f3; position: relative; }
+.rs-cl__cta i::after { content: ""; position: absolute; inset: 0; background: #fff; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E") center / 44% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E") center / 44% no-repeat; }
 .rs-cl__lead { margin: 36px 0 0; max-width: 44ch; font: 400 clamp(18px, 1.5vw, 22px)/1.5 var(--font-text); color: rgb(255 255 255 / .72); }
 /* a slide: its words, then the screen; the screen turns in 3D as it crosses the middle of the window */
 .rs-slide { flex: 0 0 auto; display: grid; grid-template-columns: 22vw auto; gap: 3vw; align-items: center; transform-style: preserve-3d; }
@@ -385,8 +390,8 @@ main > section.rs-cl { position: relative; height: 700vh; padding: 0; }
 .rs-ts .rs-ts__zero { margin: 0; font: 700 clamp(160px, 20vw, 360px)/.8 var(--font-display); letter-spacing: -0.07em; color: transparent; -webkit-text-stroke: 2px #4d86ff; }
 
 /* the big words behind, running faster than the screens */
-.rs-cl__words { position: absolute; left: 0; top: 50%; display: flex; gap: 18vw; transform: translateY(-50%); white-space: nowrap; pointer-events: none; will-change: transform; }
-.rs-cl__words span { font: 700 26vw/1 var(--font-display); letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / .14); }
+.rs-cl__words { position: absolute; left: 0; top: calc(var(--nav) - 6.5vw); display: flex; gap: 10vw; white-space: nowrap; pointer-events: none; will-change: transform; }
+.rs-cl__words span { font: 700 22vw/1 var(--font-display); letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / .13); }
 .rs-cl__count { position: absolute; right: var(--gut); top: calc(var(--nav) + 28px); display: flex; align-items: flex-start; gap: 10px; height: 56px; overflow: clip; font: 500 16px/1 var(--font-text); color: rgb(255 255 255 / .5); opacity: var(--co, 0); }
 .rs-cl__strip { display: flex; flex-direction: column; font: 700 56px/1 var(--font-display); letter-spacing: -0.05em; color: #fff; will-change: transform; }
 .rs-cl__strip span { display: block; height: 56px; }

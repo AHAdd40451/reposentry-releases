@@ -8,7 +8,7 @@
   const enter = () => requestAnimationFrame(() => {
     document.querySelectorAll('.rs-hero .rs-w, .rs-hero .rs-dot').forEach((w, i) => { w.style.transitionDelay = (0.08 + i * 0.08).toFixed(2) + 's'; });
     document.querySelectorAll('.rs-hero .rs-pill').forEach((p, i) => {
-      const d = (0.3 + i * 0.3) + 's'; p.style.transitionDelay = d; const im = p.querySelector('img'); if (im) im.style.transitionDelay = d;
+      const d = (0.3 + i * 0.3) + 's'; p.style.transitionDelay = d; const im = p.firstElementChild; if (im) im.style.transitionDelay = d;
     });
     document.querySelectorAll('.rs-hero [data-rise]').forEach((el, i) => { el.style.transitionDelay = (0.1 + i * 0.35) + 's'; });
     root.classList.add('rs-in');

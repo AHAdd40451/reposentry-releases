@@ -185,10 +185,36 @@
             <a class="link" href="/scan">Check a public repo for free</a>
           </div>
           <div class="rs-ans__pics" role="img" aria-label="The RepoSentry alert for take-home-assessment: malicious code found on James’s computer, the AI review of the flagged lines, the verdict that it is not safe to install or run, and the steps to take">
-            <div class="rs-card"><img src="/shots/t1.webp" alt="" loading="lazy"></div>
-            <div class="rs-card"><img src="/shots/t2.webp" alt="" loading="lazy"></div>
-            <div class="rs-card"><img src="/shots/t3.webp" alt="" loading="lazy"></div>
-            <div class="rs-card"><img src="/shots/t4.webp" alt="" loading="lazy"></div>
+            <div class="rs-card rs-ac">
+              <div class="rs-ac__head"><span class="rs-ac__shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 9.5 4-1.2 7-5 7-9.5V6z"/><path d="M9.5 9.5h.01M14.5 9.5h.01M9.5 14c1.5 1 3.5 1 5 0"/></svg></span><div><span class="rs-ac__chip">Malicious code found</span><p class="rs-ac__who"><b>James</b> in <code>take-home-assessment</code></p><p class="rs-ac__when">Wed, 9 Dec 2026, 00:54</p></div></div>
+              <div class="rs-ac__what"><p class="rs-ac__lbl">What happened</p><p>This repository contains a malicious installer that obfuscates commands to download and execute arbitrary code from a remote server. It targets Chrome login data, to steal the developer’s credentials.</p></div>
+              <dl class="rs-ac__dl"><div><dt>Member</dt><dd>James · james@example.com</dd></div><div><dt>Repo</dt><dd><code>take-home-assessment</code></dd></div><div><dt>Pushing to</dt><dd><code>github.com/talent-hiring-labs/take-home-assessment</code></dd></div><div><dt>Risk score</dt><dd><span class="rs-ac__risk"><i style="--r:1"></i></span>100 / 100</dd></div></dl>
+            </div>
+            <div class="rs-card rs-ar">
+              <div class="rs-ar__head"><span class="rs-ar__spark"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5l1.3 3.9 3.9 1.3-3.9 1.3L8 11.9 6.7 8 2.8 6.7l3.9-1.3zM12.5 10.5l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/></svg></span><b>AI security review</b><span class="rs-ar__verdict">AI verdict: Malicious</span></div>
+              <p class="rs-ar__sum">A credential-stealing trojan disguised as a development tool. It starts when a developer runs <code>npm install</code>, which triggers the postinstall hook and an obfuscated loader.</p>
+              <ul class="rs-ar__files">
+                <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3M6.5 9.5 5.5 10.5l1 1M9.5 9.5l1 1-1 1"/></svg><div><code>package.json:9</code><p>Runs the payload on install, with no one asking.</p></div></li>
+                <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3M6.5 9.5 5.5 10.5l1 1M9.5 9.5l1 1-1 1"/></svg><div><code>config/setup.js:3</code><p>Hides its commands to get past code checks.</p></div></li>
+                <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3M6.5 9.5 5.5 10.5l1 1M9.5 9.5l1 1-1 1"/></svg><div><code>config/setup.js:11</code><p>Downloads and runs code from a suspicious IP.</p></div></li>
+                <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3M6.5 9.5 5.5 10.5l1 1M9.5 9.5l1 1-1 1"/></svg><div><code>config/setup.js:27</code><p>Finds the file where the browser saves passwords.</p></div></li>
+              </ul>
+            </div>
+            <div class="rs-card rs-av">
+              <div class="rs-av__no"><span class="rs-av__ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span>Safe to install and run: <b>no</b></div>
+              <div class="rs-av__meter"><span>Risk</span><i><b style="--r:1"></b></i><strong>100</strong></div>
+              <p class="rs-av__tip"><span>💡</span>Don’t install this package or run any of its scripts. If it already ran, disconnect from the network, change the passwords saved in the browser and check every account for access you don’t recognise.</p>
+            </div>
+            <div class="rs-card rs-aw">
+              <p class="rs-ac__lbl">What to do</p>
+              <ol class="rs-aw__list">
+                <li><b>1</b><span>Tell James not to run, install or open take-home-assessment in their editor.</span></li>
+                <li><b>2</b><span>Clean it from the RepoSentry app, or delete the folder.</span></li>
+                <li><b>3</b><span>If it already ran, change their GitHub password, tokens and SSH keys from another device, and sign out their computers.</span></li>
+                <li><b>4</b><span>Find out where the repo came from, and stop using that source.</span></li>
+              </ol>
+              <div class="rs-aw__acts"><span>Sign out their computers</span><span>Pause James</span><span>Open the repo</span></div>
+            </div>
           </div>
         </div>
       </div>

@@ -202,7 +202,9 @@
       const x = stops[i] + (stops[i + 1] - stops[i]) * sm(f, 0, MOVE);
       const t = x / Math.max(1, stops[segs]);
       track.style.transform = `translate3d(${(-x).toFixed(1)}px, 0, 0)`;
-      wordsRow.style.transform = `translate3d(${(-vw * 0.04 - x * 0.9).toFixed(1)}px, 0, 0)`;
+      // the word behind is the one of the slide in front
+      const wi = Math.max(0, Math.min(segs, Math.round(q)));
+      [...wordsRow.children].forEach((w, n) => w.classList.toggle('is-on', n === wi));
       // the title steps back and blurs as the first screen comes in
       const go = sm(p, 0.1, 0.3);
       intro.style.transform = `scale(${(1 - 0.12 * go).toFixed(4)})`;

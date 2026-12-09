@@ -97,7 +97,7 @@ main > section.rs-hero { height: auto; min-height: 100svh; padding: calc(var(--n
 
 /* ---------------------------------------------------------------- the story: one window, the camera moves to what each step is about */
 main > section.rs-story { position: relative; height: 520vh; padding: 0; }
-.rs-story__stage { position: sticky; top: 0; height: 100vh; overflow: clip; display: flex; align-items: center; padding-top: var(--nav); }
+.rs-story__stage { position: sticky; top: 0; height: 100vh; overflow: visible; display: flex; align-items: center; padding-top: var(--nav); }
 .rs-story__grid { display: grid; grid-template-columns: minmax(300px, 3.3fr) minmax(0, 8.7fr); gap: 56px; align-items: center; }
 @media (min-width: 900px) {
   .rs-story__stage > .wrap.rs-story__grid { width: calc(100vw - 80px); max-width: none; margin-inline: 40px; }
@@ -138,7 +138,7 @@ html:not(.rs-js) .rs-step > *, .rs-still .rs-step > * { opacity: 1; transform: n
 
 /* ---------------------------------------------------------------- meetings: big words on the left, a drawn call on the right that changes scene as you scroll */
 main > section.rs-meet { position: relative; height: 560vh; padding: 0; }
-.rs-meet__stage { position: sticky; top: 0; height: 100vh; overflow: clip; display: flex; align-items: center; padding: calc(var(--nav) + 20px) var(--gut) 32px; }
+.rs-meet__stage { position: sticky; top: 0; height: 100vh; overflow: visible; display: flex; align-items: center; padding: calc(var(--nav) + 20px) var(--gut) 32px; }
 .rs-meet__grid { width: 100%; display: grid; grid-template-columns: minmax(0, 4.2fr) minmax(0, 7.8fr); gap: 3.5vw; align-items: center; }
 .rs-meet__title { margin: 0 0 44px; font: 700 clamp(40px, 4.3vw, 70px)/.96 var(--font-display); letter-spacing: -0.055em; }
 .rs-meet__title span { display: block; color: var(--accent); }

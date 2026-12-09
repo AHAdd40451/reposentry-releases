@@ -96,7 +96,7 @@ main > section.rs-hero { height: auto; min-height: 100svh; padding: calc(var(--n
 .rs-in .rs-hero [data-rise], .rs-safe .rs-hero [data-rise] { opacity: 1; transform: none; }
 
 /* ---------------------------------------------------------------- the story: one window, the camera moves to what each step is about */
-main > section.rs-story { position: relative; height: 520vh; padding: 0; }
+main > section.rs-story { position: relative; height: 520vh; --h: 5.2; padding: 0; }
 .rs-story__stage { position: sticky; top: 0; height: 100vh; overflow: visible; display: flex; align-items: center; padding-top: var(--nav); }
 .rs-story__grid { display: grid; grid-template-columns: minmax(300px, 3.3fr) minmax(0, 8.7fr); gap: 56px; align-items: center; }
 @media (min-width: 900px) {
@@ -131,13 +131,13 @@ main > section.rs-story { position: relative; height: 520vh; padding: 0; }
 }
 
 /* without script or with reduced motion: the steps as a list beside the board */
-html:not(.rs-js) main > section.rs-story, .rs-still main > section.rs-story { height: auto; }
+html:not(.rs-js) main > section.rs-story, .rs-still main > section.rs-story { height: auto; --h: 1; --hm: 1; }
 html:not(.rs-js) .rs-story__stage, .rs-still .rs-story__stage { position: static; height: auto; padding-block: 120px; }
 html:not(.rs-js) .rs-step, .rs-still .rs-step { grid-area: auto; margin-bottom: 32px; }
 html:not(.rs-js) .rs-step > *, .rs-still .rs-step > * { opacity: 1; transform: none; }
 
 /* ---------------------------------------------------------------- meetings: big words on the left, a drawn call on the right that changes scene as you scroll */
-main > section.rs-meet { position: relative; height: 560vh; padding: 0; }
+main > section.rs-meet { position: relative; height: 560vh; --h: 5.6; padding: 0; }
 .rs-meet__stage { position: sticky; top: 0; height: 100vh; overflow: visible; display: flex; align-items: center; padding: calc(var(--nav) + 20px) var(--gut) 32px; }
 .rs-meet__grid { width: 100%; display: grid; grid-template-columns: minmax(0, 4.2fr) minmax(0, 7.8fr); gap: 3.5vw; align-items: center; }
 .rs-meet__title { margin: 0 0 44px; font: 700 clamp(40px, 4.3vw, 70px)/.96 var(--font-display); letter-spacing: -0.055em; }
@@ -246,13 +246,13 @@ main > section.rs-meet { position: relative; height: 560vh; padding: 0; }
 @keyframes rs-ring { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(14deg); } 80% { transform: rotate(-12deg); } 90% { transform: rotate(6deg); } }
 .rs-mv__join { padding: .5cqw 1.1cqw; border-radius: 99px; background: var(--accent); font-weight: 600; font-size: 1.43cqw; }
 
-html:not(.rs-js) main > section.rs-meet, .rs-still main > section.rs-meet { height: auto; }
+html:not(.rs-js) main > section.rs-meet, .rs-still main > section.rs-meet { height: auto; --h: 1; --hm: 1; }
 html:not(.rs-js) .rs-meet__stage, .rs-still .rs-meet__stage { position: relative; height: auto; padding-block: 120px; }
 html:not(.rs-js) .rs-ms .rs-ms__more, .rs-still .rs-ms .rs-ms__more { grid-template-rows: 1fr; }
 html:not(.rs-js) .rs-ms .rs-ms__more > p, .rs-still .rs-ms .rs-ms__more > p { opacity: 1; }
 
 /* ---------------------------------------------------------------- the threat, then the alert that stopped it */
-main > section.rs-threat { position: relative; height: 560vh; padding: 0; }
+main > section.rs-threat { position: relative; height: 560vh; --h: 5.6; padding: 0; }
 .rs-threat__stage { position: sticky; top: 0; height: 100vh; overflow: clip; }
 .rs-threat__say { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 40px; padding-top: var(--nav); will-change: transform, opacity; }
 .rs-threat__line { margin: 0; max-width: 21ch; font: 500 clamp(40px, 5vw, 76px)/1.04 var(--font-display); letter-spacing: -0.045em; }
@@ -330,7 +330,7 @@ main > section.rs-threat { position: relative; height: 560vh; padding: 0; }
   .rs-ans__pics .rs-card { left: 32px; top: 40px; width: calc(100% - 64px); }
 }
 
-html:not(.rs-js) main > section.rs-threat, .rs-still main > section.rs-threat { height: auto; }
+html:not(.rs-js) main > section.rs-threat, .rs-still main > section.rs-threat { height: auto; --h: 1; --hm: 1; }
 html:not(.rs-js) .rs-threat__stage, .rs-still .rs-threat__stage { position: static; height: auto; padding-block: 120px; }
 html:not(.rs-js) .rs-threat__say, html:not(.rs-js) .rs-threat__grid, .rs-still .rs-threat__say, .rs-still .rs-threat__grid { position: relative; inset: auto; padding-top: 0; }
 html:not(.rs-js) .rs-threat__text > *, .rs-still .rs-threat__text > * { opacity: 1; transform: none; }
@@ -342,7 +342,7 @@ html:not(.rs-js) .rs-ans__pics, .rs-still .rs-ans__pics { display: grid; gap: 24
 html:not(.rs-js) .rs-card, .rs-still .rs-card { position: relative; left: auto; top: auto; transform: none; }
 
 /* ---------------------------------------------------------------- clients: on the dark ground, a track that runs sideways as you scroll */
-main > section.rs-cl { position: relative; height: 700vh; padding: 0; }
+main > section.rs-cl { position: relative; height: 700vh; --h: 7; padding: 0; }
 .rs-cl__stage { position: sticky; top: 0; height: 100vh; overflow: clip; color: #fff; }
 .rs-cl__ground { position: absolute; inset: 0; background: #121212; clip-path: inset(var(--ct, 0px) var(--cx, 0px) var(--cb, 0px) var(--cx, 0px) round var(--cr, 0px)); }
 
@@ -404,7 +404,7 @@ main > section.rs-cl { position: relative; height: 700vh; padding: 0; }
 .rs-cl__bar { display: none; position: absolute; left: var(--gut); right: var(--gut); bottom: 28px; height: 2px; border-radius: 2px; background: rgb(255 255 255 / .14); overflow: clip; }
 .rs-cl__bar i { display: block; height: 100%; background: #4d86ff; transform-origin: 0 50%; transform: scaleX(var(--f, 0)); }
 
-html:not(.rs-js) main > section.rs-cl, .rs-still main > section.rs-cl { height: auto; }
+html:not(.rs-js) main > section.rs-cl, .rs-still main > section.rs-cl { height: auto; --h: 1; --hm: 1; }
 html:not(.rs-js) .rs-cl__stage, .rs-still .rs-cl__stage { position: relative; height: auto; background: #121212; }
 html:not(.rs-js) .rs-cl__track, .rs-still .rs-cl__track { position: relative; flex-direction: column; align-items: flex-start; padding-block: 120px; }
 
@@ -543,7 +543,7 @@ footer.closing { position: sticky; bottom: 0; z-index: 0; height: 100vh; min-hei
   .rs-hero__foot .btn { width: 100%; justify-content: center; }
 
   /* the story: the words over the window */
-  main > section.rs-story { height: 440vh; --hm: 4.4; }
+  main > section.rs-story { height: 440vh; --h: 4.4; --hm: 4.4; }
   .rs-story__stage { align-items: flex-start; padding-top: calc(var(--nav) + 24px); }
   .rs-story__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .rs-story__title { font-size: 30px; margin-bottom: 18px; max-width: none; }
@@ -554,7 +554,7 @@ footer.closing { position: sticky; bottom: 0; z-index: 0; height: 100vh; min-hei
   .rs-story__frame { border-radius: 14px; }
 
   /* meetings: the steps, then the drawing under them */
-  main > section.rs-meet { height: 460vh; --hm: 4.6; }
+  main > section.rs-meet { height: 460vh; --h: 4.6; --hm: 4.6; }
   .rs-meet__stage { align-items: flex-start; padding: calc(var(--nav) + 20px) var(--gut) 20px; }
   .rs-meet__grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .rs-meet__title { font-size: 34px; margin-bottom: 14px; }
@@ -580,8 +580,8 @@ footer.closing { position: sticky; bottom: 0; z-index: 0; height: 100vh; min-hei
   .rs-card { left: 14px; top: 8px; width: calc(100% - 28px); }
 
   /* clients: one slide at a time, words over the screen */
-  main > section.rs-cl { height: 560vh; --hm: 5.6; }
-  main > section.rs-threat { --hm: 5.6; }
+  main > section.rs-cl { height: 560vh; --h: 5.6; --hm: 5.6; }
+  main > section.rs-threat { --h: 5.6; --hm: 5.6; }
   .rs-cl__track { gap: 14vw; padding: calc(var(--nav) + 20px) 10vw 40px var(--gut); align-items: center; }
   .rs-cl__intro { width: 84vw; margin-right: 4vw; }
   .rs-cl__title { font-size: clamp(44px, 13vw, 64px); }
@@ -622,4 +622,77 @@ footer.closing { position: sticky; bottom: 0; z-index: 0; height: 100vh; min-hei
   .rs-close__btn { height: 60px; padding-left: 26px; }
   .rs-foot__row { flex-wrap: wrap; justify-content: flex-start; }
   .rs-foot__links { justify-content: flex-start; gap: 6px 16px; }
+}
+
+/* ---------------------------------------------------------------- phones only (under 700px): desktop and tablets never read this */
+@media (max-width: 899px) {
+  /* hero: the words under the whole headline, never inside it */
+  .rs-hero__title { display: flex; flex-direction: column; }
+  .rs-hero__title .rs-line--split { display: contents; }
+  .rs-hero__title .rs-line--split > span:first-child { display: block; padding-block: .02em; }
+  .rs-js:not(.rs-safe) .rs-hero .rs-line--split > span:first-child { clip-path: inset(-0.1em -0.2em -0.16em -0.2em); }
+  .rs-hero__title .rs-hero__side { order: 9; margin-top: 22px; font-size: 17px; line-height: 1.5; letter-spacing: 0; }
+}
+@media (max-width: 699px) {
+
+  /* the story: a tall window; the screenshot fills its height and the camera pans across it */
+  .rs-story__frame { aspect-ratio: auto; width: 100%; height: clamp(230px, 100svh - 430px, 520px); }
+  .rs-story__cam { inset: 0 auto auto 0; height: 100%; width: auto; aspect-ratio: 16 / 10; transform-origin: 0 0; }
+
+  /* meetings: the call drawn for a portrait screen, its words at reading size */
+  .rs-meet__title { font-size: 32px; }
+  .rs-mv { aspect-ratio: 4 / 5; width: min(100%, (100svh - 370px) * .8); margin-inline: auto; }
+  .rs-mv__bar { height: 8%; gap: 2.4cqw; padding: 0 4cqw; font-size: 3.6cqw; }
+  .rs-mv__dots { gap: 1cqw; } .rs-mv__dots i { width: 1.8cqw; height: 1.8cqw; }
+  .rs-mv__chip { gap: 1.2cqw; padding: 1cqw 2.2cqw; font-size: 3cqw; } .rs-mv__chip i { width: 1.6cqw; height: 1.6cqw; }
+  .rs-mv__grid { left: 4%; top: 11%; width: 92%; height: calc(74% - var(--e1, 0) * 36%); gap: 2cqw; transform-origin: 50% 0; }
+  .rs-mv__tile { border-radius: 3cqw; }
+  .rs-mv__pp { width: auto; height: 88%; }
+  .rs-mv__name { left: 1.8cqw; bottom: 1.8cqw; gap: 1cqw; padding: .7cqw 1.6cqw; font-size: 2.8cqw; }
+  .rs-mv__mic { width: 1.8cqw; height: 1.8cqw; } .rs-mv__wave { gap: .4cqw; height: 2cqw; } .rs-mv__wave b { width: .5cqw; }
+  .rs-mv__ctrl { left: 4%; width: 92%; bottom: 4%; gap: 2.4cqw; opacity: calc(1 - var(--e1, 0)); }
+  .rs-mv__ctrl i { width: 8.8cqw; height: 8.8cqw; } .rs-mv__ctrl .c-end { width: 12.8cqw; }
+  .rs-mv__notes { left: 4%; top: 52%; width: 92%; height: 44%; padding: 4cqw; border-radius: 3.6cqw; transform: translateY(calc((1 - var(--e1, 0)) * 8cqw)) scale(calc(1 - var(--x1, 0) * .05)); }
+  .rs-mv__nh { gap: 1.6cqw; font-size: 3.9cqw; } .rs-mv__spark { width: 4.8cqw; height: 4.8cqw; border-radius: 1.4cqw; }
+  .rs-mv__live { font-size: 2.9cqw; gap: .8cqw; } .rs-mv__live::before { width: 1.4cqw; height: 1.4cqw; }
+  .rs-mv__bars { gap: .6cqw; height: 6cqw; margin: 2.6cqw 0 2.2cqw; }
+  .rs-mv__lines { gap: 1.4cqw; font-size: 3.4cqw; } .rs-mv__lines li { padding-left: 3.2cqw; } .rs-mv__lines li::before { width: 1.4cqw; height: 1.4cqw; }
+  .rs-mv__caret { width: .4cqw; }
+  .rs-mv__sum { left: 4%; top: 11%; width: 92%; height: 56%; padding: 3.8cqw 4cqw; border-radius: 3.6cqw; }
+  .rs-mv__sh { font-size: 4.2cqw; } .rs-mv__sh span { font-size: 2.8cqw; }
+  .rs-mv__lbl { margin: 2.6cqw 0 1cqw; font-size: 2.8cqw; }
+  .rs-mv__dec { margin: 0 0 1cqw; padding-left: 2.8cqw; font-size: 3.2cqw; } .rs-mv__dec::before { width: 1.2cqw; height: 1.2cqw; }
+  .rs-mv__slot { height: 7.4cqw; margin-bottom: 1.4cqw; border-radius: 2cqw; }
+  .rs-mv__make { right: 4cqw; top: 3.4cqw; bottom: auto; padding: 1.4cqw 2.8cqw; font-size: 3cqw; }
+  .rs-mv__sh span { display: none; }
+  .rs-mv__board { left: 4%; top: 69%; width: 92%; height: 28%; padding: 2.6cqw 3cqw; border-radius: 3.6cqw; }
+  .rs-mv__col { gap: 1.4cqw; font-size: 3.2cqw; } .rs-mv__col i { width: 1.8cqw; height: 1.8cqw; }
+  .rs-mv__item { gap: 1.8cqw; padding: 0 2.4cqw; border-radius: 2cqw; font-size: 3.1cqw; }
+  .rs-mv__av { width: 4.8cqw; height: 4.8cqw; font-size: 2.2cqw; }
+  .rs-mv__due { font-size: 2.7cqw; } .rs-mv__id { display: none; }
+  .rs-mv__cal { left: 4%; top: 11%; width: 92%; height: 85%; padding: 3cqw 3cqw 3cqw 10cqw; border-radius: 3.6cqw; }
+  .rs-mv__days { left: 10cqw; right: 2cqw; top: 3cqw; font-size: 2.8cqw; }
+  .rs-mv__hours { left: 2.4cqw; top: 9cqw; bottom: 2cqw; font-size: 2.3cqw; }
+  .rs-mv__ev { left: calc(10cqw + (100% - 12cqw) / 5 * var(--d) + .5cqw); width: calc((100% - 12cqw) / 5 - 1cqw); top: calc(9cqw + (100% - 11cqw) * var(--t)); height: calc((100% - 11cqw) * var(--h));
+    padding: 1cqw 1.2cqw; border-radius: 1.6cqw; font-size: 2.5cqw; }
+  .rs-mv__ev small { font-size: 2.1cqw; }
+  .rs-mv__toast { left: 4cqw; right: 4cqw; bottom: 4cqw; gap: 2cqw; padding: 2.4cqw 2.8cqw; border-radius: 2.8cqw; font-size: 3.2cqw; }
+  .rs-mv__toast > span:nth-child(2) { flex: 1; }
+  .rs-mv__bell { width: 4.4cqw; height: 4.4cqw; }
+  .rs-mv__join { padding: 1cqw 2.6cqw; font-size: 2.9cqw; }
+
+  /* the answer: the drawn cards a size smaller, so each fits its panel */
+  .rs-tp h3 { font-size: 24px; }
+  .rs-tp p { font-size: 15px; min-height: 4.5em; }
+  .rs-ans__copy { padding: 20px 20px 4px; }
+  .rs-card { font-size: 13.5px; padding: 1.25em 1.3em; left: 12px; width: calc(100% - 24px); }
+  .rs-ac__dl > div { grid-template-columns: 5.5em minmax(0, 1fr); }
+  .rs-aw__list { gap: .7em; }
+}
+@media (max-width: 699px) and (max-height: 760px) {
+  .rs-aw__acts, .rs-ac__dl, .rs-ar__files li:nth-child(n+3) { display: none; }
+}
+/* small laptops (900-1199): the four links and the two actions do not all fit; "Check a repo" stays in the footer and the hero */
+@media (min-width: 900px) and (max-width: 1199px) {
+  header.nav .nav__aside { display: none; }
 }

@@ -54,6 +54,17 @@
     const place = (r, settled) => {
       const FW = frame.clientWidth, FH = frame.clientHeight;
       const [x, y, w, h] = r;
+      if (FW / FH < 1.4) {                                   // phones: a tall window; the 16:10 shot fills its height and the camera pans across it
+        const CW = cam.offsetWidth, CH = cam.offsetHeight;
+        const s = clamp(Math.min(0.9 * FW / (w * CW), 0.9 * FH / (h * CH)), 1, 2.6);
+        const tx = clamp(FW / 2 - (x + w / 2) * CW * s, FW - CW * s, 0), ty = clamp(FH / 2 - (y + h / 2) * CH * s, FH - CH * s, 0);
+        cam.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
+        cam.style.setProperty('--s', s.toFixed(3));
+        ring.style.left = (x * 100).toFixed(2) + '%'; ring.style.top = (y * 100).toFixed(2) + '%';
+        ring.style.width = (w * 100).toFixed(2) + '%'; ring.style.height = (h * 100).toFixed(2) + '%';
+        ring.style.opacity = settled ? '1' : '0';
+        return;
+      }
       const s = clamp(Math.min(0.88 / w, 0.88 / h), 1, 2.6);
       const cx = x + w / 2, cy = y + h / 2;
       const lim = (s - 1) / 2;
@@ -335,6 +346,7 @@
     const evs = [...meet.querySelectorAll('.rs-mv__ev')];
     const sm = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); };
     const N = 4;
+    let slotAt = null;
     function upd() {
       const r = meet.getBoundingClientRect();
       const p = clamp(-r.top / (r.height - innerHeight));
@@ -356,15 +368,26 @@
       mv.style.setProperty('--press', press.toFixed(3));
       const fly = sm(s, 2.5, 2.78);
       mv.style.setProperty('--fly', fly.toFixed(3));
+      const phone = innerWidth < 700;
+      if (phone && (!slotAt || slotAt.w !== mv.clientWidth)) {          // phones: read where the summary's rows and the board sit
+        const m = mv.getBoundingClientRect(), pc = (v, of) => (v / of) * 100;
+        const unz = (el) => { const b = el.getBoundingClientRect(); return { l: b.left - m.left, t: b.top - m.top, w: b.width, h: b.height }; };
+        const sumEl = mv.querySelector('.rs-mv__sum'), keep = sumEl.style.transform; sumEl.style.transform = 'none';
+        const sl = [...mv.querySelectorAll('.rs-mv__slot')].map(unz); sumEl.style.transform = keep;
+        const bd = unz(mv.querySelector('.rs-mv__board')), hd = unz(mv.querySelector('.rs-mv__col'));
+        const gap = m.width * 0.014, ih = (bd.t + bd.h - (hd.t + hd.h) - m.width * 0.026 - gap * 3) / 3;
+        slotAt = { w: mv.clientWidth, from: sl.map((r) => ({ l: pc(r.l, m.width), t: pc(r.t, m.height), w: pc(r.w, m.width), h: pc(r.h, m.height) })),
+          to: sl.map((_, n) => ({ l: pc(hd.l, m.width), t: pc(hd.t + hd.h + gap * (n + 1) + ih * n, m.height), w: pc(bd.w - (hd.l - bd.l) * 2, m.width), h: pc(ih, m.height) })) };
+      }
       items.forEach((it, n) => {
         const f = sm(s, 2.5 + n * 0.05, 2.72 + n * 0.05);
-        const from = { l: 7.4, t: 57 + n * 8.9, w: 47, h: 7 };          // a row in the summary
-        const to = { l: 63.6, t: 22 + n * 15, w: 29.8, h: 12 };          // a card in To do
+        const from = phone ? slotAt.from[n] : { l: 7.4, t: 57 + n * 8.9, w: 47, h: 7 };          // a row in the summary
+        const to = phone ? slotAt.to[n] : { l: 63.6, t: 22 + n * 15, w: 29.8, h: 12 };          // a card in To do
         it.style.left = (from.l + (to.l - from.l) * f).toFixed(2) + '%';
         it.style.top = (from.t + (to.t - from.t) * f - Math.sin(f * Math.PI) * 6).toFixed(2) + '%';
         it.style.width = (from.w + (to.w - from.w) * f).toFixed(2) + '%';
         it.style.height = (from.h + (to.h - from.h) * f).toFixed(2) + '%';
-        it.style.paddingTop = (f * 1.6).toFixed(2) + 'cqw';
+        it.style.paddingTop = phone ? '0' : (f * 1.6).toFixed(2) + 'cqw';
         it.style.setProperty('--lift', Math.sin(f * Math.PI).toFixed(3));
         it.style.zIndex = f > 0 && f < 1 ? 5 : 2;
       });

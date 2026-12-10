@@ -402,7 +402,6 @@
       $('bill-team').textContent = `${n} people`;
       $('bill-new').textContent = String(ours(n));
       $('bill-old2').textContent = money(total(n));
-      $('bill-save').textContent = '$' + money(Math.round((total(n) - ours(n)) * 100) / 100);
       stack.querySelectorAll('[data-team]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.team) === n)));
     }
     stack.querySelectorAll('[data-team]').forEach((b) => b.addEventListener('click', () => {

@@ -72,10 +72,14 @@
       </div>
       <p class="rs-claim" data-rise><b>The complete secure software development tool.</b> RepoSentry <mark class="m-blue">checks every repo before it runs</mark>. Then it replaces the apps you pay for one by one: tickets the AI writes and checks instead of <s>Jira</s>, <mark class="m-green">end-to-end encrypted chat</mark> instead of <s>Slack</s>, calls with AI notes instead of <s>Google Meet</s>, screen recordings instead of <s>Loom</s> and a free client portal instead of <s>Upwork</s>. One app for <mark class="m-violet">$10 a month</mark>, not <s>$224</s> for five people on those apps.</p>
       <div class="rs-hero__foot" data-rise>
-        <p class="rs-hero__price"><b>$10 a month</b> for your first 5 people<br>$3 for each person after that. 7 days free. Windows and Mac.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="/download">Start free trial</a>
-          <a class="btn btn--secondary" href="#attack">See an attack stopped</a>
+        <div class="rs-rust">
+          <span class="rs-rust__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9 5.3 5.3"/><circle cx="12" cy="12" r="7"/></svg></span>
+          <p><b>Built in Rust.</b> The engine runs on each computer, fast and light, and reads every repo before npm, your editor or a script can touch it. Only the few flagged lines ever go to the AI.</p>
+        </div>
+        <div class="rs-dl">
+          <a class="rs-dl__btn" href="https://api.reposentry.coderivals.ltd/downloads/exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1 10.4 4v7.2H3zM11.4 3.9 21 2.5v8.7h-9.6zM3 12.2h7.4v7.2L3 18.3zM11.4 12.2H21v8.7l-9.6-1.4z"/></svg><span><em>Download for</em>Windows</span></a>
+          <a class="rs-dl__btn" href="https://api.reposentry.coderivals.ltd/downloads/dmg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.9-1.1-2.9-4.3zM13.9 5.2c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><em>Download for</em>Mac</span></a>
+          <p class="rs-dl__note">7 days free, then $10 a month for 5 people. Apple Silicon and Intel.</p>
         </div>
       </div>
     </div>
@@ -132,8 +136,8 @@
             <li class="rs-step">
               <span class="rs-step__kill" aria-hidden="true">Malware</span>
               <span class="rs-step__n">08 · Security</span>
-              <h3>Nothing runs before it’s checked.</h3>
-              <p>A fake job test or a poisoned repo is stopped on the developer’s computer, before npm install, an editor or a script can start it.</p>
+              <h3>Every program and every repo, checked.</h3>
+              <p>RepoSentry watches the programs running on each computer and scans every repo the team clones. An infected repo is caught before npm install, an editor or a script can start it.</p>
             </li>
           </ol>
           <div class="rs-story__bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -294,10 +298,28 @@
                 <div class="rs-sw"><span>Keep secrets out of git</span><i></i></div>
                 <div class="rs-sw"><span>Undo force-pushes on GitHub</span><i></i></div>
               </div>
-              <div class="rs-sec__feed">
-                <span class="ok"><b>✓</b><code>acme/checkout-app</code>cloned by Noah<em>Safe</em></span>
-                <span class="ok"><b>✓</b><code>acme/rider-app</code>cloned by Mia<em>Safe</em></span>
-                <span class="bad"><b>✕</b><code>take-home-assessment</code>cloned by James<em>Malicious · blocked before it ran</em></span>
+              <div class="rs-scan">
+                <div class="rs-scan__box">
+                  <p class="rs-scan__h"><b>Programs running</b><em class="rs-scan__n" data-of="7">0 of 7 checked</em></p>
+                  <ul class="rs-scan__list rs-scan__procs">
+                    <li><i class="rs-scan__ic" style="--c:#2563eb">VS</i><span>Visual Studio Code</span><b></b></li>
+                    <li><i class="rs-scan__ic" style="--c:#16a34a">N</i><span>node · checkout-app dev server</span><b></b></li>
+                    <li><i class="rs-scan__ic" style="--c:#f59e0b">C</i><span>Google Chrome</span><b></b></li>
+                    <li><i class="rs-scan__ic" style="--c:#0ea5e9">D</i><span>Docker Desktop</span><b></b></li>
+                    <li><i class="rs-scan__ic" style="--c:#6b7280">T</i><span>Terminal</span><b></b></li>
+                    <li><i class="rs-scan__ic" style="--c:#ea580c">P</i><span>Postman</span><b></b></li>
+                    <li class="bad"><i class="rs-scan__ic" style="--c:#dc2626">N</i><span>node · take-home-assessment/setup.js</span><b></b></li>
+                  </ul>
+                </div>
+                <div class="rs-scan__box">
+                  <p class="rs-scan__h"><b>Repos on this computer</b><em class="rs-scan__n" data-of="4">0 of 4 scanned</em></p>
+                  <ul class="rs-scan__list rs-scan__repos">
+                    <li><code>acme/checkout-app</code><i class="rs-scan__bar"><s></s></i><b></b></li>
+                    <li><code>acme/rider-app</code><i class="rs-scan__bar"><s></s></i><b></b></li>
+                    <li><code>acme/admin-portal</code><i class="rs-scan__bar"><s></s></i><b></b></li>
+                    <li class="bad"><code>take-home-assessment</code><i class="rs-scan__bar"><s></s></i><b></b></li>
+                  </ul>
+                </div>
               </div>
               <p class="rs-sec__foot"><span class="rs-sec__dot"></span>4 computers protected · repos are checked on each computer, only flagged lines go to the AI</p>
             </div>
@@ -583,18 +605,18 @@
         <span class="rs-calc__spot" aria-hidden="true"></span>
         <div class="rs-calc__left">
           <label class="rs-calc__label" for="seats">How many people are on your team?</label>
-          <div class="rs-calc__people"><output id="seats-out" for="seats">8</output><span>people</span></div>
+          <div class="rs-calc__people"><output id="seats-out" for="seats">5</output><span>people</span></div>
           <div class="rs-calc__slider">
             <span class="rs-calc__bubble" aria-hidden="true">8</span>
-            <input class="rs-calc__range" id="seats" type="range" min="1" max="60" value="8" aria-describedby="calc-note">
+            <input class="rs-calc__range" id="seats" type="range" min="1" max="60" value="5" aria-describedby="calc-note">
             <div class="rs-calc__ticks" aria-hidden="true"><span>1</span><span>15</span><span>30</span><span>45</span><span>60</span></div>
           </div>
           <p class="rs-calc__note" id="calc-note">$10 covers your first 5 people. Each person after that is $3 a month. Clients are always free and never take a seat.</p>
         </div>
         <div class="rs-calc__right">
           <div>
-            <p class="rs-calc__price" aria-live="polite"><span class="rs-calc__cur">$</span><span class="rs-odo" id="price-out" data-value="19">19</span><span class="rs-calc__per">a month</span></p>
-            <p class="rs-calc__sum"><span id="price-sum">$10 for 5 people + 3 × $3</span><span class="rs-calc__dot" aria-hidden="true"></span><span id="price-each">$2.38 per person</span></p>
+            <p class="rs-calc__price" aria-live="polite"><span class="rs-calc__cur">$</span><span class="rs-odo" id="price-out" data-value="10">10</span><span class="rs-calc__per">a month</span></p>
+            <p class="rs-calc__sum"><span id="price-sum">Want more people? Each extra person is only $3 a month.</span></p>
           </div>
           <ul class="rs-calc__perks">
             <li>7 days free</li><li>Cancel any time</li><li>Clients free</li><li>50 AI checks per person a month</li>

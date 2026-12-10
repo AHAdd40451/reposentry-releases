@@ -320,12 +320,30 @@
         const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
         for (let k = 0; k < 14 && alive(id); k++) { let out = ''; for (let j = 0; j < 96; j++) out += ABC[(Math.random() * 64) | 0]; c.textContent = out; await wait(90); }
       },
-      async (id) => {                        // 08: nothing runs before it's checked
-        const sws = [...sec.querySelectorAll('.rs-sw')], feed = [...sec.querySelectorAll('.rs-sec__feed span')];
-        sws.forEach((w) => w.classList.remove('is-on')); feed.forEach((f) => f.classList.remove('is-on'));
-        await wait(350);
-        if (!await each(id, sws, (w) => w.classList.add('is-on'), 300)) return;
-        await each(id, feed, (f) => f.classList.add('is-on'), 550);
+      async (id) => {                        // 08: the protections on, every running program checked, every repo scanned
+        const sws = [...sec.querySelectorAll('.rs-sw')], procs = [...sec.querySelectorAll('.rs-scan__procs li')], repos = [...sec.querySelectorAll('.rs-scan__repos li')];
+        const [np, nr] = [...sec.querySelectorAll('.rs-scan__n')];
+        sws.forEach((w) => w.classList.remove('is-on'));
+        [...procs, ...repos].forEach((li) => { li.classList.remove('is-scan', 'is-done'); const b = li.querySelector('b'); b.textContent = ''; const bar = li.querySelector('s'); if (bar) bar.style.width = '0%'; });
+        np.textContent = '0 of 7 checked'; nr.textContent = '0 of 4 scanned';
+        await wait(250);
+        if (!await each(id, sws, (w) => w.classList.add('is-on'), 180)) return;
+        for (let k = 0; k < procs.length && alive(id); k++) {
+          const li = procs[k]; li.classList.add('is-scan'); li.querySelector('b').textContent = 'Checking…';
+          await wait(230); if (!alive(id)) return;
+          li.classList.remove('is-scan'); li.classList.add('is-done');
+          li.querySelector('b').textContent = li.classList.contains('bad') ? 'Stopped' : 'Safe';
+          np.textContent = `${k + 1} of 7 checked`;
+        }
+        for (let k = 0; k < repos.length && alive(id); k++) {
+          const li = repos[k], bar = li.querySelector('s'), b = li.querySelector('b');
+          li.classList.add('is-scan'); b.textContent = 'Scanning…';
+          for (let f = 0; f <= 100 && alive(id); f += 20) { bar.style.width = f + '%'; await wait(55); }
+          if (!alive(id)) return;
+          li.classList.remove('is-scan'); li.classList.add('is-done');
+          b.textContent = li.classList.contains('bad') ? 'Malicious · blocked before it ran' : 'Safe';
+          nr.textContent = `${k + 1} of 4 scanned`;
+        }
       },
     ];
 

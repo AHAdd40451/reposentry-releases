@@ -802,3 +802,54 @@ html:not(.rs-js) .rs-app__scene[data-for="1"], .rs-still .rs-app__scene[data-for
 .rs-kill li.is-cut::before { transform: rotate(-30deg) scaleX(1); }
 .rs-kill b { max-width: calc(100% - 92px); }
 main > section.rs-stack { padding-bottom: 180px; }
+
+/* hero foot: built in Rust, and the two downloads */
+.rs-rust { display: flex; align-items: flex-start; gap: 14px; max-width: 560px; }
+.rs-rust__ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #fdebe3; color: #c2410c; }
+.rs-rust__ic svg { width: 24px; height: 24px; animation: rs-spin 14s linear infinite; }
+@keyframes rs-spin { to { transform: rotate(360deg); } }
+.rs-rust p { margin: 0; font: 400 15px/1.55 var(--font-text); color: var(--muted); }
+.rs-rust b { color: var(--ink); font-weight: 600; }
+.rs-dl { display: grid; grid-template-columns: auto auto; gap: 10px 12px; }
+.rs-dl__btn { display: inline-flex; align-items: center; gap: 12px; min-width: 196px; padding: 11px 20px 11px 16px; border-radius: 14px; background: #121212; color: #fff; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; box-shadow: 0 12px 24px -14px rgb(18 18 18 / .6); }
+.rs-dl__btn:hover { transform: translateY(-2px); background: #000; }
+.rs-dl__btn:first-child { background: var(--accent); }
+.rs-dl__btn:first-child:hover { background: #1d5ae0; }
+.rs-dl__btn svg { width: 24px; height: 24px; flex: none; }
+.rs-dl__btn span { display: grid; font: 600 17px/1.15 var(--font-text); }
+.rs-dl__btn em { font-style: normal; font-weight: 400; font-size: 12px; opacity: .8; }
+.rs-dl__note { grid-column: 1 / -1; margin: 0; text-align: right; font: 400 13px/1.4 var(--font-text); color: var(--muted); }
+@media (max-width: 899px) { .rs-hero--v2 .rs-hero__foot { flex-direction: column; align-items: stretch; } .rs-dl__note { text-align: left; } }
+@media (max-width: 499px) { .rs-dl { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .rs-rust__ic svg { animation: none; } }
+
+/* security: every running program checked, every repo scanned */
+.rs-sec { grid-template-rows: auto 1fr auto; }
+.rs-sec .rs-sw { min-height: 5.6em; gap: .6em; font-size: .92em; }
+.rs-scan { display: grid; grid-template-columns: 1fr 1fr; gap: .9em; align-items: start; }
+.rs-scan__box { padding: .9em 1em; border-radius: 1em; background: #fff; display: grid; gap: .5em; }
+.rs-scan__h { margin: 0 0 .1em; display: flex; align-items: center; gap: .6em; }
+.rs-scan__h b { font-weight: 600; }
+.rs-scan__h em { margin-left: auto; font-style: normal; font-size: .8em; font-weight: 600; color: #4b4b53; padding: .2em .6em; border-radius: 99em; background: #f1f2f4; font-variant-numeric: tabular-nums; }
+.rs-scan__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .3em; }
+.rs-scan__list li { display: grid; align-items: center; gap: .6em; padding: .38em .5em; border-radius: .55em; font-size: .86em; color: #3f3f46; transition: background-color .3s ease; }
+.rs-scan__procs li { grid-template-columns: 1.7em 1fr auto; }
+.rs-scan__repos li { grid-template-columns: 1fr 5em auto; }
+.rs-scan__ic { display: grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: .45em; background: var(--c); color: #fff; font: 700 .68em/1 var(--font-text); font-style: normal; }
+.rs-scan__list span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rs-scan__list code { font: 600 .92em/1 ui-monospace, Menlo, monospace; color: #121212; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rs-scan__list li > b { min-width: 4.5em; text-align: right; font-size: .9em; font-weight: 600; color: #8a8a93; white-space: nowrap; }
+.rs-scan__list li.is-scan { background: #eef2ff; }
+.rs-scan__list li.is-scan > b { color: #4f46e5; }
+.rs-scan__list li.is-done > b { color: #16a34a; }
+.rs-scan__list li.is-done > b::before { content: "✓ "; }
+.rs-scan__list li.bad.is-done { background: #fff1f0; }
+.rs-scan__list li.bad.is-done > b { color: #dc2626; }
+.rs-scan__list li.bad.is-done > b::before { content: "✕ "; }
+.rs-scan__bar { height: .4em; border-radius: 99em; background: #eef0f3; overflow: hidden; }
+.rs-scan__bar s { display: block; width: 0; height: 100%; border-radius: inherit; background: #4f46e5; transition: width .05s linear; }
+.rs-scan__repos li.is-done .rs-scan__bar s { background: #16a34a; }
+.rs-scan__repos li.bad.is-done .rs-scan__bar s { background: #dc2626; }
+.rs-scan__repos li.bad.is-done { grid-template-columns: 1fr auto; }
+.rs-scan__repos li.bad.is-done .rs-scan__bar { display: none; }
+@media (max-width: 899px) { .rs-scan { grid-template-columns: 1fr; } .rs-scan__procs li:nth-child(n+4):not(.bad) { display: none; } }

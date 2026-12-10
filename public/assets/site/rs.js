@@ -261,8 +261,7 @@
       range.setAttribute('aria-valuetext', `${n} ${n === 1 ? 'person' : 'people'}, $${m} a month`);
       range.style.setProperty('--v', (pos * 100).toFixed(1) + '%');
       bubble.style.setProperty('--pos', `calc(${(pos * 100).toFixed(2)}% + ${(15 - pos * 30).toFixed(1)}px)`);
-      sum.textContent = n <= 5 ? `$10 covers up to 5 people` : `$10 for 5 people + ${n - 5} × $3`;
-      each.textContent = `$${(m / n).toFixed(2)} per person`;
+      sum.textContent = n <= 5 ? 'Want more people? Each extra person is only $3 a month.' : `${n - 5} extra ${n - 5 === 1 ? 'person' : 'people'} at $3 each. Clients are always free.`;
       setOdo(m);
     };
     const card = price.querySelector('.rs-calc');

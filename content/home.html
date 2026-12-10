@@ -20,6 +20,7 @@
 </style>
 <link rel="stylesheet" href="/assets/site/lenis.css">
 <link rel="stylesheet" href="/assets/site/rs.css">
+<link rel="stylesheet" href="/assets/site/rs-intro.css">
 <!--@header-->
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
@@ -41,24 +42,135 @@
     <span class="nav__progress" aria-hidden="true"></span>
   </div>
 <!--@main-->
-  <section class="rs-hero" aria-labelledby="hero-h">
+  <section class="rs-hero rs-hero--v2" aria-labelledby="hero-h">
     <div class="wrap">
       <div class="rs-hero__meta" data-rise>
         <span>For software houses that build for clients</span>
-        <span>Windows 10 and 11 · Mac coming soon</span>
+        <span>Windows and Mac</span>
       </div>
-      <h1 id="hero-h" class="rs-hero__title" aria-label="Secure workspace for software houses">
-        <span class="rs-line"><span class="rs-w">Secure</span> <span class="rs-pill rs-pill--v" style="--ar: 2.46" aria-hidden="true"><span class="rs-vc rs-vt"><span class="rs-vt__card"><span class="rs-vt__title"><b class="rs-vt__urgent">Urgent</b>Fix crash when uploading large files</span><span class="rs-vt__meta"><span>#13</span><span class="rs-vt__ai"><svg viewBox="0 0 16 16"><path d="M8 1.5l1.3 3.9 3.9 1.3-3.9 1.3L8 11.9 6.7 8 2.8 6.7l3.9-1.3zM12.5 10.5l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/></svg>70%</span><span class="rs-vt__due">5 Dec</span><span class="rs-vt__who">Ethan<i>EB</i></span></span></span></span></span> <span class="rs-w">workspace</span></span>
-        <span class="rs-line rs-line--split"><span><span class="rs-w">for software</span></span><span class="rs-hero__side" data-rise>Tickets the AI checks against every push, encrypted chat and calls, a free portal for your clients, and a malware check on every repo before it runs.</span></span>
-        <span class="rs-line"><span class="rs-pill rs-pill--v" style="--ar: 1.94" aria-hidden="true"><span class="rs-vc rs-vs"><span class="rs-vs__top"><span class="rs-vs__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/><path d="m15.5 15.5 4 4m0-4-4 4"/></svg></span><span class="rs-vs__tg"><i></i></span></span><span class="rs-vs__t">Install scripts blocked</span><span class="rs-vs__d">npm, pnpm and Yarn can’t run hidden install code</span></span></span> <span class="rs-w">houses</span><span class="rs-dot" aria-hidden="true">.</span></span>
-      </h1>
+      <div class="rs-hv">
+        <h1 id="hero-h" class="rs-hero__title" aria-label="Hackers start with your developer’s laptop. RepoSentry stops them there.">
+          <span class="rs-line"><span class="rs-w">Hackers</span> <span class="rs-w">start</span> <span class="rs-w">with</span></span>
+          <span class="rs-line"><span class="rs-w">your</span> <span class="rs-w">developer’s</span> <span class="rs-w">laptop.</span></span>
+          <span class="rs-line"><span class="rs-w">RepoSentry</span> <span class="rs-pill rs-pill--v" style="--ar: 1.94" aria-hidden="true"><span class="rs-vc rs-vs"><span class="rs-vs__top"><span class="rs-vs__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/><path d="m15.5 15.5 4 4m0-4-4 4"/></svg></span><span class="rs-vs__tg"><i></i></span></span><span class="rs-vs__t">Install scripts blocked</span><span class="rs-vs__d">npm, pnpm and Yarn can’t run hidden install code</span></span></span></span>
+          <span class="rs-line rs-hv__answer"><span class="rs-w">stops</span> <span class="rs-w">them</span> <span class="rs-w">there</span><span class="rs-dot" aria-hidden="true">.</span></span>
+        </h1>
+        <div class="rs-hv__side" data-rise>
+          <p class="rs-hv__lede">In the AI era, attacks come through the people who write your code: one poisoned repo on one laptop opens your GitHub, your servers and every client project. RepoSentry guards each computer on your team, and runs the whole software house in the same app.</p>
+          <div class="rs-guard" aria-label="RepoSentry on a developer’s computer">
+            <div class="rs-guard__head"><span class="rs-guard__live"><i></i>Guarding this computer</span><span class="rs-guard__who">James · MacBook Pro</span></div>
+            <ol class="rs-guard__feed">
+              <li><b class="ok">✓</b><span><code>git clone acme/checkout-app</code></span><em>Checked, safe</em></li>
+              <li><b class="no">✕</b><span><code>npm install</code> in take-home-test</span><em>Install script blocked</em></li>
+              <li><b class="no">✕</b><span><code>git commit</code> with <code>.env</code></span><em>Secret kept out</em></li>
+              <li><b class="ok">↺</b><span>Force-push on <code>main</code></span><em>History restored</em></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <ul class="rs-usp" data-rise>
+        <li><span class="rs-usp__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 9.5 4-1.2 7-5 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Stops malware at the clone</b><p>Every repo is checked before npm install, an editor or a script can run it.</p></div></li>
+        <li><span class="rs-usp__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span><div><b>One app instead of five</b><p>Board, chat, calls, video messages and a client portal, where your team already works.</p></div></li>
+        <li><span class="rs-usp__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><b>Encrypted end to end</b><p>Chat and notes are locked with keys only your team’s devices hold.</p></div></li>
+      </ul>
       <div class="rs-hero__foot" data-rise>
         <p class="rs-hero__price"><b>$10 a month</b> for your first 5 people<br>$3 for each person after that. 7 days free.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/download">Start free trial</a>
-          <a class="btn btn--secondary" href="/scan">Check a repo</a>
+          <a class="btn btn--secondary" href="#attack">See an attack stopped</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="rs-atk" id="attack" aria-labelledby="atk-h">
+    <div class="wrap">
+      <div class="rs-atk__head">
+        <p class="rs-atk__eyebrow">How an attack really starts</p>
+        <h2 id="atk-h" class="rs-atk__title">One cloned repo can hand over <span>your whole company.</span></h2>
+        <p class="rs-atk__sub">A fake recruiter sends your developer a take-home test. Here is what it tries to do, and where RepoSentry stops it.</p>
+      </div>
+
+      <div class="rs-atk__stage" data-step="0">
+        <svg class="rs-atk__wires" aria-hidden="true"><path class="rs-atk__wire rs-atk__wire--in" /><g class="rs-atk__outs"></g></svg>
+
+        <div class="rs-atk__col rs-atk__col--bad">
+          <div class="rs-node rs-node--bad" data-node="attacker">
+            <span class="rs-node__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/><path d="M6 10a6 6 0 0 1 12 0c0 3-2.5 4-6 4s-6-1-6-4z"/><path d="M9.5 10h.01M14.5 10h.01"/></svg></span>
+            <b>“Recruiter”</b><span>talent-hiring-labs</span>
+          </div>
+          <div class="rs-atk__bait"><span>Hi James! Before the call, please finish this take-home test 🙂</span><code>github.com/talent-hiring-labs/take-home-assessment</code></div>
+        </div>
+
+        <div class="rs-atk__col rs-atk__col--pc">
+          <div class="rs-pc" data-node="pc">
+            <div class="rs-pc__bar"><i></i><i></i><i></i><span>James’s laptop</span><span class="rs-pc__guard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 9.5 4-1.2 7-5 7-9.5V6z"/></svg><em>RepoSentry</em><b class="rs-pc__state">Guarding</b></span></div>
+            <ol class="rs-pc__term" aria-live="polite"></ol>
+            <span class="rs-pc__ring" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="rs-atk__col rs-atk__col--infra">
+          <p class="rs-atk__infra-t">What that laptop can reach</p>
+          <div class="rs-node rs-node--infra" data-node="github"><span class="rs-node__ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></span><b>GitHub</b><span>Every repo and its history</span><i class="rs-node__st"></i></div>
+          <div class="rs-node rs-node--infra" data-node="cloud"><span class="rs-node__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/></svg></span><b>Servers and cloud</b><span>The keys in <code>.env</code> and SSH</span><i class="rs-node__st"></i></div>
+          <div class="rs-node rs-node--infra" data-node="clients"><span class="rs-node__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><b>Client projects</b><span>Their code, their data</span><i class="rs-node__st"></i></div>
+          <div class="rs-node rs-node--infra" data-node="vault"><span class="rs-node__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></svg></span><b>Passwords and wallets</b><span>Saved in the browser</span><i class="rs-node__st"></i></div>
+        </div>
+
+        <div class="rs-atk__alert" aria-hidden="true">
+          <span class="rs-atk__alert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 9.5 4-1.2 7-5 7-9.5V6z"/><path d="M12 8v5M12 16h.01"/></svg></span>
+          <div><b>Malicious code found</b><p>James · take-home-assessment · risk 100/100</p><span class="rs-atk__alert-acts"><i>Sign out his computers</i><i>Open the AI review</i></span></div>
+        </div>
+      </div>
+
+      <ol class="rs-atk__steps">
+        <li><button type="button" data-go="1"><i><b></b></i><span>01</span>The bait</button><p>A “recruiter” sends a take-home test. It looks like any other repo, so James clones it.</p></li>
+        <li><button type="button" data-go="2"><i><b></b></i><span>02</span>The trap</button><p>Its install script hides a loader. It goes for SSH keys, tokens, cloud keys and saved passwords: the way into GitHub, your servers and every client project.</p></li>
+        <li><button type="button" data-go="3"><i><b></b></i><span>03</span>Stopped before it runs</button><p>RepoSentry read the repo the moment it landed. The install script is blocked, so nothing leaves the laptop.</p></li>
+        <li><button type="button" data-go="4"><i><b></b></i><span>04</span>Secrets stay home</button><p>A <code>.env</code> with a live cloud key never makes it into a commit.</p></li>
+        <li><button type="button" data-go="5"><i><b></b></i><span>05</span>A force-push undone</button><p>If someone force-pushes over your history, RepoSentry puts it back on GitHub.</p></li>
+        <li><button type="button" data-go="6"><i><b></b></i><span>06</span>You know at once</button><p>The owner gets the alert with the AI’s review of every flagged line, and signs the laptop out in one click.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="rs-stack" id="stack" aria-labelledby="stack-h">
+    <div class="wrap">
+      <div class="rs-stack__head">
+        <h2 id="stack-h" class="rs-stack__title">Cancel the stack. <span>Keep one app.</span></h2>
+        <p class="rs-stack__sub">Most software houses pay for a board, a chat, a call tool and a video tool, per person, every month, then give Upwork a cut of every client payment. RepoSentry is all of it, end-to-end encrypted, for $10.</p>
+      </div>
+      <div class="rs-stack__grid">
+        <div class="rs-stack__list">
+          <div class="rs-stack__team" role="group" aria-label="Team size">
+            <span>Your team</span>
+            <button type="button" data-team="5" aria-pressed="true">5 people</button>
+            <button type="button" data-team="10" aria-pressed="false">10</button>
+            <button type="button" data-team="20" aria-pressed="false">20</button>
+          </div>
+          <ul class="rs-tools">
+            <li data-price="9.70"><span class="rs-tools__name">Jira</span><span class="rs-tools__for">Tickets and the board</span><span class="rs-tools__now">Board with AI checks</span><s class="rs-tools__cost"></s></li>
+            <li data-price="8.75"><span class="rs-tools__name">Slack</span><span class="rs-tools__for">Team chat</span><span class="rs-tools__now">Encrypted chat</span><s class="rs-tools__cost"></s></li>
+            <li data-price="8.40"><span class="rs-tools__name">Google Meet</span><span class="rs-tools__for">Calls and calendar</span><span class="rs-tools__now">Calls and meetings with AI notes</span><s class="rs-tools__cost"></s></li>
+            <li data-price="18.00"><span class="rs-tools__name">Loom</span><span class="rs-tools__for">Video messages</span><span class="rs-tools__now">Screen and camera recordings</span><s class="rs-tools__cost"></s></li>
+            <li class="rs-tools__fee"><span class="rs-tools__name">Upwork</span><span class="rs-tools__for">Client milestones</span><span class="rs-tools__now">Free client portal with milestones</span><s>5% of every payment</s></li>
+          </ul>
+        </div>
+        <div class="rs-bill" aria-live="polite">
+          <p class="rs-bill__lbl">Every month, for <b id="bill-team">5 people</b></p>
+          <p class="rs-bill__old"><s>$<span id="bill-old">224.25</span></s><span>plus 5% of client payments</span></p>
+          <p class="rs-bill__new"><span class="rs-bill__cur">$</span><span id="bill-new">10</span><span class="rs-bill__per">with RepoSentry</span></p>
+          <ul class="rs-bill__inc">
+            <li>Malware check on every repo, on every computer</li>
+            <li>End-to-end encrypted chat and notes</li>
+            <li>Clients are free and never take a seat</li>
+          </ul>
+          <a class="btn btn--primary" href="/download">Start free trial</a>
+          <p class="rs-bill__save">You keep <b id="bill-save">$214.25</b> a month.</p>
+        </div>
+      </div>
+      <p class="rs-stack__note">List prices per person per month on monthly billing, December 2026: Jira Standard, Slack Pro, Google Workspace Business Starter (Meet and Calendar) and Loom Business. Upwork’s client marketplace fee on the Basic plan. Prices change; check each company’s page.</p>
     </div>
   </section>
 
@@ -331,3 +443,4 @@
 <script type="module" src="/assets/motion/motion.js"></script>
 <script src="/assets/site/lenis.min.js"></script>
 <script src="/assets/site/rs.js"></script>
+<script src="/assets/site/rs-intro.js"></script>

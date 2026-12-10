@@ -262,7 +262,7 @@
     const ind = nav.querySelector('.nav__ind');
     const links = [...nav.querySelectorAll('[data-spy]')];
     const prog = nav.querySelector('.nav__progress');
-    const dark = [...document.querySelectorAll('.rs-cl')];
+    const dark = [...document.querySelectorAll('.rs-cl, .rs-atk')];
     let lastActive = null;
     const navTick = () => {
       const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;

@@ -1,0 +1,190 @@
+/* RepoSentry landing, the opening: the hero's guard card, the attack played step by step, and the stack calculator. */
+(function () {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const seen = (el, fn, opts) => {
+    if (!('IntersectionObserver' in window)) { fn(true); return; }
+    new IntersectionObserver((es) => es.forEach((e) => fn(e.isIntersecting)), opts || { threshold: 0.25 }).observe(el);
+  };
+
+  // ---------------------------------------------------------------- hero: the guard card's lines come in one by one
+  const guard = document.querySelector('.rs-guard');
+  if (guard) {
+    guard.querySelectorAll('.rs-guard__feed li').forEach((li, i) => { li.style.transitionDelay = (1.1 + i * 0.45).toFixed(2) + 's'; });
+    requestAnimationFrame(() => guard.classList.add('is-on'));
+  }
+
+  // ---------------------------------------------------------------- the attack
+  const stage = document.querySelector('.rs-atk__stage');
+  if (stage) {
+    const section = stage.closest('.rs-atk');
+    const steps = [...section.querySelectorAll('.rs-atk__steps li')];
+    const node = (n) => stage.querySelector(`[data-node="${n}"]`);
+    const pc = node('pc'), term = pc.querySelector('.rs-pc__term'), state = pc.querySelector('.rs-pc__state');
+    const infra = ['github', 'cloud', 'clients', 'vault'].map(node);
+    const svg = stage.querySelector('.rs-atk__wires'), wireIn = svg.querySelector('.rs-atk__wire--in'), outs = svg.querySelector('.rs-atk__outs');
+    const NS = 'http://www.w3.org/2000/svg';
+    const wiresOut = infra.map(() => { const p = document.createElementNS(NS, 'path'); p.setAttribute('class', 'rs-atk__wire rs-atk__wire--out'); outs.appendChild(p); return p; });
+    const TONE = { 1: 'warn', 2: 'bad', 3: 'good', 4: 'good', 5: 'good', 6: 'good' };
+    steps.forEach((li, i) => { li.dataset.tone = TONE[i + 1]; });
+
+    const box = (el) => { const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(); return { l: r.left - s.left, t: r.top - s.top, r: r.right - s.left, b: r.bottom - s.top, cx: r.left - s.left + r.width / 2, cy: r.top - s.top + r.height / 2 }; };
+    const side = () => box(infra[0]).l > box(pc).r;   // infra to the right of the laptop (wide screens)
+    const curve = (a, b) => { const dx = Math.max(40, (b.x - a.x) / 2); return `M${a.x},${a.y} C${a.x + dx},${a.y} ${b.x - dx},${b.y} ${b.x},${b.y}`; };
+    function wires() {
+      const w = stage.clientWidth, h = stage.clientHeight;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      const wide = side();
+      svg.style.display = wide ? '' : 'none';
+      if (!wide) return;
+      const a = box(node('attacker')), p = box(pc);
+      wireIn.setAttribute('d', curve({ x: a.r, y: a.cy }, { x: p.l, y: p.cy }));
+      infra.forEach((n, i) => { const b = box(n); wiresOut[i].setAttribute('d', curve({ x: p.r, y: p.cy }, { x: b.l, y: b.cy })); });
+    }
+    addEventListener('resize', wires);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(wires);
+    wires();
+
+    // a dot that travels from one thing to another (stopping part way, at the shield, when told to)
+    function fly(kind, from, to, ms, stopAt) {
+      if (reduced) return Promise.resolve();
+      const a = box(from), b = box(to);
+      let x0 = a.cx, y0 = a.cy, x1 = b.cx, y1 = b.cy;
+      if (from === pc && side()) x0 = a.r - 10;
+      if (to === pc && side()) x1 = b.l + 10;
+      if (stopAt) { x1 = x0 + (x1 - x0) * stopAt; y1 = y0 + (y1 - y0) * stopAt; }
+      const dot = document.createElement('span');
+      dot.className = 'rs-pkt rs-pkt--' + kind;
+      stage.appendChild(dot);
+      const anim = dot.animate([
+        { transform: `translate(${x0}px, ${y0}px) scale(.6)`, opacity: 0 },
+        { transform: `translate(${x0 + (x1 - x0) * 0.1}px, ${y0 + (y1 - y0) * 0.1}px) scale(1)`, opacity: 1, offset: 0.1 },
+        { transform: `translate(${x1}px, ${y1}px) scale(1)`, opacity: 1 },
+      ], { duration: ms, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'forwards' });
+      return anim.finished.then(() => {
+        if (stopAt) { const burst = document.createElement('span'); burst.className = 'rs-burst'; burst.style.left = x1 + 'px'; burst.style.top = y1 + 'px'; stage.appendChild(burst); setTimeout(() => burst.remove(), 700); }
+        dot.remove();
+      }).catch(() => dot.remove());
+    }
+    // where a dot leaving the laptop meets the shield ring
+    const shieldAt = (to) => { if (!side()) return 0.3; const p = box(pc), b = box(to), x0 = p.r - 10; return Math.min(0.9, Math.max(0.05, (p.r + 16 - x0) / (b.cx - x0))); };
+
+    let run = 0, cur = 0, timer = 0, startedAt = 0, playing = false, visible = false;
+    const DUR = 5600;
+    const alive = (id) => id === run;
+    function line(text, cls) { const li = document.createElement('li'); li.textContent = text; if (cls) li.className = cls; term.appendChild(li); while (term.children.length > 9) term.firstElementChild.remove(); }
+    async function type(id, items) { for (const [t, c, gap] of items) { if (!alive(id)) return; line(t, c); await wait(reduced ? 0 : gap ?? 420); } }
+    const setPC = (s, label) => { pc.classList.toggle('is-scan', s === 'scan'); pc.classList.toggle('is-block', s === 'block'); state.textContent = label; };
+    const infraState = (cls, which) => infra.forEach((n) => { n.classList.remove('is-risk', 'is-safe', 'is-hit'); if (cls && (!which || which.includes(n))) n.classList.add(cls); });
+
+    const SCENES = {
+      async 1(id) {
+        setPC('', 'Guarding'); pc.classList.remove('is-shield'); infraState(null);
+        wireIn.classList.add('is-hot'); wiresOut.forEach((w) => w.classList.remove('is-hot', 'is-cut'));
+        await wait(300); if (!alive(id)) return;
+        await fly('bait', node('attacker'), pc, 1400); if (!alive(id)) return;
+        await type(id, [['git clone github.com/talent-hiring-labs/take-home-assessment', 'p', 700], ["Cloning into 'take-home-assessment'... done.", 'dim']]);
+      },
+      async 2(id) {
+        setPC('', 'Guarding'); pc.classList.remove('is-shield'); wireIn.classList.remove('is-hot');
+        await type(id, [['cd take-home-assessment && npm install', 'p', 600], ['# what its install script is built to do:', 'dim', 500], ['→ postinstall: node config/setup.js', 'bad', 450], ['→ download and run code from 45.61.x.x', 'bad', 450], ['→ read ~/.ssh, .env and saved browser passwords', 'bad', 300]]);
+        if (!alive(id)) return;
+        wiresOut.forEach((w) => w.classList.add('is-hot')); infraState('is-risk');
+        for (let k = 0; k < 2 && alive(id); k++) { infra.forEach((n, i) => setTimeout(() => alive(id) && fly('bad', pc, n, 1100), i * 140)); await wait(1300); }
+      },
+      async 3(id) {
+        wiresOut.forEach((w) => w.classList.remove('is-hot')); infraState('is-risk');
+        setPC('scan', 'Checking the repo…');
+        await type(id, [['RepoSentry is reading take-home-assessment…', 'dim', 1000]]); if (!alive(id)) return;
+        setPC('block', 'Blocked'); pc.classList.add('is-shield'); wiresOut.forEach((w) => w.classList.add('is-cut'));
+        infra.forEach((n, i) => setTimeout(() => alive(id) && fly('bad', pc, n, 650, shieldAt(n)), i * 120));
+        await type(id, [['RepoSentry ✕ Install script blocked: config/setup.js downloads and runs code from a remote server.', 'rs', 900], ['Nothing ran. The keys never left this laptop.', 'good', 200]]);
+        if (!alive(id)) return; infraState('is-safe');
+      },
+      async 4(id) {
+        setPC('', 'Guarding'); pc.classList.add('is-shield'); wiresOut.forEach((w) => w.classList.add('is-cut')); infraState('is-safe');
+        await type(id, [['git add . && git commit -m "wip"', 'p', 800], ['RepoSentry ✕ .env holds a cloud secret key. Kept out of the commit.', 'rs', 800], ['Committed 12 files. .env stayed on this laptop.', 'good']]);
+      },
+      async 5(id) {
+        setPC('', 'Guarding'); pc.classList.add('is-shield'); infraState('is-safe', infra.slice(1));
+        const gh = infra[0];
+        await type(id, [['# someone force-pushes over main on GitHub', 'dim', 300]]); if (!alive(id)) return;
+        await fly('bad', node('attacker'), gh, 1300); if (!alive(id)) return;
+        gh.classList.add('is-risk', 'is-hit');
+        await type(id, [['+ 3f2a9c1...e81d004 main (forced update)', 'bad', 700]]); if (!alive(id)) return;
+        await fly('good', pc, gh, 900); if (!alive(id)) return;
+        gh.classList.remove('is-risk', 'is-hit'); gh.classList.add('is-safe');
+        await type(id, [['RepoSentry ↺ main restored to e81d004. The force-push was undone.', 'rs ok']]);
+      },
+      async 6(id) {
+        setPC('', 'Guarding'); pc.classList.add('is-shield'); infraState('is-safe');
+        await type(id, [['Owner alerted · the AI review is ready', 'good', 500], ['Your GitHub, servers and clients: untouched.', 'good']]);
+      },
+    };
+
+    function show(n) {
+      cur = n; run += 1; const id = run;
+      stage.dataset.step = String(n);
+      stage.querySelectorAll('.rs-pkt, .rs-burst').forEach((d) => d.remove());
+      if (n === 1) term.textContent = '';
+      steps.forEach((li, i) => { li.classList.toggle('is-on', i === n - 1); li.classList.toggle('is-done', i < n - 1); li.style.setProperty('--p', 0); });
+      SCENES[n](id);
+      startedAt = performance.now();
+    }
+    // jumping to a step replays what led to it on the terminal, quickly, so the story still reads
+    function jump(n) {
+      term.textContent = '';
+      const PRE = { 2: [['git clone github.com/talent-hiring-labs/take-home-assessment', 'p dim']], 3: [['git clone github.com/talent-hiring-labs/take-home-assessment', 'p dim'], ['cd take-home-assessment', 'p dim']], 4: [['Install script blocked earlier: nothing ran.', 'dim']], 5: [['Install script blocked · .env kept out of git', 'dim']], 6: [['Install script blocked · .env kept out · main restored', 'dim']] };
+      (PRE[n] || []).forEach(([t, c]) => line(t, c));
+      show(n);
+    }
+    function tick(t) {
+      if (!playing) return;
+      const p = Math.min(1, (t - startedAt) / DUR);
+      const li = steps[cur - 1]; if (li) li.style.setProperty('--p', p.toFixed(3));
+      if (p >= 1) { if (cur < 6) show(cur + 1); else if (t - startedAt > DUR + 2400) jump(1); }
+      timer = requestAnimationFrame(tick);
+    }
+    const play = () => { if (playing || reduced) return; playing = true; startedAt = performance.now() - (cur ? 0 : DUR); if (!cur) show(1); timer = requestAnimationFrame(tick); };
+    const pause = () => { playing = false; cancelAnimationFrame(timer); };
+
+    steps.forEach((li, i) => li.querySelector('button').addEventListener('click', () => { jump(i + 1); if (visible && !reduced) { pause(); play(); startedAt = performance.now(); } }));
+    if (reduced) {
+      // no motion: the end of the story, every step listed
+      jump(3); steps.forEach((li) => li.classList.add('is-done'));
+    } else {
+      seen(stage, (v) => { visible = v; if (v) { wires(); play(); } else pause(); }, { threshold: 0.12 });
+    }
+  }
+
+  // ---------------------------------------------------------------- the stack: what the tools cost for your team, struck out
+  const stack = document.querySelector('.rs-stack');
+  if (stack) {
+    const rows = [...stack.querySelectorAll('.rs-tools li[data-price]')];
+    const fee = stack.querySelector('.rs-tools__fee s');
+    const $ = (id) => document.getElementById(id);
+    const money = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const ours = (n) => 10 + Math.max(0, n - 5) * 3;
+    let shownOld = 0;
+    function count(el, from, to) {
+      if (reduced) { el.textContent = money(to); return; }
+      const t0 = performance.now(), d = 700;
+      const step = (t) => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = money(Math.round((from + (to - from) * e) * 100) / 100); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+    function set(n) {
+      let total = 0;
+      rows.forEach((li) => { const p = parseFloat(li.dataset.price); total += p * n; li.querySelector('.rs-tools__cost').textContent = `$${money(Math.round(p * n * 100) / 100)}/mo`; });
+      total = Math.round(total * 100) / 100;
+      $('bill-team').textContent = `${n} people`;
+      count($('bill-old'), shownOld, total); shownOld = total;
+      $('bill-new').textContent = String(ours(n));
+      $('bill-save').textContent = '$' + money(Math.round((total - ours(n)) * 100) / 100);
+      stack.querySelectorAll('[data-team]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.team) === n)));
+    }
+    stack.querySelectorAll('[data-team]').forEach((b) => b.addEventListener('click', () => set(Number(b.dataset.team))));
+    [...rows.map((li) => li.querySelector('s')), fee].forEach((s, i) => s && s.style.setProperty('--d', (0.15 + i * 0.12) + 's'));
+    set(5);
+    seen(stack, (v) => { if (v) stack.classList.add('is-in'); }, { threshold: 0.3 });
+  }
+})();

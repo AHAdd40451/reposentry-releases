@@ -14,6 +14,9 @@
     requestAnimationFrame(() => guard.classList.add('is-on'));
   }
 
+  // the claim's marks sweep in one after another, after the headline
+  document.querySelectorAll('.rs-claim mark').forEach((m, i) => m.style.setProperty('--md', (1.4 + i * 0.22).toFixed(2) + 's'));
+
   // ---------------------------------------------------------------- the attack
   const stage = document.querySelector('.rs-atk__stage');
   if (stage) {

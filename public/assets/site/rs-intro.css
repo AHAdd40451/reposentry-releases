@@ -23,12 +23,6 @@
 .rs-js .rs-guard__feed li { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .6s cubic-bezier(.16, 1, .3, 1); }
 .rs-guard.is-on .rs-guard__feed li { opacity: 1; transform: none; }
 
-.rs-usp { list-style: none; margin: 0 auto; padding: 0; width: min(100%, 1440px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.rs-usp li { display: flex; gap: 14px; padding: 18px; border-radius: 16px; background: var(--p-surface, #f4f4f4); }
-.rs-usp__ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #fff; color: var(--accent); box-shadow: 0 1px 2px rgb(18 18 18 / .06); }
-.rs-usp__ic svg { width: 21px; height: 21px; }
-.rs-usp b { display: block; font: 600 16px/1.3 var(--font-text); letter-spacing: -0.01em; }
-.rs-usp p { margin: 4px 0 0; font: 400 14px/1.45 var(--font-text); color: var(--muted); }
 .rs-hero--v2 .rs-hero__foot { width: min(100%, 1440px); margin-inline: auto; }
 .rs-hero--v2 > .wrap { gap: 32px; }
 
@@ -41,8 +35,7 @@
 @media (max-width: 899px) {
   .rs-hero--v2 .rs-line { white-space: normal; }
   .rs-hv__side { grid-template-columns: 1fr; }
-  .rs-usp { grid-template-columns: 1fr; }
-}
+  }
 
 /* ---------------------------------------------------------------- the attack: a dark stage, the bait going in, the loader trying to get out */
 main > section.rs-atk { --red: #ff5a4a; --grn: #34d399; --blu: #6b9bff; background: #0a0a0c; color: #f3f3f5; padding: calc(var(--nav) + 64px) 0 96px; position: relative; overflow: clip; }
@@ -375,3 +368,16 @@ html:not(.rs-js) .rs-app__scene[data-for="0 1"], .rs-still .rs-app__scene[data-f
 .rs-mil__client em { display: block; }
 @media (max-width: 899px) { .rs-board { grid-template-columns: 1fr; } }
 .rs-sec { grid-template-rows: auto auto auto; }
+
+/* ---------------------------------------------------------------- the claim: the whole product in one sentence, its key parts marked */
+.rs-claim { margin: 0 auto; width: min(100%, 1440px); font: 500 clamp(22px, 2.25vw, 36px)/1.34 var(--font-display); letter-spacing: -0.025em; color: color-mix(in oklab, var(--ink) 62%, var(--bg)); text-wrap: pretty; }
+.rs-claim b { color: var(--ink); font-weight: 600; }
+.rs-claim mark { color: var(--ink); padding: .02em .16em; margin: 0 -.04em; border-radius: .22em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: linear-gradient(var(--mk), var(--mk)) 0 0 / 0% 100% no-repeat; transition: background-size .9s cubic-bezier(.65, 0, .35, 1); transition-delay: var(--md, 0s); }
+.rs-claim .m-blue { --mk: #dbe7ff; }
+.rs-claim .m-red { --mk: #ffe1dc; }
+.rs-claim .m-amber { --mk: #ffedc7; }
+.rs-claim .m-green { --mk: #d6f5e3; }
+.rs-claim .m-violet { --mk: #e8e2ff; }
+.rs-in .rs-claim mark, .rs-safe .rs-claim mark, html:not(.rs-js) .rs-claim mark { background-size: 100% 100%; }
+@media (prefers-reduced-motion: reduce) { .rs-claim mark { transition: none; background-size: 100% 100%; } }

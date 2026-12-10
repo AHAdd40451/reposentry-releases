@@ -203,12 +203,78 @@
           </ol>
           <div class="rs-story__bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         </div>
-        <div class="rs-story__frame" role="img" aria-label="The RepoSentry app: the board of a checkout app, its milestones with prices, and the protection that checks every repo">
-          <div class="rs-story__cam">
-            <img class="rs-shot is-on" data-shot="board" src="/shots/board.webp" alt="" width="2400" height="1500" loading="lazy">
-            <img class="rs-shot" data-shot="milestones" src="/shots/milestones.webp" alt="" width="2400" height="1500" loading="lazy">
-            <img class="rs-shot" data-shot="security" src="/shots/security.webp" alt="" width="2400" height="1500" loading="lazy">
-            <span class="rs-ring" aria-hidden="true"></span>
+        <div class="rs-story__frame" role="img" aria-label="The RepoSentry app: the AI writes a ticket onto the board, pushes are checked against tickets, a client approves a milestone and its invoice is paid, and every cloned repo is checked">
+          <div class="rs-app" data-scene="0">
+            <div class="rs-app__top">
+              <span class="rs-app__logo"><img src="/brand/reposentry-icon.svg" alt=""><b>RepoSentry</b><em>Fernway Studio</em></span>
+              <nav class="rs-app__tabs"><span data-tab="board">Board</span><span data-tab="milestones">Milestones</span><span>Chat</span><span>Meetings</span><span data-tab="security">Security</span></nav>
+              <span class="rs-app__me"><i>JW</i>James</span>
+            </div>
+
+            <!-- the board: steps 1 and 2 -->
+            <div class="rs-app__scene rs-board" data-for="0 1">
+              <div class="rs-board__head"><span class="rs-board__proj"><i></i>Checkout app</span><span class="rs-board__meta">5 to do · 2 in progress · 1 in review · 3 done</span><span class="rs-board__ai"><svg viewBox="0 0 16 16"><path d="M8 1.5l1.3 3.9 3.9 1.3-3.9 1.3L8 11.9 6.7 8 2.8 6.7l3.9-1.3z"/></svg>AI checks on</span></div>
+              <div class="rs-board__cols">
+                <div class="rs-col"><p>To do</p>
+                  <div class="rs-ai-box"><span class="rs-ai-box__t" data-type="Checkout crashes when someone uploads a big photo"></span><span class="rs-ai-box__img"></span><span class="rs-ai-box__go"><svg viewBox="0 0 16 16"><path d="M8 1.5l1.3 3.9 3.9 1.3-3.9 1.3L8 11.9 6.7 8 2.8 6.7l3.9-1.3z"/></svg><b>Writing the ticket…</b></span></div>
+                  <div class="rs-tk rs-tk--new"><span class="rs-tk__tag rs-tk__tag--urgent">Urgent</span><b>Fix crash when uploading large files</b><ul><li>Upload photos in chunks of 5 MB</li><li>Show progress while it uploads</li><li>Test with a 40 MB photo</li></ul><span class="rs-tk__foot"><span>#14</span><span class="rs-tk__ai">by AI</span><span class="rs-tk__who">Ethan<i>EB</i></span></span></div>
+                  <div class="rs-tk"><b>Apple Pay on the payment page</b><span class="rs-tk__foot"><span>#12</span><span class="rs-tk__who">Mia<i style="--c:#d97706">MS</i></span></span></div>
+                </div>
+                <div class="rs-col"><p>In progress</p>
+                  <div class="rs-tk rs-tk--prog"><b>Order history with filters</b><span class="rs-tk__bar"><i></i></span><span class="rs-tk__foot"><span>#9</span><span class="rs-tk__ai"><span class="rs-tk__pct">20</span>% done</span><span class="rs-tk__who">Noah<i style="--c:#7c3aed">NK</i></span></span></div>
+                  <div class="rs-tk"><b>Coupon codes at checkout</b><span class="rs-tk__foot"><span>#11</span><span class="rs-tk__who">Ethan<i>EB</i></span></span></div>
+                </div>
+                <div class="rs-col"><p>Review</p>
+                  <div class="rs-tk rs-tk--flag"><b>Guest checkout</b><span class="rs-tk__warn">Moved to review, but no code was pushed</span><span class="rs-tk__foot"><span>#8</span><span class="rs-tk__who">Sam<i style="--c:#db2777">SA</i></span></span></div>
+                </div>
+                <div class="rs-col"><p>Done</p>
+                  <div class="rs-tk rs-tk--done"><b>Cart saves between visits</b><span class="rs-tk__foot"><span>#6</span><span class="rs-tk__ok">100%</span></span></div>
+                  <div class="rs-tk rs-tk--done"><b>Delivery address autocomplete</b><span class="rs-tk__foot"><span>#5</span><span class="rs-tk__ok">100%</span></span></div>
+                </div>
+              </div>
+              <div class="rs-pushes"><p>Today’s pushes</p>
+                <span><code>a41c9e2</code>Noah · order history: date and status filters</span>
+                <span><code>7be0d13</code>Noah · order history: paging and empty state</span>
+                <span><code>e93f5a0</code>Ethan · coupons: validate codes on the server</span>
+                <em>The AI read them: #9 is now 70% done. #8 has no code yet.</em>
+              </div>
+            </div>
+
+            <!-- milestones: step 3 -->
+            <div class="rs-app__scene rs-mil" data-for="2">
+              <div class="rs-mil__sum">
+                <div><span>Project price</span><b>$6,450</b></div>
+                <div><span>Paid</span><b class="rs-mil__paid">$<span>1,250</span></b></div>
+                <div><span>In review</span><b class="rs-mil__rev">$<span>5,000</span></b></div>
+                <div class="rs-mil__client"><i>NF</i><span>Northbay Foods<em>Client · follows for free</em></span></div>
+              </div>
+              <ol class="rs-mil__line">
+                <li class="is-done"><i></i><div><b>Design the landing page</b><span><strong>$1,250</strong><em class="ok">Completed</em>Paid 5 Dec</span></div></li>
+                <li class="rs-mil__now"><i></i><div><b>Backend and payments</b><span><strong>$5,000</strong><em class="rev">In review</em><em class="ok">Approved</em>Due 31 Jan</span>
+                  <p class="rs-mil__note"><span class="rs-mil__av">JW</span>James: the backend is live. Have a look and tell us what you think.</p>
+                  <span class="rs-mil__acts"><button tabindex="-1">Ask for changes</button><button tabindex="-1" class="rs-mil__approve">Approve</button></span>
+                  <span class="rs-mil__inv"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 8.5 2.5 2.5L12 5.5"/></svg>Invoice INV-0042 paid · $5,000</span>
+                </div></li>
+                <li><i></i><div><b>Launch and handover</b><span><strong>$200</strong><em>Not started</em>Due 14 Feb</span></div></li>
+              </ol>
+              <span class="rs-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#121212" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><em>Northbay Foods</em></span>
+            </div>
+
+            <!-- security: step 4 -->
+            <div class="rs-app__scene rs-sec" data-for="3">
+              <div class="rs-sec__grid">
+                <div class="rs-sw"><span>Check every repo when it’s cloned</span><i></i></div>
+                <div class="rs-sw"><span>Block install scripts (npm, pnpm, Yarn)</span><i></i></div>
+                <div class="rs-sw"><span>Keep secrets out of git</span><i></i></div>
+                <div class="rs-sw"><span>Undo force-pushes on GitHub</span><i></i></div>
+              </div>
+              <div class="rs-sec__feed">
+                <span class="ok"><b>✓</b><code>acme/checkout-app</code>cloned by Noah<em>Safe</em></span>
+                <span class="ok"><b>✓</b><code>acme/rider-app</code>cloned by Mia<em>Safe</em></span>
+                <span class="bad"><b>✕</b><code>take-home-assessment</code>cloned by James<em>Malicious · blocked before it ran</em></span>
+              </div>
+              <p class="rs-sec__foot"><span class="rs-sec__dot"></span>4 computers protected · repos are checked on each computer, only flagged lines go to the AI</p>
+            </div>
           </div>
         </div>
       </div>

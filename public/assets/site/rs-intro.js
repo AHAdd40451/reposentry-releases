@@ -157,6 +157,76 @@
     }
   }
 
+
+  // ---------------------------------------------------------------- the story: the app beside the steps acts each one out
+  const app = document.querySelector('.rs-app');
+  if (app) {
+    const story = app.closest('.rs-story');
+    const scenes = [...app.querySelectorAll('.rs-app__scene')];
+    const board = app.querySelector('.rs-board'), ms = app.querySelector('.rs-mil'), sec = app.querySelector('.rs-sec');
+    const typed = board.querySelector('.rs-ai-box__t'), pct = board.querySelector('.rs-tk__pct');
+    const cursor = ms.querySelector('.rs-cursor'), approve = ms.querySelector('.rs-mil__approve');
+    const paid = ms.querySelector('.rs-mil__paid span'), rev = ms.querySelector('.rs-mil__rev span');
+    const sws = [...sec.querySelectorAll('.rs-sw')], feed = [...sec.querySelectorAll('.rs-sec__feed span')];
+    let run = 0;
+    const alive = (id) => id === run;
+    const cls = (el, list) => { el.className = el.className.split(' ').filter((c) => !c.startsWith('s-')).join(' ') + (list ? ' ' + list : ''); };
+    const fmt = (v) => Math.round(v).toLocaleString('en-US');
+    const countTo = (el, from, to, ms_ = 900) => { const t0 = performance.now(); const f = (t) => { const k = Math.min(1, (t - t0) / ms_), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+
+    const PLAY = [
+      async (id) => {                        // 01: the AI writes the ticket
+        cls(board, ''); typed.textContent = ''; pct.textContent = '20';
+        const text = typed.dataset.type;
+        await wait(500);
+        for (let i = 1; i <= text.length && alive(id); i++) { typed.textContent = text.slice(0, i); await wait(32); }
+        if (!alive(id)) return; cls(board, 's-img'); await wait(700);
+        if (!alive(id)) return; cls(board, 's-img s-go'); await wait(1300);
+        if (alive(id)) cls(board, 's-new');
+      },
+      async (id) => {                        // 02: pushes checked against the tickets
+        cls(board, 's-new'); pct.textContent = '20';
+        await wait(400); if (!alive(id)) return; cls(board, 's-new s-push');
+        await wait(1600); if (!alive(id)) return; cls(board, 's-new s-push s-read'); countTo(pct, 20, 70, 1300);
+        await wait(1600); if (alive(id)) cls(board, 's-new s-push s-read s-flag');
+      },
+      async (id) => {                        // 03: the client approves, then the invoice is paid
+        cls(ms, ''); paid.textContent = '1,250'; rev.textContent = '5,000';
+        cursor.style.transition = 'none'; cursor.style.opacity = '0';
+        cursor.style.transform = `translate(${ms.clientWidth * 0.82}px, ${ms.clientHeight * 0.92}px)`;
+        await wait(700); if (!alive(id)) return;
+        const s = ms.getBoundingClientRect(), b = approve.getBoundingClientRect();
+        cursor.style.transition = ''; cursor.style.opacity = '1';
+        cursor.style.transform = `translate(${b.left - s.left + b.width * 0.55}px, ${b.top - s.top + b.height * 0.45}px)`;
+        await wait(1250); if (!alive(id)) return;
+        cls(ms, 's-press'); await wait(260); if (!alive(id)) return;
+        cls(ms, 's-ok'); cursor.style.opacity = '0';
+        await wait(900); if (!alive(id)) return;
+        cls(ms, 's-ok s-paid'); countTo(paid, 1250, 6250); countTo(rev, 5000, 0);
+      },
+      async (id) => {                        // 04: nothing runs before it's checked
+        sws.forEach((w) => w.classList.remove('is-on')); feed.forEach((f) => f.classList.remove('is-on'));
+        await wait(400);
+        for (const w of sws) { if (!alive(id)) return; w.classList.add('is-on'); await wait(320); }
+        for (const f of feed) { if (!alive(id)) return; await wait(550); f.classList.add('is-on'); }
+      },
+    ];
+
+    function go(i) {
+      run += 1;
+      app.dataset.scene = String(i);
+      scenes.forEach((sc) => sc.classList.toggle('is-on', sc.dataset.for.split(' ').includes(String(i))));
+      PLAY[i] && PLAY[i](run);
+    }
+    if (reduced) {
+      // no motion: the board as it ends, with the checks done
+      scenes[0].classList.add('is-on'); cls(board, 's-new s-push s-read s-flag'); pct.textContent = '70';
+    } else {
+      story.addEventListener('rs:step', (e) => go(e.detail));
+      if (story.dataset.step) go(Number(story.dataset.step));   // the first step was announced before this script loaded
+    }
+  }
+
   // ---------------------------------------------------------------- the stack: what the tools cost for your team, struck out
   const stack = document.querySelector('.rs-stack');
   if (stack) {

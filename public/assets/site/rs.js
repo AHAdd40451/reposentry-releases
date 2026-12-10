@@ -32,68 +32,18 @@
   const mix = (a, b, t) => a + (b - a) * t;
 
   // ---------------------------------------------------------------- the story: the camera on one window
-  // each step: the screen it shows and the part of it to look at (x, y, w, h as fractions of the screenshot)
-  const STEPS = [
-    { shot: 'board', r: [0.012, 0.385, 0.185, 0.54] },     // the To do column, where new tickets land
-    { shot: 'board', r: [0.372, 0.395, 0.182, 0.235] },    // the ticket moved to review without code
-    { shot: 'milestones', r: [0.01, 0.32, 0.62, 0.42], m: [0.01, 0.33, 0.36, 0.4] },   // the price, what's approved and the timeline (a phone: the price and the timeline)
-    { shot: 'security', r: [0.108, 0.205, 0.78, 0.24], m: [0.108, 0.205, 0.4, 0.2] },   // the four protections, all on (a phone: the first two)
-  ];
-  const FULL = [0, 0, 1, 1];
+  // each step plays its part in the app drawn beside it (public/assets/site/rs-intro.js listens for rs:step)
   const story = document.querySelector('.rs-story');
   if (story && !reduced) {
-    const frame = story.querySelector('.rs-story__frame');
-    const cam = story.querySelector('.rs-story__cam');
-    const ring = story.querySelector('.rs-ring');
-    const shots = [...story.querySelectorAll('.rs-shot')];
     const steps = [...story.querySelectorAll('.rs-step')];
     const bars = [...story.querySelectorAll('.rs-story__bar i')];
-    let shown = 'board', active = 0;
-
-    const lerpR = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
-    const place = (r, settled) => {
-      const FW = frame.clientWidth, FH = frame.clientHeight;
-      const [x, y, w, h] = r;
-      if (FW / FH < 1.4) {                                   // phones: a tall window; the 16:10 shot fills its height and the camera pans across it
-        const CW = cam.offsetWidth, CH = cam.offsetHeight;
-        const s = clamp(Math.min(0.9 * FW / (w * CW), 0.9 * FH / (h * CH)), FW / CW, 2.6);   // never narrower than the window: a wide part shows whole
-        const sw = CW * s, sh = CH * s;
-        const tx = sw <= FW ? (FW - sw) / 2 : clamp(FW / 2 - (x + w / 2) * sw, FW - sw, 0);
-        const ty = sh <= FH ? (FH - sh) / 2 : clamp(FH / 2 - (y + h / 2) * sh, FH - sh, 0);
-        cam.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
-        cam.style.setProperty('--s', s.toFixed(3));
-        ring.style.left = (x * 100).toFixed(2) + '%'; ring.style.top = (y * 100).toFixed(2) + '%';
-        ring.style.width = (w * 100).toFixed(2) + '%'; ring.style.height = (h * 100).toFixed(2) + '%';
-        ring.style.opacity = settled ? '1' : '0';
-        return;
-      }
-      const s = clamp(Math.min(0.88 / w, 0.88 / h), 1, 2.6);
-      const cx = x + w / 2, cy = y + h / 2;
-      const lim = (s - 1) / 2;
-      const tx = clamp((0.5 - cx) * s, -lim, lim) * FW, ty = clamp((0.5 - cy) * s, -lim, lim) * FH;
-      cam.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
-      cam.style.setProperty('--s', s.toFixed(3));
-      ring.style.left = (x * 100).toFixed(2) + '%'; ring.style.top = (y * 100).toFixed(2) + '%';
-      ring.style.width = (w * 100).toFixed(2) + '%'; ring.style.height = (h * 100).toFixed(2) + '%';
-      ring.style.opacity = settled ? '1' : '0';
-    };
-    const show = (id) => { if (id === shown) return; shown = id; shots.forEach((im) => im.classList.toggle('is-on', im.dataset.shot === id)); };
-
+    let active = -1;
     function update() {
       const r = story.getBoundingClientRect();
       const p = clamp(-r.top / (r.height - innerHeight));
-      const N = STEPS.length, f = Math.min(p * N, N - 0.0001);
+      const N = steps.length, f = Math.min(p * N, N - 0.0001);
       const i = Math.floor(f), t = f - i;
-      const tall = frame.clientWidth / frame.clientHeight < 1.4, R = (st) => (tall && st.m) || st.r;   // a phone's tall window looks at a smaller part
-      const cur = { shot: STEPS[i].shot, r: R(STEPS[i]) }, prev = i ? { shot: STEPS[i - 1].shot, r: R(STEPS[i - 1]) } : { shot: cur.shot, r: FULL };
-      const k = ease(clamp(t / 0.45));
-      let rect;
-      if (prev.shot !== cur.shot) {        // another screen: out to the whole window, swap, in again
-        if (k < 0.5) { rect = lerpR(prev.r, FULL, k * 2); show(prev.shot); }
-        else { rect = lerpR(FULL, cur.r, (k - 0.5) * 2); show(cur.shot); }
-      } else { rect = lerpR(prev.r, cur.r, k); show(cur.shot); }
-      place(rect, k >= 1);
-      if (i !== active) active = i;
+      if (i !== active) { active = i; story.dataset.step = String(i); story.dispatchEvent(new CustomEvent('rs:step', { detail: i })); }
       steps.forEach((el, n) => { el.classList.toggle('is-on', n === i); el.classList.toggle('is-past', n < i); });
       bars.forEach((b, n) => b.style.setProperty('--f', n < i ? 1 : n === i ? t.toFixed(3) : 0));
     }

@@ -142,6 +142,24 @@
       },
     };
 
+    const SAY = [
+      'First, a “recruiter” sends James a take-home test, and he clones it like any other repo.',
+      'Then npm install wakes a hidden loader. It goes for his SSH keys, tokens, cloud keys and saved passwords.',
+      'But RepoSentry read the repo the moment it landed. The install script is blocked, so nothing ever runs.',
+      'Later, James commits a .env with a live cloud key. RepoSentry keeps it out of git.',
+      'Someone force-pushes over main on GitHub. RepoSentry puts the history back.',
+      'And the owner hears about it at once, with the AI’s review of every line and one click to sign the laptop out.',
+    ];
+    const sayN = section.querySelector('.rs-atk__stepn'), sayT = section.querySelector('.rs-atk__typed');
+    async function narrate(n, id) {
+      sayN.textContent = `Step ${n} of 6`;
+      const text = SAY[n - 1];
+      if (reduced) { sayT.textContent = text; return; }
+      sayT.textContent = '';
+      sayT.classList.add('is-typing');
+      for (let i = 1; i <= text.length; i++) { if (!alive(id)) return; sayT.textContent = text.slice(0, i); await wait(16); }
+      sayT.classList.remove('is-typing');
+    }
     function show(n) {
       cur = n; run += 1; const id = run;
       stage.dataset.step = String(n);
@@ -149,6 +167,7 @@
       if (n === 1) term.textContent = '';
       steps.forEach((li, i) => { li.classList.toggle('is-on', i === n - 1); li.classList.toggle('is-done', i < n - 1); li.style.setProperty('--p', 0); });
       SCENES[n](id);
+      narrate(n, id);
       startedAt = performance.now();
     }
     // jumping to a step replays what led to it on the terminal, quickly, so the story still reads

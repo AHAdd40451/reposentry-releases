@@ -853,3 +853,9 @@ main > section.rs-stack { padding-bottom: 180px; }
 .rs-scan__repos li.bad.is-done { grid-template-columns: 1fr auto; }
 .rs-scan__repos li.bad.is-done .rs-scan__bar { display: none; }
 @media (max-width: 899px) { .rs-scan { grid-template-columns: 1fr; } .rs-scan__procs li:nth-child(n+4):not(.bad) { display: none; } }
+
+/* the attack's narration: which step, typed as it plays */
+.rs-atk__say { display: grid; gap: 10px; max-width: 62ch; min-height: 5.2em; color: #e6e6ea; }
+.rs-atk__stepn { justify-self: start; padding: 5px 11px; border-radius: 999px; background: rgb(255 90 74 / .14); color: #ff8a7d; font: 600 12.5px/1 var(--font-text); letter-spacing: .02em; }
+.rs-atk__typed { font: 400 clamp(18px, 1.6vw, 22px)/1.45 var(--font-text); }
+.rs-atk__typed.is-typing::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -.15em; background: #ff8a7d; animation: rs-caret 1s steps(2) infinite; }

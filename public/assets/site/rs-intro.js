@@ -195,22 +195,47 @@
     const countTo = (el, from, to, d = 900, f = fmt) => { const t0 = performance.now(); const tick = (t) => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = f(from + (to - from) * e); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
     const each = async (id, list, fn, gap) => { for (const x of list) { if (!alive(id)) return false; fn(x); await wait(gap); } return alive(id); };
 
+    const fin = $('.rs-fin'), notes = $('.rs-notes');
+    const PROJ = { 'checkout-app': '#4f46e5', 'rider-app': '#16a34a', 'admin-portal': '#db2777' };
+    const WORK = [
+      { n: 'Noah Khan', i: 'NK', c: '#7c3aed', p: [['checkout-app', [['a41c9e2', 'order history: date and status filters', '10:42'], ['7be0d13', 'order history: paging and empty state', '12:48'], ['c21f88a', 'order history: tests for the filters', '13:20']]], ['admin-portal', [['9d3e1b0', 'shared table: sticky header', '15:05']]]],
+        s: ['Order history filters and paging, with tests', 'Small, clean commits', 'Split the 400-line query helper'] },
+      { n: 'Mia Shah', i: 'MS', c: '#d97706', p: [['rider-app', [['e19a4c7', 'rider map: live driver position', '11:05'], ['b72d0f3', 'rider map: smooth marker movement', '14:12']]]],
+        s: ['Live driver position on the rider map', 'Clear names, works on weak signal', 'Add a test for lost GPS'] },
+      { n: 'Ethan Brooks', i: 'EB', c: '#2563eb', p: [['checkout-app', [['e93f5a0', 'coupons: validate codes on the server', '11:30']]], ['admin-portal', [['5c0a2d9', 'coupons: admin list and search', '16:40']]]],
+        s: ['Coupon checks moved to the server', 'Safer than before, good error messages', 'Limit how often a code can be tried'] },
+      { n: 'Aisha Raza', i: 'AR', c: '#0f766e', p: [['admin-portal', [['f4b18e2', 'admin: export orders as CSV', '12:10'], ['0ad7c31', 'admin: date range on exports', '15:55']]]],
+        s: ['Order exports with a date range', 'Handles large exports in pages', 'Name the files with the dates'] },
+    ];
+    const esc = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    function person(w) {
+      const total = w.p.reduce((n, [, cs]) => n + cs.length, 0);
+      return `<div class="rs-act__who"><i style="--c:${w.c}">${w.i}</i><span><b>${esc(w.n)}</b><em>${total} commits today · ${w.p.length} ${w.p.length === 1 ? 'project' : 'projects'}</em></span><s>✓ Safe</s></div>`
+        + w.p.map(([pr, cs]) => `<div class="rs-act__proj"><p><i style="--c:${PROJ[pr]}"></i>${pr}<em>${cs.length} ${cs.length === 1 ? 'commit' : 'commits'}</em></p>${cs.map(([h, m, t]) => `<span class="rs-act__c"><code>${h}</code><span>${esc(m)}</span><em>${t}</em></span>`).join('')}</div>`).join('')
+        + `<div class="rs-act__sum"><b>AI summary of ${esc(w.n.split(' ')[0])}’s work</b><span><i>Did</i>${esc(w.s[0])}</span><span><i>How well</i>${esc(w.s[1])}</span><span><i>Improve</i>${esc(w.s[2])}</span></div>`;
+    }
+
     const PLAY = [
-      async (id) => {                        // 01: activity, who pushed what, and the AI summary
-        cls(act, '');
-        const people = [...act.querySelectorAll('.rs-act__people li')], feed = [...act.querySelectorAll('.rs-act__feed span')], n = act.querySelector('.rs-act__n');
+      async (id) => {                        // 01: activity: everyone's count, then one person at a time with their projects and commits
+        const people = [...act.querySelectorAll('.rs-act__people li')], n = act.querySelector('.rs-act__n'), detail = act.querySelector('.rs-act__detail');
         people.forEach((li) => { li.classList.remove('is-live', 'is-pick'); const em = li.querySelector('em[data-c]'); if (em) em.textContent = em.textContent.replace(/^\d+/, '0'); });
-        feed.forEach((f) => f.classList.remove('is-on')); n.textContent = '0';
-        await wait(400);
+        n.textContent = '0'; detail.innerHTML = '';
+        await wait(300);
         let live = 0;
         if (!await each(id, people.filter((li) => !li.classList.contains('is-idle')), (li) => {
           li.classList.add('is-live'); n.textContent = String(++live);
           const em = li.querySelector('em[data-c]'); const to = Number(em.dataset.c), rest = em.textContent.replace(/^\d+/, '');
-          countTo({ set textContent(v) { em.textContent = v + rest; } }, 0, to, 700);
-        }, 380)) return;
-        if (!await each(id, feed, (f) => f.classList.add('is-on'), 330)) return;
-        await wait(500); if (!alive(id)) return;
-        people[0].classList.add('is-pick'); cls(act, 's-ai');
+          countTo({ set textContent(v) { em.textContent = v + rest; } }, 0, to, 500);
+        }, 260)) return;
+        for (let k = 0; alive(id); k = (k + 1) % WORK.length) {
+          people.forEach((li, j) => li.classList.toggle('is-pick', j === k));
+          detail.classList.add('is-out'); await wait(250); if (!alive(id)) return;
+          detail.innerHTML = person(WORK[k]); detail.classList.remove('is-out');
+          if (!await each(id, [...detail.querySelectorAll('.rs-act__c')], (c) => c.classList.add('is-on'), 280)) return;
+          await wait(300); if (!alive(id)) return;
+          detail.querySelector('.rs-act__sum').classList.add('is-on');
+          await wait(2200);
+        }
       },
       async (id) => {                        // 02: the AI writes a ticket, then reads the pushes against it
         cls(board, ''); typed.textContent = ''; pct.textContent = '20';
@@ -238,7 +263,17 @@
         await wait(800); if (!alive(id)) return;
         cls(mil, 's-ok s-paid'); countTo(paid, 1250, 6250); countTo(rev, 5000, 0);
       },
-      async (id) => {                        // 04: a call with AI notes, turned into tickets
+      async (id) => {                        // 04: finance: the numbers count up, the months grow, a payment lands
+        cls(fin, '');
+        const nums = [...fin.querySelectorAll('.rs-fin__stats i[data-to]')];
+        nums.forEach((el) => { el.textContent = '0'; });
+        await wait(300); if (!alive(id)) return;
+        cls(fin, 's-in');
+        nums.forEach((el) => countTo(el, 0, Number(el.dataset.to) - (el.dataset.to === '18450' ? 5000 : 0), 1100));
+        await wait(1900); if (!alive(id)) return;
+        cls(fin, 's-in s-paid'); countTo(nums[0], 13450, 18450, 900); countTo(nums[2], 11250, 6250, 900);
+      },
+      async (id) => {                        // 05: a call with AI notes, turned into tickets
         cls(call, '');
         const tiles = [...call.querySelectorAll('.rs-call__tile')], blocks = [...call.querySelectorAll('.rs-call__blk')], t = call.querySelector('.rs-call__t');
         blocks.forEach((b) => b.classList.remove('is-on'));
@@ -254,18 +289,35 @@
         cls(call, 's-make s-press'); await wait(250); if (!alive(id)) return;
         cls(call, 's-done');
       },
-      async (id) => {                        // 05: record, share the link, comments at the second, AI notes
-        cls(vid, '');
-        const clock = vid.querySelector('.rs-vid__clock'), views = vid.querySelector('.rs-vid__views'), cs = [...vid.querySelectorAll('.rs-vid__c')], bar = vid.querySelector('.rs-vid__file s'), pctEl = vid.querySelector('.rs-vid__pct');
-        cs.forEach((c) => c.classList.remove('is-on')); views.textContent = '0'; clock.textContent = '0:00';
-        for (let k = 0; k <= 12 && alive(id); k++) { clock.textContent = `0:${String(k * 9 > 59 ? 59 : k * 9).padStart(2, '0')}`; bar.style.width = Math.min(100, k * 8.4) + '%'; pctEl.textContent = String(Math.min(100, Math.round(k * 8.4))); await wait(140); }
-        if (!alive(id)) return; clock.textContent = '1:48';
+      async (id) => {                        // 06: recording: the face talks over the code, the clock runs, then the link and the comments
+        cls(vid, 's-talk');
+        const clock = vid.querySelector('.rs-vid__clock'), views = vid.querySelector('.rs-vid__views'), cs = [...vid.querySelectorAll('.rs-vid__c')], lines = [...vid.querySelectorAll('.rs-vid__code pre span')];
+        cs.forEach((c) => c.classList.remove('is-on')); views.textContent = '0';
+        const hot = [1, 2, 3, 4, 4, 6];
+        for (let k = 0; k < 24 && alive(id); k++) {
+          const secs = k * 4; clock.textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+          const h = hot[Math.floor(k / 4)]; lines.forEach((l, i) => l.classList.toggle('is-hot', i === h));
+          await wait(160);
+        }
+        if (!alive(id)) return; lines.forEach((l) => l.classList.remove('is-hot')); clock.textContent = '1:36';
         cls(vid, 's-sent'); await wait(800); if (!alive(id)) return;
         countTo(views, 0, 12, 1400);
         if (!await each(id, cs, (c) => c.classList.add('is-on'), 700)) return;
         cls(vid, 's-sent s-ai');
       },
-      async (id) => {                        // 06: nothing runs before it's checked
+      async (id) => {                        // 07: notes: typed, then locked and sealed
+        cls(notes, '');
+        const t = notes.querySelector('.rs-notes__t'), c = notes.querySelector('.rs-notes__cipher'), text = t.dataset.type;
+        t.textContent = ''; c.textContent = '';
+        await wait(300);
+        for (let i = 1; i <= text.length && alive(id); i += 2) { t.textContent = text.slice(0, i); await wait(18); }
+        if (!alive(id)) return; t.textContent = text; await wait(600);
+        cls(notes, 's-press'); await wait(250); if (!alive(id)) return;
+        cls(notes, 's-sealed');
+        const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+        for (let k = 0; k < 14 && alive(id); k++) { let out = ''; for (let j = 0; j < 96; j++) out += ABC[(Math.random() * 64) | 0]; c.textContent = out; await wait(90); }
+      },
+      async (id) => {                        // 08: nothing runs before it's checked
         const sws = [...sec.querySelectorAll('.rs-sw')], feed = [...sec.querySelectorAll('.rs-sec__feed span')];
         sws.forEach((w) => w.classList.remove('is-on')); feed.forEach((f) => f.classList.remove('is-on'));
         await wait(350);

@@ -54,7 +54,7 @@
   const threat = document.querySelector('.rs-threat');
   if (threat && !reduced) {
     const line = threat.querySelector('[data-words]');
-    const HOT = /^(malware|gone\.?|passwords,|keys|wallets)$/;
+    const HOT = /^(what|code|does,|safe|next\.)$/;
     line.innerHTML = line.textContent.split(' ').map((w) => `<span class="w${HOT.test(w) ? ' is-hot' : ''}">${w}</span>`).join(' ');
     const words = [...line.querySelectorAll('.w')];
     const say = threat.querySelector('.rs-threat__say');

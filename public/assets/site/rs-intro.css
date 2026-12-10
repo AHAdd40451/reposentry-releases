@@ -859,3 +859,6 @@ main > section.rs-stack { padding-bottom: 180px; }
 .rs-atk__stepn { justify-self: start; padding: 5px 11px; border-radius: 999px; background: rgb(255 90 74 / .14); color: #ff8a7d; font: 600 12.5px/1 var(--font-text); letter-spacing: .02em; }
 .rs-atk__typed { font: 400 clamp(18px, 1.6vw, 22px)/1.45 var(--font-text); }
 .rs-atk__typed.is-typing::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -.15em; background: #ff8a7d; animation: rs-caret 1s steps(2) infinite; }
+
+/* the threat line now says what RepoSentry tells you: its key words in the brand blue */
+.rs-threat__line .w.is-hot { color: color-mix(in oklab, var(--accent) calc(14% + 86% * var(--i, 0)), var(--bg)); }

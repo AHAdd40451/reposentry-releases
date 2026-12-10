@@ -1,6 +1,7 @@
-# Builds the RepoSentry desktop app for Windows from the private source repo,
-# signs it with SSL.com eSigner (publisher "Code Rivals Ltd"), and publishes the installers as a Release.
-# (macOS is paused until the Apple Developer account is ready.)
+# Builds the RepoSentry desktop app from the private source repo and publishes it as a Release:
+#   Windows: signed with SSL.com eSigner (publisher "Code Rivals Ltd").
+#   macOS:   one universal DMG (Apple Silicon + Intel), signed with Developer ID and notarized by Apple,
+#            so it opens without warnings. It's outside the Mac App Store (the sandbox would block the scans).
 #
 # Setup (done once), this repo → Settings → Secrets and variables → Actions:
 #   Secret   SOURCE_DEPLOY_KEY  private half of a READ-ONLY deploy key on AHAdd40451/Reposentry
@@ -12,6 +13,12 @@
 #   Tauri runs the sign script on the app .exe before it is packed into the installers,
 #   then on the setup .exe, its uninstaller and the .msi, before the update files are made.
 #   Each file uses one eSigner signing from the plan's monthly allowance.
+#
+# macOS signing (Developer ID Application: CODE RIVALS LTD) and notarization:
+#   Secret   APPLE_CERTIFICATE (base64 .p12), APPLE_CERTIFICATE_PASSWORD, APPLE_SIGNING_IDENTITY
+#   Secret   APPLE_API_ISSUER, APPLE_API_KEY (key ID), APPLE_API_KEY_P8 (the .p8 file): App Store Connect API key
+#   The Windows job runs first, then macOS, so both add their platforms to the same latest.json;
+#   the release is published only when every platform built and passed its signature check.
 #
 # Auto-update: installed apps read latest.json from the newest release.
 #   Secret   TAURI_SIGNING_PRIVATE_KEY, TAURI_SIGNING_PRIVATE_KEY_PASSWORD  (updater key; the
@@ -34,6 +41,10 @@ on:
         description: 'Allow an unsigned build (testing only)'
         type: boolean
         default: false
+      macos:
+        description: 'Build the macOS version too'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -173,8 +184,8 @@ jobs:
           includeUpdaterJson: true
           updaterJsonPreferNsis: true
           releaseBody: |
-            Download the Windows installer below: `-setup.exe` (or `.msi` for IT deployment).
-            The macOS version is coming soon.
+            **Windows:** download the `-setup.exe` installer below (or the `.msi` for IT deployment).
+            **Mac:** download the `.dmg`, open it and drag RepoSentry to Applications (Apple Silicon and Intel).
 
             Sign in with the account details from your purchase email.
           # Stays a draft (invisible to installed apps) until the signature check below passes.
@@ -209,10 +220,139 @@ jobs:
           $sig = Get-AuthenticodeSignature -FilePath (Get-ChildItem src-tauri/target/release/bundle/nsis -Filter *.exe | Select-Object -First 1).FullName
           "### Windows publisher`n``$($sig.SignerCertificate.GetNameInfo('SimpleName', $false))``" >> $env:GITHUB_STEP_SUMMARY
 
-      - name: Publish the release
+  macos:
+    needs: build
+    if: github.event.inputs.macos != 'false'
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: src/desktop
+    env:
+      VERSION: ${{ github.event.inputs.version }}
+      API_URL: ${{ vars.API_URL }}
+      DASHBOARD_URL: ${{ vars.DASHBOARD_URL || 'https://admin.reposentry.coderivals.ltd' }}
+      HAS_APPLE: ${{ secrets.APPLE_CERTIFICATE != '' && secrets.APPLE_API_KEY_P8 != '' }}
+    steps:
+      - name: Check out private source (read-only deploy key)
+        uses: actions/checkout@v4
+        with:
+          repository: AHAdd40451/Reposentry
+          ref: ${{ github.event.inputs.source_ref }}
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          path: src
+          persist-credentials: false
+
+      - name: Check settings
         shell: bash
+        run: |
+          if [ -z "$API_URL" ]; then echo "::error::Set the API_URL repository variable first"; exit 1; fi
+          if [ "$HAS_APPLE" != "true" ]; then echo "::error::Apple signing secrets are missing (APPLE_CERTIFICATE, APPLE_API_KEY_P8, ...). Add them, or run with macos off."; exit 1; fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/desktop/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src/desktop/src-tauri -> target
+
+      - name: Set version and live API URL
+        run: |
+          V="${VERSION#v}"
+          printf 'VITE_API_URL=%s\nVITE_DASHBOARD_URL=%s\n' "$API_URL" "$DASHBOARD_URL" > .env
+          node -e '
+            const fs = require("fs");
+            const p = "src-tauri/tauri.conf.json";
+            const c = JSON.parse(fs.readFileSync(p, "utf8"));
+            c.version = process.argv[1];
+            const api = process.argv[2].replace(/\/$/, "");
+            c.app.security.csp = c.app.security.csp
+              .replace(/ (http|ws):\/\/localhost:\d+/g, "")
+              .replace("connect-src ", `connect-src ${api} ${api.replace(/^http/, "ws")} `)
+              .replace("img-src ", `img-src ${api} `);
+            fs.writeFileSync(p, JSON.stringify(c, null, 2));
+            console.log("version", c.version);
+          ' "$V" "$API_URL"
+          echo "TAG=v$V" >> "$GITHUB_ENV"
+
+      - name: App Store Connect key for notarizing
+        env:
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          KEY="$RUNNER_TEMP/AuthKey.p8"
+          printf '%s\n' "$APPLE_API_KEY_P8" > "$KEY"
+          chmod 600 "$KEY"
+          echo "APPLE_API_KEY_PATH=$KEY" >> "$GITHUB_ENV"
+
+      - run: npm ci
+
+      # Signs the app with Developer ID (hardened runtime, desktop/src-tauri/Entitlements.plist),
+      # notarizes and staples it, signs the DMG and the update files, and adds the macOS entries to latest.json.
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          projectPath: src/desktop
+          args: --target universal-apple-darwin
+          tagName: ${{ env.TAG }}
+          releaseName: RepoSentry ${{ env.TAG }}
+          includeUpdaterJson: true
+          releaseDraft: true
+          prerelease: false
+
+      # The app inside is notarized; notarize the DMG too, so the download itself opens without a warning.
+      - name: Notarize the DMG
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+        run: |
+          DMG=$(ls src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg | head -1)
+          if [ -z "$DMG" ]; then echo "::error::No DMG was built"; exit 1; fi
+          xcrun notarytool submit "$DMG" --key "$APPLE_API_KEY_PATH" --key-id "$APPLE_API_KEY" --issuer "$APPLE_API_ISSUER" --wait --timeout 30m
+          xcrun stapler staple "$DMG"
+          gh release upload "$TAG" "$DMG" --clobber -R "${{ github.repository }}"
+
+      - name: Check the macOS signature and notarization
+        run: |
+          APP=src-tauri/target/universal-apple-darwin/release/bundle/macos/RepoSentry.app
+          DMG=$(ls src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg | head -1)
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          lipo -archs "$APP/Contents/MacOS/reposentry" | tee /dev/stderr | grep -q arm64
+          lipo -archs "$APP/Contents/MacOS/reposentry" | grep -q x86_64
+          codesign -d --entitlements - --xml "$APP" 2>/dev/null | grep -q device.audio-input || { echo "::error::The mic entitlement is missing"; exit 1; }
+          spctl -a -vvv -t exec "$APP" 2>&1 | tee app.txt
+          grep -q "Notarized Developer ID" app.txt || { echo "::error::The app isn't notarized"; exit 1; }
+          spctl -a -vvv -t open --context context:primary-signature "$DMG" 2>&1 | tee dmg.txt
+          grep -q "Notarized Developer ID" dmg.txt || { echo "::error::The DMG isn't notarized"; exit 1; }
+          grep -q "CODE RIVALS LTD" app.txt || { echo "::error::Not signed by Code Rivals Ltd"; exit 1; }
+          echo "### macOS: notarized, signed by CODE RIVALS LTD, universal (arm64 + x86_64)" >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: [build, macos]
+    if: always() && needs.build.result == 'success' && (needs.macos.result == 'success' || needs.macos.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ github.event.inputs.version }}
+          HAS_SIGNER: ${{ secrets.ES_USERNAME != '' && secrets.ES_PASSWORD != '' && secrets.CREDENTIAL_ID != '' && secrets.ES_TOTP_SECRET != '' }}
+          ALLOW_UNSIGNED: ${{ github.event.inputs.allow_unsigned }}
         run: |
           if [ "$HAS_SIGNER" != "true" ] && [ "$ALLOW_UNSIGNED" != "true" ]; then exit 1; fi
-          gh release edit "$TAG" -R "${{ github.repository }}" --draft=false --latest
+          V="${VERSION#v}"
+          gh release edit "v$V" -R "${{ github.repository }}" --draft=false --latest

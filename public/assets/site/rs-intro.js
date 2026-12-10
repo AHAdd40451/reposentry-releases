@@ -7,15 +7,32 @@
     new IntersectionObserver((es) => es.forEach((e) => fn(e.isIntersecting)), opts || { threshold: 0.25 }).observe(el);
   };
 
-  // ---------------------------------------------------------------- hero: the guard card's lines come in one by one
-  const guard = document.querySelector('.rs-guard');
-  if (guard) {
-    guard.querySelectorAll('.rs-guard__feed li').forEach((li, i) => { li.style.transitionDelay = (1.1 + i * 0.45).toFixed(2) + 's'; });
-    requestAnimationFrame(() => guard.classList.add('is-on'));
+  // ---------------------------------------------------------------- hero: the heist, on a loop: clone, the payload wakes, the keys start to leave, RepoSentry blocks it
+  const heist = document.querySelector('.rs-heist');
+  if (heist) {
+    const term = heist.querySelector('.rs-heist__term'), state = heist.querySelector('.rs-heist__state');
+    const set = (c, label) => { heist.className = 'rs-heist' + (c ? ' ' + c : ''); state.textContent = label; };
+    const line = (t, c) => { const li = document.createElement('li'); li.textContent = t; if (c) li.className = c; term.appendChild(li); while (term.children.length > 5) term.firstElementChild.remove(); };
+    const type = async (t) => { const li = document.createElement('li'); li.className = 'p'; term.appendChild(li); for (let i = 1; i <= t.length; i++) { li.textContent = t.slice(0, i); await wait(22); } };
+    async function loop() {
+      for (;;) {
+        term.textContent = ''; set('', 'RepoSentry · Guarding');
+        await wait(700); await type('git clone github.com/talent-hiring-labs/take-home-assessment');
+        await wait(300); line("Cloning into 'take-home-assessment'... done.", 'dim');
+        await wait(700); await type('npm install');
+        await wait(350); set('s-virus', 'Threat found'); line('postinstall: config/setup.js downloads a payload', 'virus');
+        await wait(600); set('s-virus s-leak', 'Threat found'); line('→ trying to send your keys to 45.61.x.x', 'bad');
+        await wait(1500); set('s-block', 'RepoSentry · Blocked'); line('✓ Install script blocked. Nothing ran, nothing left.', 'good');
+        await wait(3200);
+      }
+    }
+    if (reduced) { line('git clone github.com/talent-hiring-labs/take-home-assessment', 'p'); line('npm install', 'p'); line('✓ Install script blocked. Nothing ran, nothing left.', 'good'); set('s-block', 'RepoSentry · Blocked'); }
+    else wait(1200).then(loop);
   }
 
   // the claim's marks sweep in one after another, after the headline
   document.querySelectorAll('.rs-claim mark').forEach((m, i) => m.style.setProperty('--md', (1.4 + i * 0.22).toFixed(2) + 's'));
+  document.querySelectorAll('.rs-claim s').forEach((m, i) => m.style.setProperty('--sd', (2.2 + i * 0.25).toFixed(2) + 's'));
 
   // ---------------------------------------------------------------- the attack
   const stage = document.querySelector('.rs-atk__stage');

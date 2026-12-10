@@ -535,3 +535,45 @@ html:not(.rs-js) .rs-app__scene[data-for="1"], .rs-still .rs-app__scene[data-for
 .rs-vid__btn { justify-self: end; padding: .5em 1em; border-radius: .6em; background: #121212; color: #fff; font-size: .85em; font-weight: 600; }
 .rs-vid__mouse { position: absolute; left: 66%; top: 70%; width: 1.4em; height: 1.4em; background: #121212; clip-path: polygon(0 0, 100% 55%, 55% 62%, 38% 100%); animation: rs-mouse 3s ease-in-out infinite; }
 @keyframes rs-mouse { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-6em, -4em); } }
+
+/* ---------------------------------------------------------------- hero v3: the claim strikes out the apps it replaces; the heist on the right */
+.rs-claim { font-size: clamp(20px, 2vw, 32px); }
+.rs-claim s { position: relative; text-decoration: none; color: color-mix(in oklab, var(--ink) 45%, var(--bg)); white-space: nowrap; }
+.rs-claim s::after { content: ""; position: absolute; left: -.08em; right: -.08em; top: 54%; height: .09em; border-radius: .1em; background: #e5484d; transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.65, 0, .35, 1); transition-delay: var(--sd, 0s); }
+.rs-in .rs-claim s::after, .rs-safe .rs-claim s::after, html:not(.rs-js) .rs-claim s::after { transform: scaleX(1); }
+
+.rs-heist { position: relative; border-radius: 18px; background: #0e0e11; color: #e9e9ee; box-shadow: 0 30px 60px -30px rgb(18 18 18 / .6), 0 0 0 1px rgb(255 255 255 / .05) inset; overflow: hidden; transition: box-shadow .4s ease; }
+.rs-heist.s-virus { box-shadow: 0 30px 60px -30px rgb(18 18 18 / .6), 0 0 0 1.5px rgb(255 90 74 / .7) inset, 0 0 40px -10px rgb(255 90 74 / .5); }
+.rs-heist.s-block { box-shadow: 0 30px 60px -30px rgb(18 18 18 / .6), 0 0 0 1.5px rgb(52 211 153 / .7) inset, 0 0 40px -10px rgb(52 211 153 / .45); }
+.rs-heist__bar { display: flex; align-items: center; gap: 6px; padding: 11px 14px; border-bottom: 1px solid rgb(255 255 255 / .07); font: 500 12.5px/1 var(--font-text); color: #8f8f98; }
+.rs-heist__bar > i { width: 9px; height: 9px; border-radius: 50%; background: #2a2a31; }
+.rs-heist__bar > span { margin-left: 6px; }
+.rs-heist__state { margin-left: auto; padding: 5px 9px; border-radius: 99px; background: rgb(52 211 153 / .12); color: #34d399; font-weight: 600; transition: background-color .3s ease, color .3s ease; }
+.rs-heist.s-virus .rs-heist__state { background: rgb(255 90 74 / .16); color: #ff6b5c; }
+.rs-heist__term { list-style: none; margin: 0; padding: 12px 16px 6px; min-height: 128px; display: grid; align-content: start; gap: 5px; font: 500 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.rs-heist__term li { animation: rs-line .3s cubic-bezier(.16, 1, .3, 1) both; white-space: pre-wrap; word-break: break-word; }
+.rs-heist__term .p::before { content: "$ "; color: #6b6b74; }
+.rs-heist__term .dim { color: #7d7d86; }
+.rs-heist__term .bad { color: #ff6b5c; }
+.rs-heist__term .good { color: #34d399; }
+.rs-heist__term .virus { display: inline-flex; align-items: center; gap: 8px; color: #fff; background: rgb(255 90 74 / .16); border-left: 2px solid #ff5a4a; padding: 5px 9px; border-radius: 4px; }
+.rs-heist__term .virus::before { content: "☣"; color: #ff5a4a; font-size: 15px; animation: rs-blink .7s steps(2) infinite; }
+.rs-heist__sky { position: relative; height: 128px; margin: 0 12px 12px; border-radius: 12px; background: repeating-linear-gradient(90deg, transparent 0 22px, rgb(255 255 255 / .025) 22px 23px), #131317; overflow: hidden; }
+.rs-heist__srv { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); padding: 4px 9px; border-radius: 99px; background: rgb(255 90 74 / .12); color: #ff8a7d; font: 600 11px/1 ui-monospace, Menlo, monospace; opacity: .35; transition: opacity .3s ease; }
+.rs-heist.s-leak .rs-heist__srv { opacity: 1; }
+.rs-heist__loot { position: absolute; left: var(--x); bottom: 10px; padding: 5px 8px; border-radius: 7px; background: #1f1f25; box-shadow: 0 0 0 1px rgb(255 255 255 / .08) inset; font: 500 10.5px/1 ui-monospace, Menlo, monospace; color: #d6d6dc; white-space: nowrap; transition: transform 1.1s cubic-bezier(.45, 0, .2, 1), color .3s ease, background-color .3s ease, opacity .4s ease; }
+.rs-heist__loot:nth-of-type(2) { transition-delay: .12s; } .rs-heist__loot:nth-of-type(3) { transition-delay: .24s; } .rs-heist__loot:nth-of-type(4) { transition-delay: .36s; } .rs-heist__loot:nth-of-type(5) { transition-delay: .48s; }
+.rs-heist.s-leak .rs-heist__loot { transform: translateY(-52px); color: #fff; background: #3a1714; box-shadow: 0 0 0 1px rgb(255 90 74 / .55) inset, 0 0 16px -4px rgb(255 90 74 / .8); }
+.rs-heist.s-block .rs-heist__loot { transform: none; opacity: .4; transition-delay: 0s; transition-duration: .7s; }
+.rs-heist__wall { position: absolute; left: 8px; right: 8px; top: 34px; display: flex; align-items: center; justify-content: center; gap: 7px; height: 26px; border-radius: 8px; background: rgb(52 211 153 / .14); box-shadow: 0 0 0 1px rgb(52 211 153 / .6) inset, 0 0 24px -4px rgb(52 211 153 / .6); color: #34d399; font: 600 12px/1 var(--font-text); opacity: 0; transform: scaleX(.6); transition: opacity .25s ease, transform .4s cubic-bezier(.16, 1, .3, 1); }
+.rs-heist__wall svg { width: 15px; height: 15px; }
+.rs-heist.s-block .rs-heist__wall { opacity: 1; transform: none; }
+@media (max-width: 699px) { .rs-heist__loot { font-size: 9.5px; } .rs-heist__loot:nth-of-type(3) { --x: 46% !important; } }
+.rs-heist__term { height: 150px; min-height: 0; overflow: hidden; align-content: end; padding-bottom: 10px; }
+.rs-heist__sky { height: 132px; }
+.rs-heist__loot { bottom: var(--y, 10px); }
+.rs-heist__wall { top: 32px; }
+.rs-heist.s-leak .rs-heist__loot { transform: translateY(-22px); }
+.rs-hero--v2 .rs-hero__title { font-size: clamp(40px, 5.3vw, 88px); }
+@media (max-width: 699px) { .rs-heist__loot:nth-of-type(3) { --x: 6% !important; } }
+@media (max-width: 699px) { .rs-heist__bar > span { display: none; } .rs-heist__term { height: 170px; font-size: 11.5px; } }

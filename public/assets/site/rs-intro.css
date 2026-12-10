@@ -886,3 +886,12 @@ main > section.rs-hero.rs-hero--v2 { min-height: 0; padding-bottom: 72px; }
 .rs-rust__txt p:not(.rs-rust__tag) { margin: 0; font: 400 16.5px/1.55 var(--font-text); color: var(--muted); }
 .rs-rust p.rs-rust__tag { font: 600 clamp(24px, 2.1vw, 32px)/1.1 var(--font-display); letter-spacing: -0.03em; color: var(--ink); }
 .rs-rust .rs-rust__txt p:not(.rs-rust__tag) { font-size: 16.5px; }
+
+/* short windows: a pinned stage taller than the window starts at its top instead of spilling up into the section above */
+.rs-meet__stage, .rs-story__stage { align-items: safe center; }
+main > section.rs-meet { margin-top: 40px; }
+
+/* the kit sizes every section to the window; these grow with their content */
+main > section.rs-stack, main > section.rs-atk { height: auto; min-height: 0; }
+main > section.rs-stack { padding-bottom: 96px; }
+main > section.rs-meet { margin-top: 0; }

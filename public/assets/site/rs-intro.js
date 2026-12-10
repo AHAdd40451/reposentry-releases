@@ -215,6 +215,7 @@
     const each = async (id, list, fn, gap) => { for (const x of list) { if (!alive(id)) return false; fn(x); await wait(gap); } return alive(id); };
 
     const fin = $('.rs-fin'), notes = $('.rs-notes');
+    const proj = $('.rs-proj');
     const PROJ = { 'checkout-app': '#4f46e5', 'rider-app': '#16a34a', 'admin-portal': '#db2777' };
     const WORK = [
       { n: 'Noah Khan', i: 'NK', c: '#7c3aed', p: [['checkout-app', [['a41c9e2', 'order history: date and status filters', '10:42'], ['7be0d13', 'order history: paging and empty state', '12:48'], ['c21f88a', 'order history: tests for the filters', '13:20']]], ['admin-portal', [['9d3e1b0', 'shared table: sticky header', '15:05']]]],
@@ -235,6 +236,22 @@
     }
 
     const PLAY = [
+      async (id) => {                        // 01: a project is made (name, GitHub, team, client), then its overview opens
+        cls(proj, '');
+        const name = proj.querySelector('.rs-proj__name'), repos = [...proj.querySelectorAll('.rs-proj__repo')], team = [...proj.querySelectorAll('.rs-proj__team i')], lines = [...proj.querySelectorAll('.rs-proj__line')];
+        [...repos, ...team, ...lines].forEach((el) => el.classList.remove('is-on')); name.textContent = '';
+        await wait(400);
+        const text = name.dataset.type;
+        for (let i = 1; i <= text.length && alive(id); i++) { name.textContent = text.slice(0, i); await wait(55); }
+        if (!alive(id)) return; cls(proj, 's-gh'); await wait(500);
+        if (!await each(id, repos, (r) => r.classList.add('is-on'), 320)) return;
+        if (!await each(id, team, (t) => t.classList.add('is-on'), 200)) return;
+        await wait(250); if (!alive(id)) return; cls(proj, 's-gh s-client');
+        await wait(700); if (!alive(id)) return; cls(proj, 's-gh s-client s-press');
+        await wait(300); if (!alive(id)) return; cls(proj, 's-ov');
+        await wait(400);
+        await each(id, lines, (l) => l.classList.add('is-on'), 450);
+      },
       async (id) => {                        // 01: activity: everyone's count, then one person at a time with their projects and commits
         const people = [...act.querySelectorAll('.rs-act__people li')], n = act.querySelector('.rs-act__n'), detail = act.querySelector('.rs-act__detail');
         people.forEach((li) => { li.classList.remove('is-live', 'is-pick'); const em = li.querySelector('em[data-c]'); if (em) em.textContent = em.textContent.replace(/^\d+/, '0'); });
@@ -256,17 +273,30 @@
           await wait(2200);
         }
       },
-      async (id) => {                        // 02: the AI writes a ticket, then reads the pushes against it
-        cls(board, ''); typed.textContent = ''; pct.textContent = '20';
-        const text = typed.dataset.type;
-        await wait(350);
-        for (let i = 1; i <= text.length && alive(id); i++) { typed.textContent = text.slice(0, i); await wait(24); }
-        if (!alive(id)) return; cls(board, 's-img'); await wait(450);
-        if (!alive(id)) return; cls(board, 's-img s-go'); await wait(900);
-        if (!alive(id)) return; cls(board, 's-new'); await wait(700);
-        if (!alive(id)) return; cls(board, 's-new s-push'); await wait(1400);
-        if (!alive(id)) return; cls(board, 's-new s-push s-read'); countTo(pct, 20, 70, 1200);
-        await wait(1300); if (alive(id)) cls(board, 's-new s-push s-read s-flag');
+      async (id) => {                        // 03: a ticket dragged on without code is flagged; the AI reads the real pushes
+        const card = board.querySelector('[data-drag]'), cols = [...board.querySelectorAll('.rs-col')], hand = board.querySelector('.rs-cursor--board');
+        cls(board, 's-new'); pct.textContent = '20';
+        cols[0].insertBefore(card, cols[0].children[1]);
+        hand.style.transition = 'none'; hand.style.opacity = '0';
+        const at = (el) => { const s = board.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - s.left + r.width * 0.55, y: r.top - s.top + r.height * 0.35 }; };
+        async function drag(col) {
+          const first = card.getBoundingClientRect(), p0 = at(card);
+          hand.style.transition = 'none'; hand.style.transform = `translate(${p0.x}px, ${p0.y}px)`; hand.style.opacity = '1';
+          await wait(350); if (!alive(id)) return false;
+          col.insertBefore(card, col.children[1]);
+          const last = card.getBoundingClientRect(), p1 = at(card);
+          card.animate([{ transform: `translate(${first.left - last.left}px, ${first.top - last.top}px) rotate(-2.5deg)`, boxShadow: '0 1.2em 2.4em -1em rgb(18 18 18 / .45)' }, { transform: 'none' }], { duration: 850, easing: 'cubic-bezier(.65, 0, .35, 1)' });
+          hand.style.transition = 'transform .85s cubic-bezier(.65, 0, .35, 1)'; hand.style.transform = `translate(${p1.x}px, ${p1.y}px)`;
+          await wait(900); return alive(id);
+        }
+        await wait(500); if (!alive(id)) return;
+        if (!await drag(cols[1])) return;
+        cls(board, 's-new s-push'); await wait(1300); if (!alive(id)) return;
+        cls(board, 's-new s-push s-read'); countTo(pct, 20, 70, 1100);
+        await wait(1200); if (!alive(id)) return;
+        if (!await drag(cols[3])) return;
+        hand.style.opacity = '0';
+        cls(board, 's-new s-push s-read s-flag');
       },
       async (id) => {                        // 03: the client approves, then the invoice is paid
         cls(mil, ''); paid.textContent = '1,250'; rev.textContent = '5,000';
@@ -370,11 +400,13 @@
       run += 1;
       app.dataset.scene = String(i);
       scenes.forEach((sc) => sc.classList.toggle('is-on', sc.dataset.for.split(' ').includes(String(i))));
+      const TAB = ['board', 'activity', 'board', 'milestones', 'finance', 'meetings', 'videos', 'notes', 'security'];
+      app.querySelectorAll('[data-tab]').forEach((t) => t.classList.toggle('is-active', t.dataset.tab === TAB[i]));
       PLAY[i] && PLAY[i](run);
     }
     if (reduced) {
       // no motion: the board as it ends, with the checks done
-      app.dataset.scene = '1'; scenes[1].classList.add('is-on'); cls(board, 's-new s-push s-read s-flag'); pct.textContent = '70';
+      app.dataset.scene = '2'; scenes[2].classList.add('is-on'); board.querySelector('[data-tab]'); cls(board, 's-new s-push s-read s-flag'); pct.textContent = '70';
     } else {
       story.addEventListener('rs:step', (e) => go(e.detail));
       if (story.dataset.step) go(Number(story.dataset.step));   // the first step was announced before this script loaded

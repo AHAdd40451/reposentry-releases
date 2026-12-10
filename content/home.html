@@ -92,55 +92,61 @@
           <h2 id="app-h" class="rs-story__title rs-sr">How a software house runs on RepoSentry</h2>
           <ol class="rs-story__steps">
             <li class="rs-step is-on">
+              <span class="rs-step__kill is-long" aria-hidden="true">Scattered docs</span>
+              <span class="rs-step__n">01 · Projects</span>
+              <h3>One home for every project.</h3>
+              <p>Create a project, connect its GitHub repos, choose the team and invite the client. Its overview keeps the docs, the developer guide and the files, end-to-end encrypted.</p>
+            </li>
+            <li class="rs-step">
               <span class="rs-step__kill is-long" aria-hidden="true">Status calls</span>
-              <span class="rs-step__n">01 · Activity</span>
+              <span class="rs-step__n">02 · Activity</span>
               <h3>See who pushed what, every day.</h3>
               <p>Every push from every project, person by person, and the AI sums up each person’s work: what they did, how well, and what to improve. No more status calls.</p>
             </li>
             <li class="rs-step">
               <span class="rs-step__kill" aria-hidden="true">Jira</span>
-              <span class="rs-step__n">02 · Board</span>
-              <h3>The AI checks every ticket against the code.</h3>
-              <p>Developers connect GitHub once. The AI writes tickets from a few lines, reads every push, and flags a ticket that moved without code. No Jira bill.</p>
+              <span class="rs-step__n">03 · Board</span>
+              <h3>We check their GitHub. Did they push any code?</h3>
+              <p>Developers connect GitHub once. When a ticket moves on, RepoSentry reads their pushes. No code, and the ticket is flagged: they explain the work, and you’re told. No Jira bill.</p>
             </li>
             <li class="rs-step">
               <span class="rs-step__kill" aria-hidden="true">Upwork</span>
-              <span class="rs-step__n">03 · Milestones</span>
+              <span class="rs-step__n">04 · Milestones</span>
               <h3>Your client approves, then pays.</h3>
               <p>Milestones carry a price and a due date. Your client follows the work for free, approves it, and pays the invoice that comes with it. No 5% cut to Upwork.</p>
             </li>
             <li class="rs-step">
               <span class="rs-step__kill is-long" aria-hidden="true">Spreadsheets</span>
-              <span class="rs-step__n">04 · Finance</span>
+              <span class="rs-step__n">05 · Finance</span>
               <h3>Know what came in, and what’s still owed.</h3>
               <p>Revenue received, invoices sent, what’s waiting and what’s overdue, by month and by client, the moment a client pays. For owners only.</p>
             </li>
             <li class="rs-step">
               <span class="rs-step__kill is-long" aria-hidden="true">Google Meet</span>
-              <span class="rs-step__n">05 · Meetings</span>
+              <span class="rs-step__n">06 · Meetings</span>
               <h3>Talk it through. The AI makes the tickets.</h3>
               <p>Meet your team or your client in the app. The AI writes a ticket for every action item and gives it to whoever took it on. Approve them, and they’re on the board, assigned. No Google Meet.</p>
             </li>
             <li class="rs-step">
               <span class="rs-step__kill" aria-hidden="true">Loom</span>
-              <span class="rs-step__n">06 · Videos</span>
+              <span class="rs-step__n">07 · Videos</span>
               <h3>Record your screen. Share a link.</h3>
               <p>Record your screen and your face, walk through the code, and send the link. Viewers comment at the exact second, and the AI writes the notes. No Loom.</p>
             </li>
             <li class="rs-step">
               <span class="rs-step__kill is-long" aria-hidden="true">Plain-text notes</span>
-              <span class="rs-step__n">07 · Notes</span>
+              <span class="rs-step__n">08 · Notes</span>
               <h3>Notes only your team can read.</h3>
               <p>Keep notes in folders and lock them with a password. They’re end-to-end encrypted, so not even RepoSentry can read them.</p>
             </li>
             <li class="rs-step">
               <span class="rs-step__kill" aria-hidden="true">Malware</span>
-              <span class="rs-step__n">08 · Security</span>
+              <span class="rs-step__n">09 · Security</span>
               <h3>Every program and every repo, checked.</h3>
               <p>RepoSentry watches the programs running on each computer and scans every repo the team clones. An infected repo is caught before npm install, an editor or a script can start it.</p>
             </li>
           </ol>
-          <div class="rs-story__bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="rs-story__bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="rs-story__frame" role="img" aria-label="The RepoSentry app: the team’s pushes and the AI summary of each person’s work, tickets checked against the code on GitHub, a client approving a milestone and paying its invoice, a call with AI notes turned into tickets, a recorded video with comments, and every cloned repo checked">
           <div class="rs-app" data-scene="0">
@@ -149,10 +155,38 @@
               <span class="rs-app__pill">⚙ Settings</span>
               <span class="rs-app__right"><span class="rs-app__pill">Invite</span><span class="rs-app__bell"><i>26</i></span><span class="rs-app__me"><i>JW</i><span><b>James</b><em>Owner</em></span></span></span>
             </div>
-            <nav class="rs-app__tabs"><span data-tab="0">Activity</span><span>People · 5</span><span data-tab="3">Finance</span><span data-tab="1">Board</span><span data-tab="2">Milestones</span><span>Chat</span><span data-tab="4">Meetings</span><span data-tab="5">Videos</span><span data-tab="6">Notes</span><span data-tab="7">Security<b>1</b></span></nav>
+            <nav class="rs-app__tabs"><span data-tab="activity">Activity</span><span>People · 5</span><span data-tab="finance">Finance</span><span data-tab="board">Board</span><span data-tab="milestones">Milestones</span><span>Chat</span><span data-tab="meetings">Meetings</span><span data-tab="videos">Videos</span><span data-tab="notes">Notes</span><span data-tab="security">Security<b>1</b></span></nav>
 
-            <!-- activity: step 1 -->
-            <div class="rs-app__scene rs-act" data-for="0">
+            <!-- projects: step 1 -->
+            <div class="rs-app__scene rs-proj" data-for="0">
+              <div class="rs-proj__new">
+                <p class="rs-proj__h">New project</p>
+                <label><span>Name</span><b class="rs-proj__name" data-type="Checkout app"></b></label>
+                <label><span>GitHub repos</span><em class="rs-proj__gh">Connect GitHub</em><i class="rs-proj__repo">acme/checkout-app</i><i class="rs-proj__repo">acme/checkout-api</i></label>
+                <label><span>Team</span><span class="rs-proj__team"><i style="--c:#2563eb">JW<s>Lead</s></i><i style="--c:#7c3aed">NK</i><i style="--c:#d97706">MS</i><i style="--c:#0ea5e9">EB</i><i style="--c:#db2777">SA</i></span></label>
+                <label><span>Client</span><em class="rs-proj__client"><i style="--c:#0f766e">NF</i>Northbay Foods · invite sent</em></label>
+                <span class="rs-proj__go">Create project</span>
+              </div>
+              <div class="rs-proj__ov">
+                <div class="rs-proj__bar"><span class="rs-board__proj"><i></i>Checkout app</span><span class="rs-proj__seg"><i>Board</i><i class="on">Overview</i><i>Vault</i></span><span class="rs-proj__lock">🔒 End-to-end encrypted</span></div>
+                <div class="rs-proj__grid">
+                  <div class="rs-proj__doc">
+                    <p class="rs-proj__pages"><i class="on">Overview</i><i>Developer guide</i><i>Client brief</i></p>
+                    <h4>What it is</h4><p class="rs-proj__line">Northbay’s online shop: cart, checkout and order history, on web and phone.</p>
+                    <h4>How to run it</h4><code class="rs-proj__line">npm install &amp;&amp; npm run dev</code>
+                    <h4>Who to ask</h4><p class="rs-proj__line">James for access, Noah for payments, Lena at Northbay for decisions.</p>
+                  </div>
+                  <div class="rs-proj__side">
+                    <p>Files</p><span>📄 Project brief.pdf</span><span>🎨 Northbay logo.svg</span><span>📱 App Store listing.md</span>
+                    <p>Repos</p><span>● acme/checkout-app</span><span>● acme/checkout-api</span>
+                    <p>Client</p><span>Northbay Foods · follows for free</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- activity: step 2 -->
+            <div class="rs-app__scene rs-act" data-for="1">
               <div class="rs-act__head">
                 <div><b><span class="rs-act__n">0</span> of 5 people pushed work today</b><span class="rs-act__ok">✓ Everything pushed was safe.</span></div>
                 <span class="rs-act__chips"><i class="on">Today</i><i>Yesterday</i><i>Last 7 days</i><i>All</i></span>
@@ -170,10 +204,11 @@
             </div>
 
             <!-- the board: step 2 -->
-            <div class="rs-app__scene rs-board" data-for="1">
-              <div class="rs-board__head"><span class="rs-board__proj"><i></i>Checkout app</span><span class="rs-board__meta">5 to do · 2 in progress · 1 in review · 3 done</span><span class="rs-board__gh"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub connected · <span class="rs-board__ghn">5</span> of 5</span><span class="rs-board__ai"><svg viewBox="0 0 16 16"><path d="M8 1.5l1.3 3.9 3.9 1.3-3.9 1.3L8 11.9 6.7 8 2.8 6.7l3.9-1.3z"/></svg>AI checks on</span></div>
+            <div class="rs-app__scene rs-board" data-for="2">
+              <div class="rs-board__head"><span class="rs-board__proj"><i></i>Checkout app</span><span class="rs-board__meta">5 to do · 2 in progress · 2 done</span><span class="rs-board__gh"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub connected · <span class="rs-board__ghn">5</span> of 5</span><span class="rs-board__ai"><svg viewBox="0 0 16 16"><path d="M8 1.5l1.3 3.9 3.9 1.3-3.9 1.3L8 11.9 6.7 8 2.8 6.7l3.9-1.3z"/></svg>AI checks on</span></div>
               <div class="rs-board__cols">
                 <div class="rs-col"><p>To do</p>
+                  <div class="rs-tk rs-tk--flag" data-drag><b>Guest checkout</b><span class="rs-tk__warn">⚠ No code was pushed for this ticket. Sam has to explain the work.</span><span class="rs-tk__foot"><span>#8</span><span class="rs-tk__who">Sam<i style="--c:#db2777">SA</i></span></span></div>
                   <div class="rs-ai-box"><span class="rs-ai-box__t" data-type="Checkout crashes when someone uploads a big photo"></span><span class="rs-ai-box__img"></span><span class="rs-ai-box__go"><svg viewBox="0 0 16 16"><path d="M8 1.5l1.3 3.9 3.9 1.3-3.9 1.3L8 11.9 6.7 8 2.8 6.7l3.9-1.3z"/></svg><b>Writing the ticket…</b></span></div>
                   <div class="rs-tk rs-tk--new"><span class="rs-tk__tag rs-tk__tag--urgent">Urgent</span><b>Fix crash when uploading large files</b><ul><li>Upload photos in chunks of 5 MB</li><li>Show progress while it uploads</li><li>Test with a 40 MB photo</li></ul><span class="rs-tk__foot"><span>#14</span><span class="rs-tk__ai">by AI</span><span class="rs-tk__who">Ethan<i>EB</i></span></span></div>
                   <div class="rs-tk"><b>Apple Pay on the payment page</b><span class="rs-tk__foot"><span>#12</span><span class="rs-tk__who">Mia<i style="--c:#d97706">MS</i></span></span></div>
@@ -183,7 +218,6 @@
                   <div class="rs-tk"><b>Coupon codes at checkout</b><span class="rs-tk__foot"><span>#11</span><span class="rs-tk__who">Ethan<i>EB</i></span></span></div>
                 </div>
                 <div class="rs-col"><p>Review</p>
-                  <div class="rs-tk rs-tk--flag"><b>Guest checkout</b><span class="rs-tk__warn">Moved to review, but no code was pushed</span><span class="rs-tk__foot"><span>#8</span><span class="rs-tk__who">Sam<i style="--c:#db2777">SA</i></span></span></div>
                 </div>
                 <div class="rs-col"><p>Done</p>
                   <div class="rs-tk rs-tk--done"><b>Cart saves between visits</b><span class="rs-tk__foot"><span>#6</span><span class="rs-tk__ok">100%</span></span></div>
@@ -194,12 +228,14 @@
                 <span><code>a41c9e2</code>Noah · order history: date and status filters</span>
                 <span><code>7be0d13</code>Noah · order history: paging and empty state</span>
                 <span><code>e93f5a0</code>Ethan · coupons: validate codes on the server</span>
-                <em>The AI read them: #9 is now 70% done. #8 has no code yet.</em>
+                <em>The AI read them: #9 is now 70% done. Sam pushed nothing for #8.</em>
               </div>
+              <span class="rs-cursor rs-cursor--board" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#121212" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><em>Sam</em></span>
+              <span class="rs-board__toast">🔔 Owner notified · #8 moved to Done without matching code</span>
             </div>
 
             <!-- milestones: step 3 -->
-            <div class="rs-app__scene rs-mil" data-for="2">
+            <div class="rs-app__scene rs-mil" data-for="3">
               <div class="rs-mil__sum">
                 <div><span>Project price</span><b>$6,450</b></div>
                 <div><span>Paid</span><b class="rs-mil__paid">$<span>1,250</span></b></div>
@@ -219,7 +255,7 @@
             </div>
 
             <!-- finance: step 4 -->
-            <div class="rs-app__scene rs-fin" data-for="3">
+            <div class="rs-app__scene rs-fin" data-for="4">
               <div class="rs-fin__stats">
                 <div><span>Revenue received</span><b>$<i data-to="18450">0</i></b><em>9 paid invoices</em></div>
                 <div><span>Invoiced</span><b>$<i data-to="24700">0</i></b><em>sent this quarter</em></div>
@@ -238,7 +274,7 @@
             </div>
 
             <!-- meetings: step 5 -->
-            <div class="rs-app__scene rs-call" data-for="4">
+            <div class="rs-app__scene rs-call" data-for="5">
               <div class="rs-call__stage">
                 <div class="rs-call__bar"><b>Weekly review · Northbay Foods</b><span class="rs-call__rec"><i></i>AI notes on</span><span class="rs-call__t">12:04</span></div>
                 <div class="rs-call__tiles">
@@ -261,7 +297,7 @@
             </div>
 
             <!-- videos: step 6 -->
-            <div class="rs-app__scene rs-vid" data-for="5">
+            <div class="rs-app__scene rs-vid" data-for="6">
               <div class="rs-vid__player">
                 <div class="rs-vid__code"><div class="rs-vid__tabs"><i>upload.ts</i><i>retry.ts</i></div>
                   <pre><span><b>1</b>export async function upload(file: File) {</span><span><b>2</b>  const parts = split(file, 5 * MB);</span><span><b>3</b>  for (const part of parts) {</span><span><b>4</b>    await send(part, { retry: 3 });</span><span><b>5</b>    progress(part.index / parts.length);</span><span><b>6</b>  }</span><span><b>7</b>  return finish(file.name);</span><span><b>8</b>}</span></pre>
@@ -281,7 +317,7 @@
             </div>
 
             <!-- notes: step 7 -->
-            <div class="rs-app__scene rs-notes" data-for="6">
+            <div class="rs-app__scene rs-notes" data-for="7">
               <div class="rs-notes__side"><p>Folders</p><span class="on">📁 Clients</span><span>📁 Team</span><span>🔒 Passwords</span><span>📁 Ideas</span></div>
               <div class="rs-notes__doc">
                 <div class="rs-notes__bar"><b>Northbay launch</b><span class="rs-notes__lock">🔒 Lock</span></div>
@@ -291,7 +327,7 @@
             </div>
 
             <!-- security: step 8 -->
-            <div class="rs-app__scene rs-sec" data-for="7">
+            <div class="rs-app__scene rs-sec" data-for="8">
               <div class="rs-sec__grid">
                 <div class="rs-sw"><span>Check every repo when it’s cloned</span><i></i></div>
                 <div class="rs-sw"><span>Block install scripts (npm, pnpm, Yarn)</span><i></i></div>

@@ -895,3 +895,12 @@ main > section.rs-meet { margin-top: 40px; }
 main > section.rs-stack, main > section.rs-atk { height: auto; min-height: 0; }
 main > section.rs-stack { padding-bottom: 96px; }
 main > section.rs-meet { margin-top: 0; }
+
+/* the one-app card: who the price covers, and the two downloads */
+.rs-one__per { margin: 0; font: 400 16px/1.45 var(--font-text); color: #d4d4da; max-width: 30ch; }
+.rs-dl--dark { margin-top: 10px; grid-template-columns: 1fr 1fr; }
+.rs-dl--dark .rs-dl__btn { min-width: 0; }
+.rs-dl--dark .rs-dl__btn:last-child { background: #fff; color: #121212; }
+.rs-dl--dark .rs-dl__btn:last-child:hover { background: #f1f1f3; }
+.rs-one__trial { margin: 0; font: 400 13px/1.4 var(--font-text); color: #a3a3ab; }
+@media (max-width: 499px) { .rs-dl--dark { grid-template-columns: 1fr; } }

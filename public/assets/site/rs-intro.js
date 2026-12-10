@@ -402,6 +402,7 @@
       $('bill-team').textContent = `${n} people`;
       $('bill-new').textContent = String(ours(n));
       $('bill-old2').textContent = money(total(n));
+      $('bill-per').textContent = n <= 5 ? 'for 5 people. Each extra person is just $3 a month.' : `for ${n} people: $10 for the first 5, then $3 for each of the other ${n - 5}.`;
       stack.querySelectorAll('[data-team]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.team) === n)));
     }
     stack.querySelectorAll('[data-team]').forEach((b) => b.addEventListener('click', () => {

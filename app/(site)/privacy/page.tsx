@@ -41,6 +41,12 @@ export default function PrivacyPage() {
                 <li><strong>Running programs:</strong> programs are checked on your computer. A program’s name, location and command line, with passwords and tokens removed, are sent to us only when someone asks the AI about it or the company requires these checks.</li>
                 <li>Alerts, such as a blocked push, a malicious repo or a program that looks dangerous, which are shown to you and, on company plans, to the company’s owners.</li>
               </ul>
+              <h3>The phone app (iPhone and Android)</h3>
+              <ul>
+                <li>The phone’s name, its system (iOS or Android), a device identifier made by the app, and when it was last used, so your company can see which devices are signed in.</li>
+                <li>The camera and microphone are used only during calls and meetings you join, and the camera or photo library only when you choose a photo to send. The app asks your permission first, and you can turn it off in your phone’s settings.</li>
+                <li>The app does not read your contacts or location, uses no advertising identifier, and does not track you across other apps or websites.</li>
+              </ul>
               <h3>Team workspace</h3>
               <ul>
                 <li><strong>Chat and notes are end-to-end encrypted.</strong> We store them but cannot read them: see <a href="#e2e">What we can and can’t see</a>.</li>
@@ -164,6 +170,7 @@ export default function PrivacyPage() {
           body: (
             <ul>
               <li><strong>Account and workspace data:</strong> while the account is active. When an account or company is closed we delete it within 30 days, unless you ask us to export it first.</li>
+              <li><strong>Deleting your account yourself:</strong> in the phone app, go to Settings, then Delete my account. Your name, email, password, photo, profile, encryption keys, devices, notes, notifications and GitHub connection are erased straight away and the account can no longer sign in. Messages, tickets and comments you wrote stay in your company’s workspace, shown as “Deleted user”, because they are part of your team’s shared work. A company’s owner first makes someone else owner, or asks us to close the company.</li>
               <li><strong>Encryption keys:</strong> the locked copy of your key and your chats’ locked keys are deleted with your account. If you start fresh without your recovery key, the old copies are replaced.</li>
               <li><strong>Deleted notes:</strong> kept in Recently Deleted for 30 days so they can be restored, then removed.</li>
               <li><strong>Backups:</strong> rolling backups are kept for 14 days.</li>
@@ -188,6 +195,7 @@ export default function PrivacyPage() {
           id: 'rights', title: 'Your rights',
           body: (
             <>
+              <p>You can delete your account at any time from Settings in the phone app (see <a href="#keep">How long we keep it</a>).</p>
               <p>Under UK data protection law you can ask to access, correct, delete or export your personal data, to restrict or object to how we use it, and to withdraw consent where we rely on it. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>; we reply within one month.</p>
               <p>If your data is part of a company’s workspace, we will pass your request to that company, as it decides about that data.</p>
               <p>You can also complain to the Information Commissioner’s Office at <a href="https://ico.org.uk">ico.org.uk</a>. We would appreciate the chance to help first.</p>

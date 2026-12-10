@@ -273,20 +273,23 @@
         await wait(1900); if (!alive(id)) return;
         cls(fin, 's-in s-paid'); countTo(nums[0], 13450, 18450, 900); countTo(nums[2], 11250, 6250, 900);
       },
-      async (id) => {                        // 05: a call with AI notes, turned into tickets
+      async (id) => {                        // 05: the call goes on, each action item becomes a suggested ticket with its owner, approved, assigned
         cls(call, '');
-        const tiles = [...call.querySelectorAll('.rs-call__tile')], blocks = [...call.querySelectorAll('.rs-call__blk')], t = call.querySelector('.rs-call__t');
-        blocks.forEach((b) => b.classList.remove('is-on'));
+        const tiles = [...call.querySelectorAll('.rs-call__tile')], sugs = [...call.querySelectorAll('.rs-sug')], t = call.querySelector('.rs-call__t'), n = call.querySelector('.rs-call__n');
+        sugs.forEach((x) => x.classList.remove('is-on', 'is-done')); n.textContent = '0 suggested';
         let sec_ = 724; const clock = setInterval(() => { if (!alive(id)) return clearInterval(clock); sec_ += 1; t.textContent = `${Math.floor(sec_ / 60)}:${String(sec_ % 60).padStart(2, '0')}`; }, 1000);
-        const talk = [0, 1, 0, 2];
-        for (let k = 0; k < talk.length && alive(id); k++) {
+        const talk = [2, 3, 1];                  // Noah, Mia, James each take something on
+        for (let k = 0; k < sugs.length && alive(id); k++) {
           tiles.forEach((x, i) => x.classList.toggle('is-talk', i === talk[k]));
-          if (blocks[k - 1]) blocks[k - 1].classList.add('is-on');
-          await wait(700);
+          await wait(650); if (!alive(id)) return;
+          sugs[k].classList.add('is-on'); n.textContent = `${k + 1} suggested`;
+          await wait(350);
         }
-        if (!alive(id)) return; tiles.forEach((x) => x.classList.remove('is-talk')); blocks.forEach((b) => b.classList.add('is-on'));
-        cls(call, 's-make'); await wait(900); if (!alive(id)) return;
+        if (!alive(id)) return; tiles.forEach((x) => x.classList.remove('is-talk'));
+        cls(call, 's-make'); await wait(800); if (!alive(id)) return;
         cls(call, 's-make s-press'); await wait(250); if (!alive(id)) return;
+        cls(call, 's-make');
+        if (!await each(id, sugs, (x) => x.classList.add('is-done'), 260)) return;
         cls(call, 's-done');
       },
       async (id) => {                        // 06: recording: the face talks over the code, the clock runs, then the link and the comments

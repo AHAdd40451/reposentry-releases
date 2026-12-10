@@ -862,3 +862,13 @@ main > section.rs-stack { padding-bottom: 180px; }
 
 /* the threat line now says what RepoSentry tells you: its key words in the brand blue */
 .rs-threat__line .w.is-hot { color: color-mix(in oklab, var(--accent) calc(14% + 86% * var(--i, 0)), var(--bg)); }
+
+/* (built on Rust): a rust-coloured brush stroke behind it, painted in after the headline */
+.rs-brush { position: relative; vertical-align: .55em; margin-left: .12em; font-size: .3em; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; }
+.rs-brush > span { position: relative; z-index: 1; display: inline-block; padding: .38em .7em .42em; color: #fff; font-weight: 600; transform: rotate(-3deg); }
+.rs-brush::before { content: ""; position: absolute; z-index: 0; left: -.35em; right: -.45em; top: -.18em; bottom: -.22em; transform: rotate(-3deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath fill='%23c2410c' d='M8 34c18-14 61-20 104-21 52-2 104 1 156-1 41-1 79-6 118 2 9 2 14 10 9 18-6 9-2 15 1 24 3 11-6 19-19 21-35 6-73 2-110 4-58 2-116 6-174 4-31-1-66 2-86-10-11-7-9-15-4-22 4-6-2-12 5-19z'/%3E%3Cpath fill='%23ea580c' opacity='.55' d='M30 40c40-9 99-11 150-10 60 1 120-2 180 3 6 1 6 6 0 7-62 4-124 2-186 3-48 1-97 5-143 2-6-1-7-4-1-5z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0); transition: clip-path .7s cubic-bezier(.65, 0, .35, 1) 1.6s; }
+.rs-in .rs-brush::before, .rs-safe .rs-brush::before, html:not(.rs-js) .rs-brush::before { clip-path: inset(0 0 0 0); }
+@media (max-width: 899px) { .rs-brush { font-size: .36em; } }
+@media (prefers-reduced-motion: reduce) { .rs-brush::before { transition: none; clip-path: none; } }

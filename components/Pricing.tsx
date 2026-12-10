@@ -59,7 +59,7 @@ export function Pricing() {
                 </p>
               </div>
 
-              <a href={START_URL} className="btn-primary mt-8 w-full sm:w-auto">Start your {PLAN.trialDays}-day free trial <ArrowRight className="h-4 w-4" /></a>
+              <a href={START_URL} className="btn-primary mt-8 w-full sm:w-auto">Download RepoSentry <ArrowRight className="h-4 w-4" /></a>
               <p className="mt-3 text-xs text-slate-500">Card needed to start. Nothing is charged for {PLAN.trialDays} days. Cancel any time before and you pay nothing.</p>
             </div>
           </div>

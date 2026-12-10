@@ -151,7 +151,7 @@ export function FreeScan() {
                 ))}
               </ul>
             </div>
-            <a href={START_URL} className="btn-primary">Start free for 7 days <ArrowRight className="h-4 w-4" /></a>
+            <a href={START_URL} className="btn-primary">Download RepoSentry <ArrowRight className="h-4 w-4" /></a>
           </div>
         </div>
       )}

@@ -2,14 +2,13 @@ import type { Metadata } from 'next';
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
 import { DownloadPanel } from '@/components/Download';
-import { PLAN } from '@/lib/config';
 
 export const metadata: Metadata = { title: 'Download RepoSentry' };
 
 const STEPS = [
-  ['Download', 'Get the Windows installer below. The Mac app is coming soon.'],
-  ['Install', 'Run the installer. It sets up protection for your user account.'],
-  ['Start your trial', `Open the app and choose “Start a ${PLAN.trialDays}-day free trial”: your company, how many people, and your card. Joining a team? Sign in with the details your company sent you.`],
+  ['Download', 'Pick your computer below. The newest version downloads straight away.'],
+  ['Install', 'Windows: run the installer. Mac: open the DMG and drag RepoSentry to Applications.'],
+  ['Open and sign in', 'Create your company in the app, or sign in with the details your company sent you. Clients sign in free.'],
 ];
 
 export default function DownloadPage() {
@@ -22,7 +21,7 @@ export default function DownloadPage() {
         <div className="container-x relative">
           <div className="mx-auto max-w-2xl text-center">
             <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">Download RepoSentry</h1>
-            <p className="mt-4 text-lg text-slate-400">Free to download. Start your {PLAN.trialDays}-day free trial right in the app, or sign in to join your team.</p>
+            <p className="mt-4 text-lg text-slate-400">One app for your whole software house, with every repo checked before it runs. For Windows and Mac.</p>
           </div>
           <div className="mx-auto mt-14 max-w-4xl"><DownloadPanel /></div>
 
@@ -37,9 +36,9 @@ export default function DownloadPage() {
           </ol>
 
           <div className="glass mx-auto mt-6 max-w-4xl p-6 text-sm leading-relaxed text-slate-400">
-            <p className="font-medium text-white">Seeing a security warning?</p>
+            <p className="font-medium text-white">Opens without warnings</p>
             <p className="mt-1.5">
-              If Windows SmartScreen warns about a new download, click “More info” then “Run anyway”.
+              The Windows installer is signed by Code Rivals Ltd, and the Mac app is signed and notarized by Apple. If Windows SmartScreen still asks about a new download, click “More info” then “Run anyway”.
             </p>
           </div>
         </div>

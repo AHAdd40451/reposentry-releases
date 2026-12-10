@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { START_URL } from '@/lib/config';
+import { PrimaryDownload } from '@/components/Download';
 
 const LINKS = [
   { href: '/#product', label: 'Product' },
@@ -38,7 +38,7 @@ export function Nav() {
           {LINKS.map((l) => <a key={l.href} href={l.href} className="text-sm text-slate-400 transition hover:text-white">{l.label}</a>)}
         </nav>
         <div className="flex items-center gap-2">
-          <a href={START_URL} className="btn-primary hidden px-4 py-2 sm:inline-flex">Download</a>
+          <PrimaryDownload className="btn-primary hidden px-4 py-2 sm:inline-flex" />
           <button className="rounded-lg p-2 text-white md:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

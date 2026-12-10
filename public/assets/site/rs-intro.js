@@ -7,6 +7,15 @@
     new IntersectionObserver((es) => es.forEach((e) => fn(e.isIntersecting)), opts || { threshold: 0.25 }).observe(el);
   };
 
+  // ---------------------------------------------------------------- Download buttons: straight to this computer's newest installer
+  (function () {
+    const ua = navigator.userAgent || '';
+    const mobile = /iPhone|iPad|Android/i.test(ua);
+    const file = mobile ? null : /Mac/i.test(ua) ? 'dmg' : /Win/i.test(ua) ? 'exe' : null;
+    if (!file) return;
+    document.querySelectorAll('a[data-dl]').forEach((a) => { a.href = `https://api.reposentry.coderivals.ltd/downloads/${file}`; });
+  })();
+
   // ---------------------------------------------------------------- hero: the heist, on a loop: clone, the payload wakes, the keys start to leave, RepoSentry blocks it
   const heist = document.querySelector('.rs-heist');
   if (heist) {

@@ -362,36 +362,44 @@
   <section class="rs-stack" id="stack" aria-labelledby="stack-h">
     <div class="wrap">
       <div class="rs-stack__head">
-        <h2 id="stack-h" class="rs-stack__title">Cancel the stack. <span>Keep one app.</span></h2>
-        <p class="rs-stack__sub">Most software houses pay for a board, a chat, a call tool and a video tool, per person, every month, then give Upwork a cut of every client payment. RepoSentry is all of it, end-to-end encrypted, for $10.</p>
+        <h2 id="stack-h" class="rs-stack__title">Five apps, five bills, zero security. <span>Or one app.</span></h2>
+        <p class="rs-stack__sub">This is what a software house pays for its tools every month. None of them checks the code your team clones. RepoSentry does all of their jobs, and guards every computer too.</p>
+        <div class="rs-stack__team" role="group" aria-label="Team size">
+          <span>Your team</span>
+          <button type="button" data-team="5" aria-pressed="true">5 people</button>
+          <button type="button" data-team="10" aria-pressed="false">10 people</button>
+          <button type="button" data-team="20" aria-pressed="false">20 people</button>
+        </div>
       </div>
-      <div class="rs-stack__grid">
-        <div class="rs-stack__list">
-          <div class="rs-stack__team" role="group" aria-label="Team size">
-            <span>Your team</span>
-            <button type="button" data-team="5" aria-pressed="true">5 people</button>
-            <button type="button" data-team="10" aria-pressed="false">10</button>
-            <button type="button" data-team="20" aria-pressed="false">20</button>
-          </div>
-          <ul class="rs-tools">
-            <li data-price="9.70"><span class="rs-tools__name">Jira</span><span class="rs-tools__for">Tickets and the board</span><span class="rs-tools__now">Board with AI checks</span><s class="rs-tools__cost"></s></li>
-            <li data-price="8.75"><span class="rs-tools__name">Slack</span><span class="rs-tools__for">Team chat</span><span class="rs-tools__now">Encrypted chat</span><s class="rs-tools__cost"></s></li>
-            <li data-price="8.40"><span class="rs-tools__name">Google Meet</span><span class="rs-tools__for">Calls and calendar</span><span class="rs-tools__now">Calls and meetings with AI notes</span><s class="rs-tools__cost"></s></li>
-            <li data-price="18.00"><span class="rs-tools__name">Loom</span><span class="rs-tools__for">Video messages</span><span class="rs-tools__now">Screen and camera recordings</span><s class="rs-tools__cost"></s></li>
-            <li class="rs-tools__fee"><span class="rs-tools__name">Upwork</span><span class="rs-tools__for">Client milestones</span><span class="rs-tools__now">Free client portal with milestones</span><s>5% of every payment</s></li>
+
+      <ul class="rs-kill">
+        <li data-price="9.70"><span class="rs-kill__stamp">Cancelled</span><b>Jira</b><em>Tickets and the board</em><strong class="rs-kill__cost"></strong><span class="rs-kill__now">In RepoSentry: a board where the AI checks every ticket</span></li>
+        <li data-price="8.75"><span class="rs-kill__stamp">Cancelled</span><b>Slack</b><em>Team chat</em><strong class="rs-kill__cost"></strong><span class="rs-kill__now">In RepoSentry: chat, end-to-end encrypted</span></li>
+        <li data-price="8.40"><span class="rs-kill__stamp">Cancelled</span><b>Google Meet</b><em>Calls and calendar</em><strong class="rs-kill__cost"></strong><span class="rs-kill__now">In RepoSentry: calls whose AI notes become tickets</span></li>
+        <li data-price="18.00"><span class="rs-kill__stamp">Cancelled</span><b>Loom</b><em>Video messages</em><strong class="rs-kill__cost"></strong><span class="rs-kill__now">In RepoSentry: screen and camera recordings</span></li>
+        <li class="rs-kill__fee"><span class="rs-kill__stamp">Cancelled</span><b>Upwork</b><em>Client milestones</em><strong>5% of every payment</strong><span class="rs-kill__now">In RepoSentry: a free client portal, no cut</span></li>
+      </ul>
+
+      <div class="rs-sum" aria-live="polite"><span>Together, every month, for <b id="bill-team">5 people</b>:</span><s>$<span id="bill-old">224.25</span></s><span>plus 5% of what clients pay you</span></div>
+
+      <div class="rs-one">
+        <div class="rs-one__l">
+          <p class="rs-one__brand"><img src="/brand/reposentry-icon.svg" alt="" width="34" height="34">RepoSentry</p>
+          <h3>Everything above, plus the security none of them have.</h3>
+          <ul class="rs-one__sec">
+            <li><i>🛡</i>Every repo checked on every computer, before it runs</li>
+            <li><i>⛔</i>Hidden install scripts blocked in npm, pnpm and Yarn</li>
+            <li><i>🔑</i>Secrets kept out of git</li>
+            <li><i>↺</i>Force-pushes on GitHub undone</li>
+            <li><i>🔒</i>Chat and notes end-to-end encrypted</li>
+            <li><i>👥</i>Clients free, never a seat</li>
           </ul>
         </div>
-        <div class="rs-bill" aria-live="polite">
-          <p class="rs-bill__lbl">Every month, for <b id="bill-team">5 people</b></p>
-          <p class="rs-bill__old"><s>$<span id="bill-old">224.25</span></s><span>plus 5% of client payments</span></p>
-          <p class="rs-bill__new"><span class="rs-bill__cur">$</span><span id="bill-new">10</span><span class="rs-bill__per">with RepoSentry</span></p>
-          <ul class="rs-bill__inc">
-            <li>Malware check on every repo, on every computer</li>
-            <li>End-to-end encrypted chat and notes</li>
-            <li>Clients are free and never take a seat</li>
-          </ul>
+        <div class="rs-one__r">
+          <p class="rs-one__was">Instead of <s>$<span id="bill-old2">224.25</span></s></p>
+          <p class="rs-one__price"><span>$</span><b id="bill-new">10</b><em>a month</em></p>
+          <p class="rs-one__save">You keep <b id="bill-save">$214.25</b> every month.</p>
           <a class="btn btn--primary" href="/download">Start free trial</a>
-          <p class="rs-bill__save">You keep <b id="bill-save">$214.25</b> a month.</p>
         </div>
       </div>
       <p class="rs-stack__note">List prices per person per month on monthly billing, December 2026: Jira Standard, Slack Pro, Google Workspace Business Starter (Meet and Calendar) and Loom Business. Upwork’s client marketplace fee on the Basic plan. Prices change; check each company’s page.</p>

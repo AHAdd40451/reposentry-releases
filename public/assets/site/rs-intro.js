@@ -344,34 +344,46 @@
     }
   }
 
-  // ---------------------------------------------------------------- the stack: what the tools cost for your team, struck out
+  // ---------------------------------------------------------------- the stack: each app struck out, the total, then the one app
   const stack = document.querySelector('.rs-stack');
   if (stack) {
-    const rows = [...stack.querySelectorAll('.rs-tools li[data-price]')];
-    const fee = stack.querySelector('.rs-tools__fee s');
+    const cards = [...stack.querySelectorAll('.rs-kill li')];
+    const priced = cards.filter((li) => li.dataset.price);
     const $ = (id) => document.getElementById(id);
     const money = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const ours = (n) => 10 + Math.max(0, n - 5) * 3;
-    let shownOld = 0;
+    let team = 5, played = false;
     function count(el, from, to) {
       if (reduced) { el.textContent = money(to); return; }
-      const t0 = performance.now(), d = 700;
-      const step = (t) => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = money(Math.round((from + (to - from) * e) * 100) / 100); if (k < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
+      const t0 = performance.now(), d = 600;
+      const f = (t) => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = money(Math.round((from + (to - from) * e) * 100) / 100); if (k < 1) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
     }
-    function set(n) {
-      let total = 0;
-      rows.forEach((li) => { const p = parseFloat(li.dataset.price); total += p * n; li.querySelector('.rs-tools__cost').textContent = `$${money(Math.round(p * n * 100) / 100)}/mo`; });
-      total = Math.round(total * 100) / 100;
+    const total = (n) => Math.round(priced.reduce((t, li) => t + parseFloat(li.dataset.price) * n, 0) * 100) / 100;
+    function prices(n) {
+      priced.forEach((li) => { li.querySelector('.rs-kill__cost').textContent = `$${money(Math.round(parseFloat(li.dataset.price) * n * 100) / 100)}/mo`; });
       $('bill-team').textContent = `${n} people`;
-      count($('bill-old'), shownOld, total); shownOld = total;
       $('bill-new').textContent = String(ours(n));
-      $('bill-save').textContent = '$' + money(Math.round((total - ours(n)) * 100) / 100);
+      $('bill-old2').textContent = money(total(n));
+      $('bill-save').textContent = '$' + money(Math.round((total(n) - ours(n)) * 100) / 100);
       stack.querySelectorAll('[data-team]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.team) === n)));
     }
-    stack.querySelectorAll('[data-team]').forEach((b) => b.addEventListener('click', () => set(Number(b.dataset.team))));
-    [...rows.map((li) => li.querySelector('s')), fee].forEach((s, i) => s && s.style.setProperty('--d', (0.15 + i * 0.12) + 's'));
-    set(5);
-    seen(stack, (v) => { if (v) stack.classList.add('is-in'); }, { threshold: 0.3 });
+    stack.querySelectorAll('[data-team]').forEach((b) => b.addEventListener('click', () => {
+      const n = Number(b.dataset.team), from = total(team); team = n; prices(n); count($('bill-old'), from, total(n));
+    }));
+    prices(team);
+    async function play() {
+      if (played) return; played = true;
+      if (reduced) { cards.forEach((li) => li.classList.add('is-cut')); stack.classList.add('is-sum', 'is-one'); return; }
+      let run = 0; $('bill-old').textContent = '0.00';
+      for (const li of cards) {
+        li.classList.add('is-cut');
+        if (li.dataset.price) { const add = Math.round(parseFloat(li.dataset.price) * team * 100) / 100; count($('bill-old'), run, run + add); run = Math.round((run + add) * 100) / 100; }
+        await wait(420);
+      }
+      await wait(250); stack.classList.add('is-sum');
+      await wait(500); stack.classList.add('is-one');
+    }
+    seen(stack.querySelector('.rs-kill'), (v) => { if (v) play(); }, { threshold: 0.4 });
   }
 })();

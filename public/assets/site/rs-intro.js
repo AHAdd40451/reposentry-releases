@@ -166,52 +166,94 @@
   if (app) {
     const story = app.closest('.rs-story');
     const scenes = [...app.querySelectorAll('.rs-app__scene')];
-    const board = app.querySelector('.rs-board'), ms = app.querySelector('.rs-mil'), sec = app.querySelector('.rs-sec');
+    const $ = (sel) => app.querySelector(sel);
+    const act = $('.rs-act'), board = $('.rs-board'), mil = $('.rs-mil'), call = $('.rs-call'), vid = $('.rs-vid'), sec = $('.rs-sec');
     const typed = board.querySelector('.rs-ai-box__t'), pct = board.querySelector('.rs-tk__pct');
-    const cursor = ms.querySelector('.rs-cursor'), approve = ms.querySelector('.rs-mil__approve');
-    const paid = ms.querySelector('.rs-mil__paid span'), rev = ms.querySelector('.rs-mil__rev span');
-    const sws = [...sec.querySelectorAll('.rs-sw')], feed = [...sec.querySelectorAll('.rs-sec__feed span')];
+    const cursor = mil.querySelector('.rs-cursor'), approve = mil.querySelector('.rs-mil__approve');
+    const paid = mil.querySelector('.rs-mil__paid span'), rev = mil.querySelector('.rs-mil__rev span');
     let run = 0;
     const alive = (id) => id === run;
     const cls = (el, list) => { el.className = el.className.split(' ').filter((c) => !c.startsWith('s-')).join(' ') + (list ? ' ' + list : ''); };
     const fmt = (v) => Math.round(v).toLocaleString('en-US');
-    const countTo = (el, from, to, ms_ = 900) => { const t0 = performance.now(); const f = (t) => { const k = Math.min(1, (t - t0) / ms_), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+    const countTo = (el, from, to, d = 900, f = fmt) => { const t0 = performance.now(); const tick = (t) => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = f(from + (to - from) * e); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
+    const each = async (id, list, fn, gap) => { for (const x of list) { if (!alive(id)) return false; fn(x); await wait(gap); } return alive(id); };
 
     const PLAY = [
-      async (id) => {                        // 01: the AI writes the ticket
+      async (id) => {                        // 01: activity, who pushed what, and the AI summary
+        cls(act, '');
+        const people = [...act.querySelectorAll('.rs-act__people li')], feed = [...act.querySelectorAll('.rs-act__feed span')], n = act.querySelector('.rs-act__n');
+        people.forEach((li) => { li.classList.remove('is-live', 'is-pick'); const em = li.querySelector('em[data-c]'); if (em) em.textContent = em.textContent.replace(/^\d+/, '0'); });
+        feed.forEach((f) => f.classList.remove('is-on')); n.textContent = '0';
+        await wait(400);
+        let live = 0;
+        if (!await each(id, people.filter((li) => !li.classList.contains('is-idle')), (li) => {
+          li.classList.add('is-live'); n.textContent = String(++live);
+          const em = li.querySelector('em[data-c]'); const to = Number(em.dataset.c), rest = em.textContent.replace(/^\d+/, '');
+          countTo({ set textContent(v) { em.textContent = v + rest; } }, 0, to, 700);
+        }, 380)) return;
+        if (!await each(id, feed, (f) => f.classList.add('is-on'), 330)) return;
+        await wait(500); if (!alive(id)) return;
+        people[0].classList.add('is-pick'); cls(act, 's-ai');
+      },
+      async (id) => {                        // 02: the AI writes a ticket, then reads the pushes against it
         cls(board, ''); typed.textContent = ''; pct.textContent = '20';
         const text = typed.dataset.type;
-        await wait(500);
-        for (let i = 1; i <= text.length && alive(id); i++) { typed.textContent = text.slice(0, i); await wait(32); }
-        if (!alive(id)) return; cls(board, 's-img'); await wait(700);
-        if (!alive(id)) return; cls(board, 's-img s-go'); await wait(1300);
-        if (alive(id)) cls(board, 's-new');
-      },
-      async (id) => {                        // 02: pushes checked against the tickets
-        cls(board, 's-new'); pct.textContent = '20';
-        await wait(400); if (!alive(id)) return; cls(board, 's-new s-push');
-        await wait(1600); if (!alive(id)) return; cls(board, 's-new s-push s-read'); countTo(pct, 20, 70, 1300);
-        await wait(1600); if (alive(id)) cls(board, 's-new s-push s-read s-flag');
+        await wait(350);
+        for (let i = 1; i <= text.length && alive(id); i++) { typed.textContent = text.slice(0, i); await wait(24); }
+        if (!alive(id)) return; cls(board, 's-img'); await wait(450);
+        if (!alive(id)) return; cls(board, 's-img s-go'); await wait(900);
+        if (!alive(id)) return; cls(board, 's-new'); await wait(700);
+        if (!alive(id)) return; cls(board, 's-new s-push'); await wait(1400);
+        if (!alive(id)) return; cls(board, 's-new s-push s-read'); countTo(pct, 20, 70, 1200);
+        await wait(1300); if (alive(id)) cls(board, 's-new s-push s-read s-flag');
       },
       async (id) => {                        // 03: the client approves, then the invoice is paid
-        cls(ms, ''); paid.textContent = '1,250'; rev.textContent = '5,000';
+        cls(mil, ''); paid.textContent = '1,250'; rev.textContent = '5,000';
         cursor.style.transition = 'none'; cursor.style.opacity = '0';
-        cursor.style.transform = `translate(${ms.clientWidth * 0.82}px, ${ms.clientHeight * 0.92}px)`;
-        await wait(700); if (!alive(id)) return;
-        const s = ms.getBoundingClientRect(), b = approve.getBoundingClientRect();
+        cursor.style.transform = `translate(${mil.clientWidth * 0.82}px, ${mil.clientHeight * 0.92}px)`;
+        await wait(600); if (!alive(id)) return;
+        const s = mil.getBoundingClientRect(), b = approve.getBoundingClientRect();
         cursor.style.transition = ''; cursor.style.opacity = '1';
         cursor.style.transform = `translate(${b.left - s.left + b.width * 0.55}px, ${b.top - s.top + b.height * 0.45}px)`;
-        await wait(1250); if (!alive(id)) return;
-        cls(ms, 's-press'); await wait(260); if (!alive(id)) return;
-        cls(ms, 's-ok'); cursor.style.opacity = '0';
-        await wait(900); if (!alive(id)) return;
-        cls(ms, 's-ok s-paid'); countTo(paid, 1250, 6250); countTo(rev, 5000, 0);
+        await wait(1200); if (!alive(id)) return;
+        cls(mil, 's-press'); await wait(260); if (!alive(id)) return;
+        cls(mil, 's-ok'); cursor.style.opacity = '0';
+        await wait(800); if (!alive(id)) return;
+        cls(mil, 's-ok s-paid'); countTo(paid, 1250, 6250); countTo(rev, 5000, 0);
       },
-      async (id) => {                        // 04: nothing runs before it's checked
+      async (id) => {                        // 04: a call with AI notes, turned into tickets
+        cls(call, '');
+        const tiles = [...call.querySelectorAll('.rs-call__tile')], blocks = [...call.querySelectorAll('.rs-call__blk')], t = call.querySelector('.rs-call__t');
+        blocks.forEach((b) => b.classList.remove('is-on'));
+        let sec_ = 724; const clock = setInterval(() => { if (!alive(id)) return clearInterval(clock); sec_ += 1; t.textContent = `${Math.floor(sec_ / 60)}:${String(sec_ % 60).padStart(2, '0')}`; }, 1000);
+        const talk = [0, 1, 0, 2];
+        for (let k = 0; k < talk.length && alive(id); k++) {
+          tiles.forEach((x, i) => x.classList.toggle('is-talk', i === talk[k]));
+          if (blocks[k - 1]) blocks[k - 1].classList.add('is-on');
+          await wait(700);
+        }
+        if (!alive(id)) return; tiles.forEach((x) => x.classList.remove('is-talk')); blocks.forEach((b) => b.classList.add('is-on'));
+        cls(call, 's-make'); await wait(900); if (!alive(id)) return;
+        cls(call, 's-make s-press'); await wait(250); if (!alive(id)) return;
+        cls(call, 's-done');
+      },
+      async (id) => {                        // 05: record, share the link, comments at the second, AI notes
+        cls(vid, '');
+        const clock = vid.querySelector('.rs-vid__clock'), views = vid.querySelector('.rs-vid__views'), cs = [...vid.querySelectorAll('.rs-vid__c')], bar = vid.querySelector('.rs-vid__file s'), pctEl = vid.querySelector('.rs-vid__pct');
+        cs.forEach((c) => c.classList.remove('is-on')); views.textContent = '0'; clock.textContent = '0:00';
+        for (let k = 0; k <= 12 && alive(id); k++) { clock.textContent = `0:${String(k * 9 > 59 ? 59 : k * 9).padStart(2, '0')}`; bar.style.width = Math.min(100, k * 8.4) + '%'; pctEl.textContent = String(Math.min(100, Math.round(k * 8.4))); await wait(140); }
+        if (!alive(id)) return; clock.textContent = '1:48';
+        cls(vid, 's-sent'); await wait(800); if (!alive(id)) return;
+        countTo(views, 0, 12, 1400);
+        if (!await each(id, cs, (c) => c.classList.add('is-on'), 700)) return;
+        cls(vid, 's-sent s-ai');
+      },
+      async (id) => {                        // 06: nothing runs before it's checked
+        const sws = [...sec.querySelectorAll('.rs-sw')], feed = [...sec.querySelectorAll('.rs-sec__feed span')];
         sws.forEach((w) => w.classList.remove('is-on')); feed.forEach((f) => f.classList.remove('is-on'));
-        await wait(400);
-        for (const w of sws) { if (!alive(id)) return; w.classList.add('is-on'); await wait(320); }
-        for (const f of feed) { if (!alive(id)) return; await wait(550); f.classList.add('is-on'); }
+        await wait(350);
+        if (!await each(id, sws, (w) => w.classList.add('is-on'), 300)) return;
+        await each(id, feed, (f) => f.classList.add('is-on'), 550);
       },
     ];
 
@@ -223,7 +265,7 @@
     }
     if (reduced) {
       // no motion: the board as it ends, with the checks done
-      scenes[0].classList.add('is-on'); cls(board, 's-new s-push s-read s-flag'); pct.textContent = '70';
+      app.dataset.scene = '1'; scenes[1].classList.add('is-on'); cls(board, 's-new s-push s-read s-flag'); pct.textContent = '70';
     } else {
       story.addEventListener('rs:step', (e) => go(e.detail));
       if (story.dataset.step) go(Number(story.dataset.step));   // the first step was announced before this script loaded

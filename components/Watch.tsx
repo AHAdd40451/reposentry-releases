@@ -349,7 +349,11 @@ function Player({ data, slug, headers, onComment }: { data: Data; slug: string; 
                   className={`absolute left-3 overflow-hidden rounded-full bg-black shadow-2xl ring-2 ring-white/20 transition-all duration-300 sm:left-4 ${controls ? 'bottom-[72px]' : 'bottom-3 sm:bottom-4'} ${bubble === 'big' ? 'w-[30%]' : 'w-[16%] min-w-[84px]'}`}
                   style={{ aspectRatio: '1 / 1' }}
                 >
-                  <video ref={cam} src={`${data.camSrc}#t=0.1`} muted playsInline preload="auto" className="h-full w-full scale-x-[-1] object-cover" />
+                  {/* The mask keeps it round: in full window Windows draws a plain video in a layer of its own, which ignores
+                      rounded corners and showed a square. */}
+                  <span className="block h-full w-full" style={{ maskImage: 'radial-gradient(circle closest-side, #000 99%, transparent)', WebkitMaskImage: 'radial-gradient(circle closest-side, #000 99%, transparent)' }}>
+                    <video ref={cam} src={`${data.camSrc}#t=0.1`} muted playsInline preload="auto" className="h-full w-full scale-x-[-1] object-cover" />
+                  </span>
                 </button>
               )}
               {!started && (

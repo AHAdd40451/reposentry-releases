@@ -282,10 +282,10 @@
           await wait(2200);
         }
       },
-      async (id) => {                        // 03: a ticket dragged on without code is flagged; the AI reads the real pushes
+      async (id) => {                        // 03: a ticket dragged straight from In progress to Done without code is flagged; the AI reads the real pushes
         const card = board.querySelector('[data-drag]'), cols = [...board.querySelectorAll('.rs-col')], hand = board.querySelector('.rs-cursor--board');
         cls(board, 's-new'); pct.textContent = '20';
-        cols[0].insertBefore(card, cols[0].children[1]);
+        cols[1].insertBefore(card, cols[1].children[1]);
         hand.style.transition = 'none'; hand.style.opacity = '0';
         const at = (el) => { const s = board.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - s.left + r.width * 0.55, y: r.top - s.top + r.height * 0.35 }; };
         async function drag(col) {
@@ -298,13 +298,12 @@
           hand.style.transition = 'transform .85s cubic-bezier(.65, 0, .35, 1)'; hand.style.transform = `translate(${p1.x}px, ${p1.y}px)`;
           await wait(900); return alive(id);
         }
-        await wait(500); if (!alive(id)) return;
-        if (!await drag(cols[1])) return;
-        cls(board, 's-new s-push'); await wait(1300); if (!alive(id)) return;
-        cls(board, 's-new s-push s-read'); countTo(pct, 20, 70, 1100);
-        await wait(1200); if (!alive(id)) return;
+        await wait(400); if (!alive(id)) return;
         if (!await drag(cols[3])) return;
         hand.style.opacity = '0';
+        cls(board, 's-new s-push'); await wait(900); if (!alive(id)) return;
+        cls(board, 's-new s-push s-read'); countTo(pct, 20, 70, 900);
+        await wait(700); if (!alive(id)) return;
         cls(board, 's-new s-push s-read s-flag');
       },
       async (id) => {                        // 03: the client approves, then the invoice is paid
@@ -419,6 +418,196 @@
     } else {
       story.addEventListener('rs:step', (e) => go(e.detail));
       if (story.dataset.step) go(Number(story.dataset.step));   // the first step was announced before this script loaded
+    }
+  }
+
+  // ---------------------------------------------------------------- encryption: a message locked on a laptop, carried as noise, opened only on a teammate's phone
+  const vault = document.querySelector('.rs-vault');
+  const e2e = vault && vault.querySelector('.rs-e2e');
+  if (e2e) {
+    const q = (sel) => e2e.querySelector(sel);
+    const row = q('.rs-e2e__row'), pkt = q('.rs-e2e__pkt'), pIcon = pkt.querySelector('span'), pCode = pkt.querySelector('code');
+    const say = q('.rs-e2e__say'), who = q('.rs-e2e__who');
+    const lapT = q('.rs-e2e__v--chat .rs-e2e__t'), outC = q('.rs-e2e__out code'), stored = q('.rs-e2e__new');
+    const phT = q('.rs-e2e__pv .rs-e2e__t'), spyC = q('.rs-e2e__spy code'), lootC = q('.rs-e2e__loot code');
+    const pw = q('.rs-e2e__pw'), box = q('.rs-e2e__box'), chats = [...e2e.querySelectorAll('.rs-e2e__chats li')];
+    const parts = { me: q('.rs-e2e__col--me'), srv: q('.rs-e2e__col--srv'), them: q('.rs-e2e__col--them'), wa: q('.rs-e2e__wire--a'), wb: q('.rs-e2e__wire--b') };
+    const sees = { me: q('[data-k="me"]'), srv: q('[data-k="srv"]'), them: q('[data-k="them"]') };
+    const MSG = 'Stripe live keys are in the vault. Launch call 3 Feb, 4pm.';
+    const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+    const noise = (n) => { let o = ''; for (let j = 0; j < n; j++) o += ABC[(Math.random() * 64) | 0]; return o; };
+    const CIPHER = outC.textContent.trim();
+    const SAY = ['James writes in #checkout-launch', 'The locked message crosses the internet', 'It reaches RepoSentry’s server', 'Noah’s phone opens it', 'James signs in', 'Someone breaks into the database', 'James signs in on a new phone'];
+    const DIM = [['srv', 'them', 'wa', 'wb'], ['them', 'wb'], ['them', 'wb'], [], ['them', 'wb'], [], ['them', 'wb']];
+    let run = 0;
+    const alive = (id) => id === run;
+    const on = (...c) => e2e.classList.add(...c), off = (...c) => e2e.classList.remove(...c);
+    const see = (k, kind, text) => { sees[k].className = 'rs-e2e__sees ' + kind; sees[k].textContent = text; };
+    // where the packet sits: a point along a wire, as a share of the row (works whichever way the wires run)
+    const pt = (wire, f) => {
+      const r = wire.firstElementChild.getBoundingClientRect(), R = row.getBoundingClientRect(), flat = r.width >= r.height;
+      const x = flat ? r.left + r.width * f : r.left + r.width / 2, y = flat ? r.top + r.height / 2 : r.top + r.height * f;
+      return [((x - R.left) / R.width * 100).toFixed(2) + '%', ((y - R.top) / R.height * 100).toFixed(2) + '%'];
+    };
+    const AT = { me: [parts.wa, 0.08], wa: [parts.wa, 0.5], srv: [parts.wa, 0.92], out: [parts.wb, 0.08], wb: [parts.wb, 0.5], them: [parts.wb, 0.92] };
+    const put = (at) => { const [x, y] = pt(...AT[at]); pkt.style.left = x; pkt.style.top = y; };
+    const place = (at, show = true) => { pkt.style.transition = 'none'; put(at); pkt.classList.toggle('is-on', show); void pkt.offsetWidth; pkt.style.transition = ''; };
+    const fly = async (id, at, ms = 1150) => { if (!alive(id)) return false; put(at); await wait(ms); return alive(id); };
+    const typeIn = async (id, el, text, ms = 30) => { for (let k = 1; k <= text.length && alive(id); k++) { el.textContent = text.slice(0, k); await wait(ms); } return alive(id); };
+    const shuffle = async (id, el, n, times, ms = 70) => { for (let k = 0; k < times && alive(id); k++) { el.textContent = noise(n); await wait(ms); } return alive(id); };
+    const reveal = async (id, el, text, ms = 28) => { for (let k = 0; k <= text.length && alive(id); k += 2) { el.textContent = text.slice(0, k) + noise(text.length - k); await wait(ms); } if (alive(id)) el.textContent = text; return alive(id); };
+
+    // each step starts from the state the one before it left behind, so scrolling back and forth always makes sense
+    function base(i) {
+      e2e.className = 'rs-e2e';
+      e2e.dataset.scene = String(i);
+      e2e.dataset.view = i === 4 ? 'in' : i === 6 ? 'new' : 'chat';
+      Object.entries(parts).forEach(([k, el]) => { el.classList.remove('is-live', 'is-back'); el.classList.toggle('is-dim', DIM[i].includes(k)); });
+      say.textContent = SAY[i];
+      who.textContent = i === 6 ? 'James’s new phone' : 'James’s laptop';
+      lapT.textContent = i === 0 ? '' : MSG;
+      outC.textContent = CIPHER; stored.textContent = CIPHER; phT.textContent = MSG;
+      pw.textContent = ''; box.textContent = '🔒 Your key, locked'; chats.forEach((li) => li.classList.remove('is-on'));
+      pkt.className = 'rs-e2e__pkt'; pIcon.textContent = '🔒'; pCode.textContent = CIPHER.slice(0, 8);
+      if (i >= 1) on('s-lock');
+      if (i >= 3) on('s-stored');
+      if (i === 5) on('s-open');
+      if (i === 6) on('s-newdev');
+      see('me', 'ok', i === 4 ? 'Keeps the key' : 'Reads the message');
+      see('srv', i >= 3 ? 'noise' : 'idle', i >= 3 ? 'Sees only noise' : 'Nothing yet');
+      see('them', i === 5 ? 'ok' : 'idle', i === 5 ? 'Reads the message' : 'Nothing yet');
+    }
+
+    const PLAY = [
+      async (id) => {                        // 01: typed, locked, and what leaves the laptop is noise
+        await wait(350);
+        if (!await typeIn(id, lapT, MSG)) return;
+        await wait(400); if (!alive(id)) return;
+        on('s-press'); await wait(200); if (!alive(id)) return; off('s-press'); on('s-lock');
+        if (!await shuffle(id, outC, CIPHER.length, 12)) return;
+        outC.textContent = CIPHER; place('me');
+      },
+      async (id) => {                        // 02: on the wire; the café Wi-Fi only ever sees noise
+        place('me'); parts.wa.classList.add('is-live');
+        await wait(350);
+        if (!await fly(id, 'wa')) return;
+        on('s-spy');
+        while (alive(id)) { spyC.textContent = noise(4) + '…' + noise(4); await wait(110); }
+      },
+      async (id) => {                        // 03: stored on the server, and staff can't open it
+        place('wa'); parts.wa.classList.add('is-live');
+        await wait(250);
+        if (!await fly(id, 'srv', 900)) return;
+        pkt.classList.remove('is-on'); parts.wa.classList.remove('is-live'); on('s-stored');
+        if (!await shuffle(id, stored, 16, 8)) return;
+        stored.textContent = CIPHER; see('srv', 'noise', 'Sees only noise');
+        await wait(700); if (!alive(id)) return;
+        on('s-try'); await wait(800); if (!alive(id)) return;
+        on('s-tap'); await wait(220); if (!alive(id)) return;
+        off('s-tap'); on('s-deny');
+      },
+      async (id) => {                        // 04: delivered; the lock screen says only "New message"; the phone opens it
+        phT.textContent = CIPHER;
+        place('out'); parts.wb.classList.add('is-live');
+        await wait(300);
+        if (!await fly(id, 'them')) return;
+        pkt.classList.remove('is-on'); parts.wb.classList.remove('is-live');
+        on('s-ping'); await wait(1300); if (!alive(id)) return;
+        on('s-open'); await wait(600); if (!alive(id)) return;
+        if (!await reveal(id, phT, MSG)) return;
+        see('them', 'ok', 'Reads the message');
+      },
+      async (id) => {                        // 05: the password becomes a proof (sent) and a key (kept)
+        await wait(300);
+        for (let k = 1; k <= 12 && alive(id); k++) { pw.textContent = '•'.repeat(k); await wait(70); }
+        if (!alive(id)) return;
+        await wait(350); on('s-split'); await wait(700); if (!alive(id)) return;
+        pkt.classList.add('is-proof'); pIcon.textContent = '✓'; pCode.textContent = 'proof';
+        place('me'); parts.wa.classList.add('is-live'); on('s-gone');
+        await wait(250);
+        if (!await fly(id, 'srv', 1400)) return;
+        pkt.classList.remove('is-on'); parts.wa.classList.remove('is-live');
+        on('s-auth'); see('srv', 'proof', 'Gets a proof, never the password');
+      },
+      async (id) => {                        // 06: the database is copied, and it is all noise
+        await wait(400); if (!alive(id)) return;
+        on('s-atk'); see('srv', 'noise', 'Leaks only noise');
+        while (alive(id)) { lootC.textContent = noise(4) + '…' + noise(4) + ' · ' + noise(4) + '…' + noise(4); await wait(120); }
+      },
+      async (id) => {                        // 07: a new phone gets the locked key and opens it with the password
+        await wait(700); if (!alive(id)) return;
+        pIcon.textContent = '🔒'; pCode.textContent = 'your key';
+        place('srv'); parts.wa.classList.add('is-live', 'is-back');
+        await wait(300);
+        if (!await fly(id, 'me', 1300)) return;
+        pkt.classList.remove('is-on'); parts.wa.classList.remove('is-live', 'is-back');
+        on('s-got'); await wait(900); if (!alive(id)) return;
+        box.textContent = '🔓 Opened with your password'; on('s-unlock');
+        await wait(500);
+        for (const li of chats) { if (!alive(id)) return; li.classList.add('is-on'); await wait(260); }
+        see('me', 'ok', 'Opens every chat');
+      },
+    ];
+
+    function go(i) { run += 1; base(i); PLAY[i] && PLAY[i](run); }
+
+    // it plays by itself. On a wide screen it holds the page the first time it fills the screen, until all the steps have
+    // played (Skip, scrolling up or Esc lets go early); then the page moves on and it keeps looping while it's in view
+    const steps = [...vault.querySelectorAll('.rs-step')], bars = [...vault.querySelectorAll('.rs-vault__bar button')];
+    const skip = vault.querySelector('.rs-vault__skip');
+    const HOLD = [8000, 6500, 8000, 8500, 8500, 7000, 9000];
+    const wide = matchMedia('(min-width: 900px)');
+    let cur = 0, held = 0, last = 0, inView = false, started = false, locked = false, lockedOnce = false, prevTop = Infinity;
+    function show(i) {
+      cur = i; held = 0;
+      steps.forEach((el, n) => { el.classList.toggle('is-on', n === i); el.classList.toggle('is-past', n < i); });
+      bars.forEach((b, n) => { b.style.setProperty('--f', n < i ? 1 : 0); b.setAttribute('aria-selected', String(n === i)); });
+      go(i);
+    }
+    const top = () => vault.getBoundingClientRect().top + scrollY;
+    function lock() {
+      locked = lockedOnce = true; vault.classList.add('is-locked');
+      const l = window.__rsLenis;
+      if (l) l.scrollTo(top(), { duration: 0.45, lock: true, force: true, onComplete: () => { if (locked) l.stop(); } });
+      else { scrollTo(0, top()); document.documentElement.style.overflow = 'hidden'; }
+      show(0);
+    }
+    function unlock(onward) {
+      if (!locked) return;
+      locked = false; vault.classList.remove('is-locked');
+      const l = window.__rsLenis;
+      if (l) l.start(); else document.documentElement.style.overflow = '';
+      const next = vault.nextElementSibling;
+      if (onward && next) { if (l) l.scrollTo(next, { duration: 1 }); else next.scrollIntoView({ behavior: 'smooth' }); }
+    }
+    if (!reduced) {
+      base(0);
+      bars.forEach((b, n) => b.addEventListener('click', () => show(n)));
+      skip.addEventListener('click', () => unlock(true));
+      addEventListener('wheel', (e) => { if (locked && e.deltaY < -4) unlock(false); }, { passive: true });
+      addEventListener('keydown', (e) => { if (locked && ['Escape', 'ArrowUp', 'PageUp', 'Home'].includes(e.key)) unlock(false); });
+      let y0 = 0;
+      addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; }, { passive: true });
+      addEventListener('touchmove', (e) => { if (locked && e.touches[0].clientY - y0 > 24) unlock(false); }, { passive: true });
+      // back on screen: the step starts again, so its animation is seen from the start
+      seen(vault.querySelector('.rs-story__grid'), (v) => { if (v && !inView && !locked) show(started ? cur : 0); started = started || v; inView = v; }, { threshold: 0.35 });
+      const tick = (t) => {
+        const dt = last ? Math.min(t - last, 100) : 0; last = t;
+        // the first time it comes up from below and fills the screen, the page holds here
+        const r = vault.getBoundingClientRect();
+        if (!lockedOnce && wide.matches && prevTop > 90 && r.top <= 90 && r.top > -160 && r.height <= innerHeight + 60) lock();
+        prevTop = r.top;
+        if ((inView || locked) && !document.hidden) {
+          held += dt;
+          bars[cur].style.setProperty('--f', Math.min(1, held / HOLD[cur]).toFixed(3));
+          if (held >= HOLD[cur]) {
+            if (locked && cur === steps.length - 1) { unlock(false); bars[cur].style.setProperty('--f', 1); held = HOLD[cur]; }
+            else show((cur + 1) % steps.length);
+          }
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
     }
   }
 

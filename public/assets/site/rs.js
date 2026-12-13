@@ -18,6 +18,7 @@
   // smooth scroll: the wheel eases, anchors glide; native scroll under reduced motion
   if (!reduced && window.Lenis) {
     const lenis = new window.Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });
+    window.__rsLenis = lenis;   // the encryption section (rs-intro.js) holds the page while it plays
     const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
     document.addEventListener('click', (e) => {
@@ -33,8 +34,8 @@
 
   // ---------------------------------------------------------------- the story: the camera on one window
   // each step plays its part in the app drawn beside it (public/assets/site/rs-intro.js listens for rs:step)
-  const story = document.querySelector('.rs-story');
-  if (story && !reduced) {
+  document.querySelectorAll('.rs-story').forEach((story) => {
+    if (reduced) return;
     const steps = [...story.querySelectorAll('.rs-step')];
     const bars = [...story.querySelectorAll('.rs-story__bar i')];
     let active = -1;
@@ -49,7 +50,7 @@
     }
     const loop = () => { update(); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
-  }
+  });
   // ---------------------------------------------------------------- the threat: words ink in, then the alert that stopped it
   const threat = document.querySelector('.rs-threat');
   if (threat && !reduced) {

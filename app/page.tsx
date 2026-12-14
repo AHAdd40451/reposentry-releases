@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Metadata, Viewport } from 'next';
+import { SiteSupport } from '@/components/SiteSupport';
+import { API_URL } from '@/lib/config';
 
 /**
  * The landing page: plain HTML in content/home.html, built on the taste kit in public/assets (its own CSS and
@@ -38,6 +40,7 @@ export default function Home() {
       <header className="nav nav--centre" dangerouslySetInnerHTML={{ __html: part('head') + part('header') }} />
       <main id="top" dangerouslySetInnerHTML={{ __html: part('main') }} />
       <footer className="footer closing" id="contact" aria-labelledby="close-h" dangerouslySetInnerHTML={{ __html: part('footer') + part('scripts') }} />
+      <SiteSupport api={API_URL} />
     </>
   );
 }

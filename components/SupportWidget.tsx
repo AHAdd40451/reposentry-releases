@@ -29,7 +29,6 @@ export function SupportWidget({ api, storageKey, authToken, signedInAs, dark }: 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [unread, setUnread] = useState(0);
-  const [toast, setToast] = useState('');
   const seen = useRef(0);
   const prevThread = useRef<Thread | null>(null);
   const end = useRef<HTMLDivElement>(null);
@@ -55,7 +54,6 @@ export function SupportWidget({ api, storageKey, authToken, signedInAs, dark }: 
       const last = t.messages[t.messages.length - 1];
       if (last.sender !== 'user') {
         if (!open) setUnread((u) => u + 1);
-        if (last.sender === 'system' && /joined/.test(last.body)) setToast(last.body);
       }
     }
     prevThread.current = t;
@@ -77,12 +75,6 @@ export function SupportWidget({ api, storageKey, authToken, signedInAs, dark }: 
       setTimeout(() => end.current?.scrollIntoView({ behavior: 'smooth' }), 50);
     }
   }, [open, thread]);
-
-  useEffect(() => {
-    if (!toast) return;
-    const id = setTimeout(() => setToast(''), 6000);
-    return () => clearTimeout(id);
-  }, [toast]);
 
   async function send(e: React.FormEvent) {
     e.preventDefault();
@@ -135,9 +127,7 @@ export function SupportWidget({ api, storageKey, authToken, signedInAs, dark }: 
             <button onClick={() => setOpen(false)} className="rounded-md p-1.5 hover:bg-white/15" aria-label="Close chat"><X className="h-4 w-4" /></button>
           </div>
 
-          {toast && <div className="mx-3 mt-3 rounded-lg bg-emerald-500/15 px-3 py-2 text-xs font-medium text-emerald-500" role="status">{toast}</div>}
-
-          <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+          <div role="log" className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
             {!thread && (
               <div className={`rounded-xl px-3.5 py-3 text-sm ${dark ? 'bg-white/5' : 'bg-slate-50'}`}>
                 <p className="font-medium">Hi{signedInAs ? ` ${signedInAs.name.split(' ')[0]}` : ''}! 👋</p>
@@ -146,7 +136,9 @@ export function SupportWidget({ api, storageKey, authToken, signedInAs, dark }: 
             )}
             {thread?.messages.map((m) =>
               m.sender === 'system' ? (
-                <p key={m.id} className={`text-center text-xs ${sub}`}>{m.body}</p>
+                <p key={m.id} className={/joined the chat/.test(m.body)
+                  ? `mx-auto w-fit rounded-full bg-emerald-500/15 px-3 py-1 text-center text-xs font-medium ${dark ? 'text-emerald-300' : 'text-emerald-700'}`
+                  : `text-center text-xs ${sub}`}>{m.body}</p>
               ) : (
                 <div key={m.id} className={`flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
                   <div className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${

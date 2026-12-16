@@ -28,8 +28,8 @@ export default function RefundsPage() {
           body: <p>Seats you add are charged at once for the rest of the month. If you remove seats, the unused part of the month is credited to your next invoice rather than paid back to your card.</p>,
         },
         {
-          id: 'ai', title: 'AI check packs',
-          body: <p>If you buy extra AI checks and use none of them, you can ask for a refund within 14 days of buying. Once some have been used, packs are not refundable.</p>,
+          id: 'ai', title: 'AI token packs',
+          body: <p>If you buy extra AI tokens and use none of them, you can ask for a refund within 14 days of buying. Once some have been used, packs are not refundable.</p>,
         },
         {
           id: 'problems', title: 'If something went wrong on our side',

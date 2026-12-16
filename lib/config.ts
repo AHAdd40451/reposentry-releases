@@ -12,8 +12,9 @@ export const PLAN = {
   baseSeats: 5,
   seatDollars: 3,
   trialDays: 7,
-  aiChecksPerSeat: 50,
-  aiPack: { checks: 250, dollars: 5 },
+  /** AI tokens for each person every month, and the pack a company can buy when someone needs more. */
+  aiTokensPerPerson: '1M',
+  aiPack: { tokens: '5M', dollars: 5 },
 } as const;
 
 /** Monthly price for a number of seats. */

@@ -157,7 +157,7 @@ export function MobilePanel() {
     {
       id: 'android' as const,
       title: 'Android',
-      note: 'Android 8 or later · the app file, straight from us',
+      note: 'Android 7 or later · the app file, straight from us',
       label: 'Download the APK',
       href: `${API_URL}/downloads/apk`,
       trust: 'Signed by Code Rivals Ltd',

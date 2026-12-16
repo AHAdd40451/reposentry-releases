@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
-import { DownloadPanel } from '@/components/Download';
+import { DownloadPanel, MobilePanel } from '@/components/Download';
 
 export const metadata: Metadata = { title: 'Download RepoSentry' };
 
@@ -21,9 +21,15 @@ export default function DownloadPage() {
         <div className="container-x relative">
           <div className="mx-auto max-w-2xl text-center">
             <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">Download RepoSentry</h1>
-            <p className="mt-4 text-lg text-slate-400">One app for your whole software house, with every repo checked before it runs. For Windows and Mac.</p>
+            <p className="mt-4 text-lg text-slate-400">One app for your whole software house, with every repo checked before it runs. For Windows and Mac, and on your phone.</p>
           </div>
           <div className="mx-auto mt-14 max-w-4xl"><DownloadPanel /></div>
+
+          <div id="mobile" className="mx-auto mt-20 max-w-4xl scroll-mt-28">
+            <h2 className="text-center text-2xl font-semibold tracking-tight text-white sm:text-3xl">On your phone</h2>
+            <p className="mx-auto mt-2 max-w-xl text-center text-slate-400">The board, encrypted chat, calls, the daily standup and security alerts. Sign in with the same account.</p>
+            <div className="mt-8"><MobilePanel /></div>
+          </div>
 
           <ol className="mx-auto mt-20 grid max-w-4xl gap-5 md:grid-cols-3">
             {STEPS.map(([t, d], i) => (

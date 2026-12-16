@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Apple, Download as DownloadIcon, Monitor } from 'lucide-react';
-import { API_URL, RELEASES_REPO } from '@/lib/config';
+import { Apple, Download as DownloadIcon, Monitor, Smartphone } from 'lucide-react';
+import { API_URL, APP_STORE_URL, RELEASES_REPO } from '@/lib/config';
 
 type Asset = { name: string; browser_download_url: string; size: number };
 type Release = { tag_name: string; published_at: string; html_url: string; assets: Asset[] };
@@ -134,6 +134,49 @@ export function DownloadPanel() {
           Version {release.tag_name.replace(/^v/, '')} · released {new Date(release.published_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })} · the app updates itself
         </p>
       )}
+    </div>
+  );
+}
+
+/** The phone apps: the App Store for iPhone, the APK straight from us for Android. This phone's first and marked. */
+export function MobilePanel() {
+  const [phone, setPhone] = useState<'ios' | 'android' | null>(null);
+  useEffect(() => {
+    const ua = navigator.userAgent;
+    setPhone(/iPhone|iPad|iPod/i.test(ua) ? 'ios' : /Android/i.test(ua) ? 'android' : null);
+  }, []);
+  const cards = [
+    {
+      id: 'ios' as const,
+      title: 'iPhone and iPad',
+      note: 'iOS 16.4 or later · from the App Store',
+      label: 'Download on the App Store',
+      href: APP_STORE_URL,
+      trust: 'Reviewed by Apple',
+    },
+    {
+      id: 'android' as const,
+      title: 'Android',
+      note: 'Android 8 or later · the app file, straight from us',
+      label: 'Download the APK',
+      href: `${API_URL}/downloads/apk`,
+      trust: 'Signed by Code Rivals Ltd',
+    },
+  ];
+  if (phone === 'android') cards.reverse();
+  return (
+    <div className="grid gap-5 md:grid-cols-2">
+      {cards.map((c) => (
+        <div key={c.id} className={`glass relative flex flex-col p-7 ${phone === c.id ? 'ring-2 ring-brand-400/60' : ''}`}>
+          {phone === c.id && <span className="absolute right-5 top-5 rounded-full bg-brand-500/15 px-2.5 py-1 text-[11px] font-medium text-brand-300">Your phone</span>}
+          <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/[0.06] text-white">{c.id === 'ios' ? <Apple className="h-6 w-6" /> : <Smartphone className="h-6 w-6" />}</span>
+          <h3 className="mt-5 text-2xl font-semibold text-white">{c.title}</h3>
+          <p className="mt-1 text-sm text-slate-400">{c.note}</p>
+          <div className="mt-6"><a href={c.href} className={phone === c.id || !phone ? 'btn-primary' : 'btn-ghost'}><DownloadIcon className="h-4 w-4" />{c.label}</a></div>
+          <p className="mt-4 text-xs text-emerald-400/90">✓ {c.trust}</p>
+          {c.id === 'android' && <p className="mt-2 text-xs leading-relaxed text-slate-500">Open the downloaded file. If your phone asks, allow installs from your browser, then tap Install.</p>}
+        </div>
+      ))}
     </div>
   );
 }

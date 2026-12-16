@@ -3,6 +3,9 @@
 /** Public GitHub repo whose Releases hold the installers (this repo). */
 export const RELEASES_REPO = 'AHAdd40451/reposentry-releases';
 
+/** RepoSentry for iPhone and iPad on the App Store. */
+export const APP_STORE_URL = 'https://apps.apple.com/us/app/reposentry/id6845284352';
+
 /** Where every "start" button goes: people download the app and start their trial inside it. */
 export const START_URL = '/download';
 

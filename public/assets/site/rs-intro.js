@@ -99,10 +99,10 @@
     const shieldAt = (to) => { if (!side()) return 0.3; const p = box(pc), b = box(to), x0 = p.r - 10; return Math.min(0.9, Math.max(0.05, (p.r + 16 - x0) / (b.cx - x0))); };
 
     let run = 0, cur = 0, timer = 0, startedAt = 0, playing = false, visible = false;
-    const DUR = 5600;
+    const DUR = 3600;
     const alive = (id) => id === run;
     function line(text, cls) { const li = document.createElement('li'); li.textContent = text; if (cls) li.className = cls; term.appendChild(li); while (term.children.length > 9) term.firstElementChild.remove(); }
-    async function type(id, items) { for (const [t, c, gap] of items) { if (!alive(id)) return; line(t, c); await wait(reduced ? 0 : gap ?? 420); } }
+    async function type(id, items) { for (const [t, c, gap] of items) { if (!alive(id)) return; line(t, c); await wait(reduced ? 0 : (gap ?? 420) * 0.55); } }
     const setPC = (s, label) => { pc.classList.toggle('is-scan', s === 'scan'); pc.classList.toggle('is-block', s === 'block'); state.textContent = label; };
     const infraState = (cls, which) => infra.forEach((n) => { n.classList.remove('is-risk', 'is-safe', 'is-hit'); if (cls && (!which || which.includes(n))) n.classList.add(cls); });
 
@@ -111,7 +111,7 @@
         setPC('', 'Guarding'); pc.classList.remove('is-shield'); infraState(null);
         wireIn.classList.add('is-hot'); wiresOut.forEach((w) => w.classList.remove('is-hot', 'is-cut'));
         await wait(300); if (!alive(id)) return;
-        await fly('bait', node('attacker'), pc, 1400); if (!alive(id)) return;
+        await fly('bait', node('attacker'), pc, 900); if (!alive(id)) return;
         await type(id, [['git clone github.com/talent-hiring-labs/take-home-assessment', 'p', 700], ["Cloning into 'take-home-assessment'... done.", 'dim']]);
       },
       async 2(id) {
@@ -119,7 +119,7 @@
         await type(id, [['cd take-home-assessment && npm install', 'p', 600], ['# what its install script is built to do:', 'dim', 500], ['→ postinstall: node config/setup.js', 'bad', 450], ['→ download and run code from 45.61.x.x', 'bad', 450], ['→ read ~/.ssh, .env and saved browser passwords', 'bad', 300]]);
         if (!alive(id)) return;
         wiresOut.forEach((w) => w.classList.add('is-hot')); infraState('is-risk');
-        for (let k = 0; k < 2 && alive(id); k++) { infra.forEach((n, i) => setTimeout(() => alive(id) && fly('bad', pc, n, 1100), i * 140)); await wait(1300); }
+        for (let k = 0; k < 2 && alive(id); k++) { infra.forEach((n, i) => setTimeout(() => alive(id) && fly('bad', pc, n, 700), i * 90)); await wait(800); }
       },
       async 3(id) {
         wiresOut.forEach((w) => w.classList.remove('is-hot')); infraState('is-risk');
@@ -138,10 +138,10 @@
         setPC('', 'Guarding'); pc.classList.add('is-shield'); infraState('is-safe', infra.slice(1));
         const gh = infra[0];
         await type(id, [['# someone force-pushes over main on GitHub', 'dim', 300]]); if (!alive(id)) return;
-        await fly('bad', node('attacker'), gh, 1300); if (!alive(id)) return;
+        await fly('bad', node('attacker'), gh, 800); if (!alive(id)) return;
         gh.classList.add('is-risk', 'is-hit');
         await type(id, [['+ 3f2a9c1...e81d004 main (forced update)', 'bad', 700]]); if (!alive(id)) return;
-        await fly('good', pc, gh, 900); if (!alive(id)) return;
+        await fly('good', pc, gh, 600); if (!alive(id)) return;
         gh.classList.remove('is-risk', 'is-hit'); gh.classList.add('is-safe');
         await type(id, [['RepoSentry ↺ main restored to e81d004. The force-push was undone.', 'rs ok']]);
       },
@@ -166,7 +166,7 @@
       if (reduced) { sayT.textContent = text; return; }
       sayT.textContent = '';
       sayT.classList.add('is-typing');
-      for (let i = 1; i <= text.length; i++) { if (!alive(id)) return; sayT.textContent = text.slice(0, i); await wait(16); }
+      for (let i = 1; i <= text.length; i++) { if (!alive(id)) return; sayT.textContent = text.slice(0, i); await wait(9); }
       sayT.classList.remove('is-typing');
     }
     function show(n) {
@@ -190,7 +190,7 @@
       if (!playing) return;
       const p = Math.min(1, (t - startedAt) / DUR);
       const li = steps[cur - 1]; if (li) li.style.setProperty('--p', p.toFixed(3));
-      if (p >= 1) { if (cur < 6) show(cur + 1); else if (t - startedAt > DUR + 2400) jump(1); }
+      if (p >= 1) { if (cur < 6) show(cur + 1); else if (t - startedAt > DUR + 1200) jump(1); }
       timer = requestAnimationFrame(tick);
     }
     const play = () => { if (playing || reduced) return; playing = true; startedAt = performance.now() - (cur ? 0 : DUR); if (!cur) show(1); timer = requestAnimationFrame(tick); };
@@ -551,8 +551,7 @@
 
     function go(i) { run += 1; base(i); PLAY[i] && PLAY[i](run); }
 
-    // it plays by itself. On a wide screen it holds the page the first time it fills the screen, until all the steps have
-    // played (Skip, scrolling up or Esc lets go early); then the page moves on and it keeps looping while it's in view
+    // it plays by itself and keeps looping while it's in view; the page never stops scrolling for it
     const steps = [...vault.querySelectorAll('.rs-step')], bars = [...vault.querySelectorAll('.rs-vault__bar button')];
     const skip = vault.querySelector('.rs-vault__skip');
     const HOLD = [8000, 6500, 8000, 8500, 8500, 7000, 9000];
@@ -595,7 +594,6 @@
         const dt = last ? Math.min(t - last, 100) : 0; last = t;
         // the first time it comes up from below and fills the screen, the page holds here
         const r = vault.getBoundingClientRect();
-        if (!lockedOnce && wide.matches && prevTop > 90 && r.top <= 90 && r.top > -160 && r.height <= innerHeight + 60) lock();
         prevTop = r.top;
         if ((inView || locked) && !document.hidden) {
           held += dt;

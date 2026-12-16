@@ -496,7 +496,6 @@
               <div class="rs-tech">
                 <p class="rs-tech__where dev">Happens on your laptop</p>
                 <p>Sealed with AES-256-GCM inside the app, with a new random IV for every message. Each file gets its own key before upload.</p>
-                <p class="rs-tech__proof"><b>Proof</b>The message field your app sends: <code>e1:Hq2vT9xLp0k7…</code> The readable text never leaves the app.</p>
               </div>
             </li>
             <li class="rs-step">
@@ -507,7 +506,6 @@
               <div class="rs-tech">
                 <p class="rs-tech__where wire">Happens on the wire</p>
                 <p>HTTPS (TLS) wraps a message that is already sealed with AES-256-GCM.</p>
-                <p class="rs-tech__proof"><b>Proof</b>Break the HTTPS and you still hold <code>e1:…</code> It was locked before it left your laptop.</p>
               </div>
             </li>
             <li class="rs-step">
@@ -518,7 +516,6 @@
               <div class="rs-tech">
                 <p class="rs-tech__where srv">Happens on our server</p>
                 <p>We store <code>e1:</code> + IV + ciphertext, and each member’s copy of the chat key, locked to that member’s public key.</p>
-                <p class="rs-tech__proof"><b>Proof</b>Our server’s own code: <code class="blk">preview = enc ? 'New message' : text</code> It can’t read a sealed message, so its alerts can’t either.</p>
               </div>
             </li>
             <li class="rs-step">
@@ -529,7 +526,6 @@
               <div class="rs-tech">
                 <p class="rs-tech__where dev">Happens on Noah’s phone</p>
                 <p>Chat keys are delivered locked with ECDH (P-256), HKDF-SHA-256 and AES-GCM. Noah’s private key stays on that phone.</p>
-                <p class="rs-tech__proof"><b>Proof</b>Remove someone from a chat and the next message starts a new key version. They never receive it.</p>
               </div>
             </li>
             <li class="rs-step">
@@ -540,7 +536,6 @@
               <div class="rs-tech">
                 <p class="rs-tech__where dev">Happens on your device</p>
                 <p><code class="blk">PBKDF2(password, email, 210,000 rounds) → 512 bits</code> The first half is your key and stays. The second half is the sign-in proof.</p>
-                <p class="rs-tech__proof"><b>Proof</b>We store only a bcrypt hash of the proof. Getting from it to your key means guessing your password, 210,000 rounds per guess.</p>
               </div>
             </li>
             <li class="rs-step">
@@ -551,7 +546,6 @@
               <div class="rs-tech">
                 <p class="rs-tech__where srv">Happens on our server</p>
                 <p>A full copy holds sealed messages, private keys locked with keys only their owners’ devices can make, and bcrypt hashes.</p>
-                <p class="rs-tech__proof"><b>Proof</b>No key on our side opens a chat, so there’s nothing in the database to steal that unlocks one.</p>
               </div>
             </li>
             <li class="rs-step">
@@ -562,7 +556,6 @@
               <div class="rs-tech">
                 <p class="rs-tech__where dev">Happens on your new phone</p>
                 <p>We send your private key still locked. The phone remakes your key from the password with PBKDF2 and opens it with AES-GCM.</p>
-                <p class="rs-tech__proof"><b>Proof</b>Reset a forgotten password and your teammates’ apps share the chats with you again. We can’t: we never had the keys.</p>
               </div>
             </li>
           </ol>

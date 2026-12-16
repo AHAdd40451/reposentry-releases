@@ -1,6 +1,6 @@
 /* RepoSentry landing: the phone apps. A drawn phone whose screen follows the feature picked on the left. */
 
-main > section.rs-mob { position: relative; padding: calc(var(--nav) + 56px) 0 120px; overflow: clip; background: var(--bg); }
+main > section.rs-mob { position: relative; height: auto; min-height: 100vh; padding: calc(var(--nav) + 56px) 0 40px; overflow: clip; background: var(--bg); }
 .rs-mob__in { width: min(100vw - 2 * var(--gut), 1280px); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5.6fr) minmax(0, 6.4fr); gap: 4vw; align-items: center; }
 
 .rs-mob__kick { margin: 0 0 18px; font: 600 15px/1.2 var(--font-text); color: var(--accent); letter-spacing: .01em; }

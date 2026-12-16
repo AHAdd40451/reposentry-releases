@@ -37,7 +37,8 @@
   const tabs = [...sec.querySelectorAll('.rs-tabs span')];
   const TAB = [2, 1, 3, 0, 4, 4]; // which tab of the bar each screen belongs to
   const DARK = new Set([2]);
-  const STEP = 5000;
+  const STEP = 2600;
+  const FIRST = 900; // coming into view: the first change comes quickly
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   sec.style.setProperty('--mob-t', `${STEP}ms`);
 
@@ -65,11 +66,11 @@
     tabs.forEach((t, k) => t.classList.toggle('on', k === TAB[at]));
   }
 
-  function play() {
+  function play(first) {
     clearTimeout(timer);
     const on = inView && !held && !reduced;
     sec.classList.toggle('is-playing', on);
-    if (on) timer = setTimeout(() => { show((at + 1) % items.length); play(); }, STEP);
+    if (on) timer = setTimeout(() => { show((at + 1) % items.length); play(); }, first ? FIRST : STEP);
   }
 
   items.forEach((li, k) => li.querySelector('button').addEventListener('click', () => {
@@ -82,6 +83,6 @@
   }));
 
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver((es) => es.forEach((e) => { inView = e.isIntersecting; play(); }), { threshold: 0.35 }).observe(sec);
+    new IntersectionObserver((es) => es.forEach((e) => { const was = inView; inView = e.isIntersecting; play(inView && !was); }), { threshold: 0.2 }).observe(sec);
   } else { inView = true; play(); }
 })();

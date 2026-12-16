@@ -13,7 +13,7 @@ const INCLUDED = [
   'Secret and push guards, install-script block',
   'GitHub Watch: malware pushes undone',
   'Running programs checked and explained by AI',
-  `${PLAN.aiChecksPerSeat} AI checks per seat each month, shared by the team`,
+  `${PLAN.aiTokensPerPerson} AI tokens for each person, every month`,
   'Alerts in Slack, Teams and Discord',
   'Company policies for every computer',
 ];
@@ -55,7 +55,7 @@ export function Pricing() {
                 </div>
                 <input type="range" min={PLAN.baseSeats} max={100} value={Math.min(seats, 100)} onChange={(e) => set(Number(e.target.value))} aria-label="People on your team" className="mt-5 w-full accent-indigo-400" />
                 <p className="mt-2 text-xs text-slate-500">
-                  {extra > 0 ? `$${PLAN.baseDollars} + ${extra} extra seat${extra === 1 ? '' : 's'} × $${PLAN.seatDollars}` : `${PLAN.baseSeats} seats included`} · {seats * PLAN.aiChecksPerSeat} AI checks a month · clients free
+                  {extra > 0 ? `$${PLAN.baseDollars} + ${extra} extra seat${extra === 1 ? '' : 's'} × $${PLAN.seatDollars}` : `${PLAN.baseSeats} seats included`} · {PLAN.aiTokensPerPerson} AI tokens each a month · clients free
                 </p>
               </div>
 
@@ -70,7 +70,7 @@ export function Pricing() {
               {INCLUDED.map((f) => <li key={f} className="flex gap-2.5 text-slate-300"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />{f}</li>)}
             </ul>
             <div className="mt-7 border-t border-white/[0.07] pt-5 text-sm text-slate-400">
-              More AI checks: {PLAN.aiPack.checks} for ${PLAN.aiPack.dollars}, any time.
+              More AI: {PLAN.aiPack.tokens} tokens for ${PLAN.aiPack.dollars}, any time.
               <br />Over 100 people? <a href={`mailto:${CONTACT_EMAIL}?subject=RepoSentry%20for%20a%20large%20team`} className="text-white underline-offset-4 hover:underline">Talk to us</a>.
             </div>
           </div>

@@ -37,7 +37,7 @@ export default function TermsPage() {
                 <li>New plans start with a {PLAN.trialDays}-day free trial. A card is needed to start it. If you cancel before the trial ends you are not charged.</li>
                 <li>After the trial the plan costs ${PLAN.baseDollars} a month for {PLAN.baseSeats} seats, plus ${PLAN.seatDollars} a month for each extra seat, billed monthly in advance in US dollars, plus any tax that applies.</li>
                 <li>Seats you add are charged straight away for the rest of the current month. If you remove seats, the unused part of the month is credited to your next invoice.</li>
-                <li>Each seat includes {PLAN.aiChecksPerSeat} AI checks a month, shared by the team. Extra AI checks can be bought in packs; unused checks do not carry over to the next month.</li>
+                <li>Each person gets {PLAN.aiTokensPerPerson} AI tokens a month; unused monthly tokens do not carry over. When someone has used theirs, the AI features stop for them until the next month or until the company buys more; everything else keeps working. The company’s owner can buy extra AI tokens in packs: they are shared by the company, are used after a person’s monthly tokens and do not expire while the plan is active. Where an AI service does not report how many tokens it used, we estimate them from the length of the text.</li>
                 <li>Payments are handled by Stripe. If a payment fails, protection and the workspace may pause until it is fixed.</li>
                 <li>We may change prices with at least 30 days’ notice. A change applies from your next billing month after the notice.</li>
               </ul>

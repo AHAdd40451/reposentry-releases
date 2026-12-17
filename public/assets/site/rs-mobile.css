@@ -66,8 +66,8 @@ main > section.rs-mob { position: relative; height: auto; min-height: 100vh; pad
 .rs-scr__head--row { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; margin: 0 -16px; padding-inline: 16px; }
 .rs-scr__head--row b { font-size: 17px; letter-spacing: -0.01em; }
 .rs-scr__head--row small { font-size: 11px; color: #16a34a; }
-.rs-av { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; color: #fff; font: 700 9px/1 var(--font-text); }
-.rs-av--lg { width: 36px; height: 36px; border-radius: 11px; font-size: 16px; }
+.rs-mob .rs-av { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; color: #fff; font: 700 9px/1 var(--font-text); }
+.rs-mob .rs-av--lg { width: 36px; height: 36px; border-radius: 11px; font-size: 16px; }
 
 /* board */
 .rs-seg { display: flex; gap: 4px; padding: 3px; border-radius: 11px; background: #e9ebef; font-size: 11.5px; font-weight: 600; }

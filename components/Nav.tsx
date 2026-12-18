@@ -5,7 +5,7 @@ import { PrimaryDownload } from '@/components/Download';
 
 const LINKS = [
   { href: '/#product', label: 'Product' },
-  { href: '/#security', label: 'Security' },
+  { href: '/security', label: 'Security' },
   { href: '/#pricing', label: 'Pricing' },
   { href: '/#faq', label: 'FAQ' },
   { href: '/scan', label: 'Free GitHub check' },

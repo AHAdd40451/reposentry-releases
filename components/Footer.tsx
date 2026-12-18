@@ -3,7 +3,7 @@ import { Logo } from './Nav';
 
 export function Footer() {
   const cols = [
-    { title: 'Product', links: [['Product tour', '/#product'], ['Security', '/#security'], ['Pricing', '/#pricing'], ['Download', '/download'], ['Free GitHub check', '/scan']] },
+    { title: 'Product', links: [['Product tour', '/#product'], ['Security', '/security'], ['Pricing', '/#pricing'], ['Download', '/download'], ['Free GitHub check', '/scan']] },
     { title: 'Company', links: [[COMPANY.short, COMPANY.site], ['Contact us', `mailto:${CONTACT_EMAIL}`], ['Release notes', `https://github.com/${RELEASES_REPO}/releases`], ['FAQ', '/#faq']] },
     { title: 'Legal', links: [['Privacy policy', '/privacy'], ['Terms of service', '/terms'], ['Refund policy', '/refunds'], ['Cookies', '/cookies'], ['Data processing', '/dpa']] },
   ];

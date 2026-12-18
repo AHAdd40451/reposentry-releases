@@ -49,7 +49,7 @@ export default function PrivacyPage() {
               </ul>
               <h3>Team workspace</h3>
               <ul>
-                <li><strong>Chat and notes are end-to-end encrypted.</strong> We store them but cannot read them: see <a href="#e2e">What we can and can’t see</a>.</li>
+                <li><strong>Notes are end-to-end encrypted; chats, project documents and the vault are encrypted in transit and at rest.</strong> See <a href="#e2e">What we can and can’t see</a>.</li>
                 <li>Tickets, comments, milestones, invoices, meetings and their files, which the company’s people (and, where the owner allows, its clients) work on together.</li>
                 <li>Calls run on our own call server. Audio, video and screens pass through it to reach the other people in the call. A call is recorded only when someone in it turns on AI notes or records it, and everyone in the call sees that it is.</li>
                 <li>Screen and camera recordings you save in Videos, with their comments, and the transcript and AI notes made from them.</li>
@@ -67,22 +67,23 @@ export default function PrivacyPage() {
           id: 'e2e', title: 'What we can and can’t see',
           body: (
             <>
-              <p>RepoSentry encrypts your chats and notes on your own computer before they are sent, with keys that never leave the computers of the people they belong to. Our servers store the result but have no key to open it.</p>
+              <p>Your notes are end-to-end encrypted: they are encrypted on your own device with keys that never leave the devices of the person they belong to, and our servers store the result with no key to open it. Chats, project documents and the vault are encrypted in transit and at rest on our servers, so they open at once on every device; our server can open them to deliver them to the people allowed to see them and for the AI features. A full description is on our <a href="/security">security page</a>.</p>
               <table>
-                <thead><tr><th>We can’t read</th><th>We can read (to run the service)</th></tr></thead>
+                <thead><tr><th>We can’t read</th><th>Our server can open (to run the service)</th></tr></thead>
                 <tbody>
                   <tr>
                     <td>
                       <ul>
-                        <li>Chat messages, in direct messages, groups and project chats</li>
-                        <li>Files and pictures sent in chat, including their names and types</li>
                         <li>Notes: their titles, text, folder names and pictures</li>
                         <li>Locked notes (also locked with your notes password)</li>
                         <li>Your private key and recovery key</li>
+                        <li>Your password</li>
                       </ul>
                     </td>
                     <td>
                       <ul>
+                        <li>Chat messages and the files and pictures sent in chat</li>
+                        <li>Project documents and vault items</li>
                         <li>Your account, company, people and roles</li>
                         <li>Tickets, comments, milestones, invoices and their files</li>
                         <li>Meetings, recordings in Videos, and AI notes from calls and videos</li>
@@ -93,23 +94,26 @@ export default function PrivacyPage() {
                   </tr>
                 </tbody>
               </table>
-              <h3>What our servers still know about chats and notes</h3>
-              <p>To deliver messages we see who is in each chat, who sent a message and when, its size, how many files it has, reactions, read receipts, and who was mentioned (so they can be notified, without the text). For notes we see how many you have, their sizes, dates, folders and whether they are pinned, locked or deleted.</p>
-              <h3>How the keys work</h3>
+              <h3>How chats, documents and the vault are protected</h3>
               <ul>
-                <li>Each person has a key pair made on their computer. The private key stays in the computer’s keychain. A copy is stored on our servers locked with a <strong>recovery key</strong> that only you have, so you can open your chats and notes on a new computer.</li>
-                <li>Each chat has its own key, sent to each member locked to their key pair. When someone leaves a chat or the company, the next message makes a new key they don’t get.</li>
-                <li>Files in chat and pictures in notes are each encrypted with their own key before they are uploaded.</li>
-                <li>We use standard, well-reviewed methods: AES-256-GCM, P-256 elliptic-curve keys and HKDF, built into the operating system’s browser engine.</li>
+                <li>They travel over HTTPS (TLS) and are encrypted with AES-256-GCM before they are saved, so the database holds only unreadable text.</li>
+                <li>The key that does this is locked by Amazon Web Services Key Management Service (KMS) and kept only in our server’s memory. Every use of it is recorded in an audit log.</li>
+                <li>Files are stored in a private bucket encrypted with a KMS key and opened only through short-lived signed links.</li>
+                <li>Our staff do not look at your content, except when you ask us to for support or when the law requires it.</li>
               </ul>
+              <h3>How the notes keys work</h3>
+              <ul>
+                <li>Each person has a key pair made on their device. The private key stays in the device’s keychain. A copy is stored on our servers locked with a <strong>recovery key</strong> that only you have, so you can open your notes on a new computer.</li>
+                <li>Notes and the pictures in them are encrypted with AES-256-GCM before they are uploaded, using P-256 elliptic-curve keys and HKDF built into the operating system’s browser engine.</li>
+              </ul>
+              <h3>Chats from before 18 December 2026</h3>
+              <p>Until 18 December 2026 chats were end-to-end encrypted too. When a member of a chat opens an up-to-date app, it gives our server that chat’s key, and our server opens the older messages and files once and stores them with the encryption described above. Chats whose keys every member has lost can’t be opened by anyone.</p>
               <h3>Limits you should know about</h3>
               <ul>
-                <li><strong>We can’t recover your key.</strong> If you lose your recovery key and every computer you use, notes you wrote can’t be opened by anyone. Chats come back when a teammate’s app shares their keys again.</li>
+                <li><strong>We can’t recover your key.</strong> If you lose your recovery key and every computer you use, notes you wrote can’t be opened by anyone.</li>
                 <li><strong>Public keys pass through our servers.</strong> RepoSentry doesn’t yet show “safety numbers” to compare in person, so you are trusting us to hand out the right public keys.</li>
-                <li><strong>Your own computer can read them.</strong> The app keeps recent messages on your computer to open quickly, and anyone who can use your unlocked computer can see them.</li>
-                <li><strong>Things you choose to share leave the encryption.</strong> Turning a message into a ticket, speaking instead of typing (the recording is sent to be written out and is not kept), or copying text elsewhere sends that content to us like any other ticket or request.</li>
-                <li>Messages and notes saved before encryption arrived: notes are encrypted by the app the next time you open Notes. Chat messages sent before then stay as they were stored. Pictures added to notes before then are not re-encrypted.</li>
-                <li>Older versions of the app can’t read encrypted chats until they update.</li>
+                <li><strong>Your own device can read them.</strong> The app keeps recent messages and notes on your device to open quickly, and anyone who can use your unlocked device can see them.</li>
+                <li><strong>Things you choose to share leave the encryption.</strong> Turning a note into a ticket, speaking instead of typing (the recording is sent to be written out and is not kept), or copying text elsewhere sends that content to us like any other ticket or request.</li>
               </ul>
             </>
           ),
@@ -183,9 +187,10 @@ export default function PrivacyPage() {
           id: 'security', title: 'How we protect it',
           body: (
             <ul>
-              <li>Chats and notes are end-to-end encrypted on your computer, so a break-in at our servers would not expose them (see <a href="#e2e">What we can and can’t see</a>).</li>
+              <li>Notes are end-to-end encrypted on your device. Chats, project documents and the vault are encrypted at rest with AES-256-GCM, with the key held in AWS Key Management Service (see <a href="#e2e">What we can and can’t see</a>).</li>
               <li>All traffic is encrypted in transit (HTTPS/TLS).</li>
               <li>Files are kept in a private storage bucket encrypted at rest (AES-256) and opened only through short-lived signed links.</li>
+              <li>Our servers’ disks and nightly database backups are encrypted, backups are kept in a separate storage bucket and tested by restoring them every month, and every action on our cloud account is recorded in an audit log. More on our <a href="/security">security page</a>.</li>
               <li>Passwords are stored as one-way hashes. Sign-in tokens and encryption keys on your computer are kept in the operating system’s keychain.</li>
               <li>Each company’s data is kept apart from every other company’s, and access inside our team is limited to those who need it.</li>
             </ul>

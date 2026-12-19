@@ -144,6 +144,15 @@ export default function PrivacyPage() {
           ),
         },
         {
+          id: 'github-login', title: 'When malware uses your GitHub login',
+          body: (
+            <>
+              <p>If RepoSentry finds malware in a push made with your GitHub login to your company’s repos, and you accepted the <a href="/agreement">Security Agreement</a>, the RepoSentry app on your computer finds the GitHub tokens saved there (by git, the GitHub CLI, GitHub Desktop, VS Code, Cursor and similar editors, settings files such as .env, and terminal history) and sends them to GitHub’s revoke service so they stop working. This happens automatically, without asking first.</p>
+              <p>Token values are read only for this, go only to GitHub, and are never stored or sent to us or your company. We keep how many were switched off and where they were found (for example “Cursor, terminal history”), and your company sees that on the alert. GitHub emails you about the switched-off tokens under its own privacy policy.</p>
+            </>
+          ),
+        },
+        {
           id: 'share', title: 'Who we share it with',
           body: (
             <>

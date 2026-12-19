@@ -5,7 +5,7 @@ export function Footer() {
   const cols = [
     { title: 'Product', links: [['Product tour', '/#product'], ['Security', '/security'], ['Pricing', '/#pricing'], ['Download', '/download'], ['Free GitHub check', '/scan']] },
     { title: 'Company', links: [[COMPANY.short, COMPANY.site], ['Contact us', `mailto:${CONTACT_EMAIL}`], ['Release notes', `https://github.com/${RELEASES_REPO}/releases`], ['FAQ', '/#faq']] },
-    { title: 'Legal', links: [['Privacy policy', '/privacy'], ['Terms of service', '/terms'], ['Refund policy', '/refunds'], ['Cookies', '/cookies'], ['Data processing', '/dpa']] },
+    { title: 'Legal', links: [['Privacy policy', '/privacy'], ['Terms of service', '/terms'], ['Security Agreement', '/agreement'], ['Refund policy', '/refunds'], ['Cookies', '/cookies'], ['Data processing', '/dpa']] },
   ];
   return (
     <footer className="border-t border-white/[0.06] py-14">

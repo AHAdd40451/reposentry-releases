@@ -256,7 +256,19 @@
       odo.setAttribute('aria-label', '$' + v);
     };
     odo.textContent = '';
+    // Two plans: Personal (just you, a set price) or Team (priced by the slider).
+    let plan = 'team';
+    const plans = [...price.querySelectorAll('.rs-calc__plans button')];
+    const perksBy = [...price.querySelectorAll('.rs-calc__perks [data-team]')];
     const setCalc = () => {
+      price.classList.toggle('is-me', plan === 'me');
+      plans.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.plan === plan)));
+      perksBy.forEach((li) => { li.textContent = li.dataset[plan]; });
+      if (plan === 'me') {
+        sum.textContent = 'Just you, on up to 2 computers. Hiring? Make a company any time.';
+        setOdo(5);
+        return;
+      }
       const n = +range.value, m = monthly(n), pos = (n - 1) / 59;
       outP.textContent = n; bubble.textContent = n;
       range.setAttribute('aria-valuetext', `${n} ${n === 1 ? 'person' : 'people'}, $${m} a month`);
@@ -268,7 +280,9 @@
     const card = price.querySelector('.rs-calc');
     card.addEventListener('pointermove', (e) => { const r = card.getBoundingClientRect(); card.style.setProperty('--mx', (e.clientX - r.left) + 'px'); card.style.setProperty('--my', (e.clientY - r.top) + 'px'); card.style.setProperty('--sp-o', 1); });
     card.addEventListener('pointerleave', () => card.style.setProperty('--sp-o', 0));
-    range.addEventListener('input', setCalc); setCalc();
+    range.addEventListener('input', setCalc);
+    plans.forEach((b) => b.addEventListener('click', () => { plan = b.dataset.plan; setCalc(); }));
+    setCalc();
     // marquee rows run on two copies of their words
     price.querySelectorAll('.rs-marq__row').forEach((row) => { row.innerHTML += row.innerHTML.replace(/<span>/g, '<span aria-hidden="true">'); });
     const dark = price.querySelector('.rs-price__dark'), calc = price.querySelector('.rs-calc');

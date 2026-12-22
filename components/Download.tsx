@@ -81,6 +81,7 @@ export function PrimaryDownload({ className = 'btn-primary' }: { className?: str
 /** Both platforms, this computer's first and marked. Every button downloads the newest installer directly. */
 export function DownloadPanel() {
   const { release, mac, msi, exe } = useLatestRelease();
+  const total = useDownloadCount();
   const [os, setOs] = useState<OS>('other');
   useEffect(() => setOs(detectOS()), []);
 
@@ -112,28 +113,31 @@ export function DownloadPanel() {
 
   return (
     <div>
-      <div className="grid gap-5 md:grid-cols-2">
-        {cards.map((c) => (
-          <div key={c.id} className={`glass relative flex flex-col p-7 ${os === c.id ? 'ring-2 ring-brand-400/60' : ''}`}>
-            {os === c.id && <span className="absolute right-5 top-5 rounded-full bg-brand-500/15 px-2.5 py-1 text-[11px] font-medium text-brand-300">Your computer</span>}
-            <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/[0.06] text-white"><c.icon className="h-6 w-6" /></span>
-            <h3 className="mt-5 text-2xl font-semibold text-white">{c.title}</h3>
-            <p className="mt-1 text-sm text-slate-400">{c.note}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a href={c.href} className={os === c.id || os === 'other' ? 'btn-primary' : 'btn-ghost'}><DownloadIcon className="h-4 w-4" />{c.label}</a>
-              {c.size ? <span className="text-xs text-slate-500">{mb(c.size)}</span> : null}
+      <div className="rs-get__cards">
+        {cards.map((c) => {
+          // This computer's card is the dark one (like the pricing calculator); before we know, both look the same.
+          const mine = os === c.id;
+          return (
+            <div key={c.id} className={`rs-get__card${mine ? ' is-mine' : ''}`}>
+              {mine && <span className="rs-get__tag">Your computer</span>}
+              <span className="rs-get__icon"><c.icon aria-hidden="true" /></span>
+              <h3 className="rs-get__title">{c.title}</h3>
+              <p className="rs-get__note">{c.note}</p>
+              <div className="rs-get__act">
+                <a href={c.href} className={`btn ${mine || os === 'other' ? 'btn--primary' : 'btn--secondary'} rs-get__btn`}><DownloadIcon aria-hidden="true" />{c.label}</a>
+                {c.size ? <span className="rs-get__size">{mb(c.size)}</span> : null}
+              </div>
+              <p className="rs-get__ok">✓ {c.trust}</p>
+              {c.alt && <a href={c.alt.href} className="rs-get__alt">{c.alt.label}</a>}
             </div>
-            <p className="mt-4 text-xs text-emerald-400/90">✓ {c.trust}</p>
-            {c.alt && <a href={c.alt.href} className="mt-2 inline-block text-sm text-slate-400 underline-offset-4 hover:text-white hover:underline">{c.alt.label}</a>}
-          </div>
-        ))}
+          );
+        })}
       </div>
-      <div className="mt-6 flex justify-center"><DownloadCount /></div>
-      {release && (
-        <p className="mt-3 text-center text-sm text-slate-500">
-          Version {release.tag_name.replace(/^v/, '')} · released {new Date(release.published_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })} · the app updates itself
-        </p>
-      )}
+      <p className="rs-get__meta">
+        {release && <>Version {release.tag_name.replace(/^v/, '')} · released {new Date(release.published_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })} · the app updates itself</>}
+        {release && total ? ' · ' : null}
+        {total ? <>{total.toLocaleString('en-US')} {total === 1 ? 'download' : 'downloads'}</> : null}
+      </p>
     </div>
   );
 }
@@ -165,18 +169,21 @@ export function MobilePanel() {
   ];
   if (phone === 'android') cards.reverse();
   return (
-    <div className="grid gap-5 md:grid-cols-2">
-      {cards.map((c) => (
-        <div key={c.id} className={`glass relative flex flex-col p-7 ${phone === c.id ? 'ring-2 ring-brand-400/60' : ''}`}>
-          {phone === c.id && <span className="absolute right-5 top-5 rounded-full bg-brand-500/15 px-2.5 py-1 text-[11px] font-medium text-brand-300">Your phone</span>}
-          <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/[0.06] text-white">{c.id === 'ios' ? <Apple className="h-6 w-6" /> : <Smartphone className="h-6 w-6" />}</span>
-          <h3 className="mt-5 text-2xl font-semibold text-white">{c.title}</h3>
-          <p className="mt-1 text-sm text-slate-400">{c.note}</p>
-          <div className="mt-6"><a href={c.href} className={phone === c.id || !phone ? 'btn-primary' : 'btn-ghost'}><DownloadIcon className="h-4 w-4" />{c.label}</a></div>
-          <p className="mt-4 text-xs text-emerald-400/90">✓ {c.trust}</p>
-          {c.id === 'android' && <p className="mt-2 text-xs leading-relaxed text-slate-500">Open the downloaded file. If your phone asks, allow installs from your browser, then tap Install.</p>}
-        </div>
-      ))}
+    <div className="rs-get__cards">
+      {cards.map((c) => {
+        const mine = phone === c.id;
+        return (
+          <div key={c.id} className={`rs-get__card${mine ? ' is-mine' : ''}`}>
+            {mine && <span className="rs-get__tag">Your phone</span>}
+            <span className="rs-get__icon">{c.id === 'ios' ? <Apple aria-hidden="true" /> : <Smartphone aria-hidden="true" />}</span>
+            <h3 className="rs-get__title">{c.title}</h3>
+            <p className="rs-get__note">{c.note}</p>
+            <div className="rs-get__act"><a href={c.href} className={`btn ${mine || !phone ? 'btn--primary' : 'btn--secondary'} rs-get__btn`}><DownloadIcon aria-hidden="true" />{c.label}</a></div>
+            <p className="rs-get__ok">✓ {c.trust}</p>
+            {c.id === 'android' && <p className="rs-get__fine">Open the downloaded file. If your phone asks, allow installs from your browser, then tap Install.</p>}
+          </div>
+        );
+      })}
     </div>
   );
 }

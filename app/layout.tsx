@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://reposentry.coderivals.ltd'),
   title: 'RepoSentry: the secure workspace for software teams',
   description:
-    'Tickets the AI writes and checks against real code, chat, calls, meetings, a client portal with milestones, and protection that stops malicious repos before they run. $10 a month for 5 people.',
+    'Tickets the AI writes and checks against real code, chat, calls, meetings, a client portal with milestones, and protection that stops malicious repos before they run. $5 a month for just you, $10 for a team of 5.',
   openGraph: {
     title: 'RepoSentry: the secure workspace for software teams',
     description: 'Board, AI checks, chat, calls, clients and milestones, with every computer protected.',

@@ -19,20 +19,18 @@ export function CopyForAi({ text }: { text: string }) {
     setTimeout(() => setCopied(false), 2500);
   };
   return (
-    <div className="glass-strong overflow-hidden">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/[0.08] px-5 py-4">
-        <div className="min-w-0 flex-1">
-          <p className="font-semibold text-white">The whole platform, in one block</p>
-          <p className="text-sm text-slate-400">Copy it into ChatGPT, Claude or any AI and ask it anything about how RepoSentry keeps you safe.</p>
+    <div className="rs-ai">
+      <div className="rs-ai__head">
+        <div>
+          <p className="rs-ai__title">The whole platform, in one block</p>
+          <p className="rs-ai__sub">Copy it into ChatGPT, Claude or any AI and ask it anything about how RepoSentry keeps you safe.</p>
         </div>
-        <button type="button" onClick={() => void copy()} className="btn-primary !px-4 !py-2 text-sm">
-          {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+        <button type="button" onClick={() => void copy()} className="btn btn--primary rs-ai__btn">
+          {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
           {copied ? 'Copied' : 'Copy for AI'}
         </button>
       </div>
-      <pre id="ai-summary" className="max-h-[420px] overflow-auto whitespace-pre-wrap px-5 py-4 font-mono text-[12.5px] leading-relaxed text-slate-300">
-        {text}
-      </pre>
+      <pre id="ai-summary" className="rs-ai__text">{text}</pre>
     </div>
   );
 }

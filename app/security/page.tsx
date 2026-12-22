@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import {
-  Bot, Cloud, CreditCard, Database, FileLock2, GitBranch, KeyRound, Laptop, Lock, MessagesSquare, Phone, ShieldCheck, UserCheck,
+  Bot, CreditCard, Database, FileLock2, GitBranch, KeyRound, Laptop, Lock, MessagesSquare, Phone, ShieldCheck, UserCheck,
 } from 'lucide-react';
-import { Nav } from '@/components/Nav';
-import { Footer } from '@/components/Footer';
+import type { Viewport } from 'next';
 import { CopyForAi } from '@/components/CopyForAi';
-import { COMPANY, CONTACT_EMAIL } from '@/lib/config';
+import { SiteSupport } from '@/components/SiteSupport';
+import { API_URL, COMPANY, CONTACT_EMAIL } from '@/lib/config';
+import { elsewhere, homeParts } from '@/lib/home';
 
 export const metadata: Metadata = {
   title: 'Security at RepoSentry: how every part keeps you safe',
@@ -168,90 +169,75 @@ ${LIMITS.map((x) => `- ${x}`).join('\n')}
 REPORT A SECURITY PROBLEM
 Email ${CONTACT_EMAIL}. Privacy policy: https://reposentry.coderivals.ltd/privacy. Data processing terms: https://reposentry.coderivals.ltd/dpa.`;
 
+export const viewport: Viewport = { themeColor: '#ffffff' };
+
+/** How every part is protected, on the landing page's kit (its header and footer). */
 export default function SecurityPage() {
+  const part = homeParts();
   return (
     <>
-      <Nav />
-      <main className="relative overflow-hidden pb-24 pt-36">
-        <div className="grid-bg pointer-events-none absolute inset-0" />
-        <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[120px]" />
-        <div className="container-x relative">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow border-emerald-400/30 bg-emerald-500/10 text-emerald-200"><ShieldCheck className="h-3.5 w-3.5" />Security</p>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">How RepoSentry keeps you safe</h1>
-            <p className="mt-4 text-lg text-slate-400">
-              Every part of the app, what protects it, and what we use behind the scenes. Plainly, including what we can and can’t see.
-            </p>
-          </div>
+      <header className="nav nav--centre" dangerouslySetInnerHTML={{ __html: part('head') + '<link rel="stylesheet" href="/assets/site/rs-check.css"><link rel="stylesheet" href="/assets/site/rs-sec.css">' + elsewhere(part('header')) }} />
+      {/* Not the kit's full-screen sections: an ordinary page. */}
+      <main id="top">
+        <div className="rs-check">
+          <section className="wrap rs-check__hero" aria-labelledby="sec-h">
+            <p className="rs-check__eyebrow"><ShieldCheck aria-hidden="true" />Security</p>
+            <h1 id="sec-h" className="rs-check__title">How RepoSentry <span>keeps you safe.</span></h1>
+            <p className="rs-check__lead">Every part of the app, what protects it, and what we use behind the scenes. Plainly, including what we can and can’t see.</p>
+          </section>
 
-          <div className="mx-auto mt-12 max-w-4xl"><CopyForAi text={AI_SUMMARY} /></div>
+          <section className="wrap rs-sec__ai" aria-label="Copy for AI"><CopyForAi text={AI_SUMMARY} /></section>
 
-          <section id="glance" className="mx-auto mt-20 max-w-5xl scroll-mt-28">
-            <h2 className="h2 text-center">Who can read what</h2>
-            <div className="glass mt-8 overflow-x-auto">
-              <table className="w-full min-w-[640px] text-left text-sm">
-                <thead className="text-slate-400">
-                  <tr className="border-b border-white/[0.08]"><th className="px-5 py-3 font-medium">What</th><th className="px-5 py-3 font-medium">How it’s protected</th><th className="px-5 py-3 font-medium">Who can read it</th></tr>
-                </thead>
+          <section id="glance" className="wrap rs-sec__block" aria-labelledby="glance-h">
+            <h2 id="glance-h" className="rs-check__h2">Who can read what</h2>
+            <div className="rs-sec__table">
+              <table>
+                <thead><tr><th>What</th><th>How it’s protected</th><th>Who can read it</th></tr></thead>
                 <tbody>
                   {AT_A_GLANCE.map(([what, how, who]) => (
-                    <tr key={what} className="border-b border-white/[0.05] last:border-0">
-                      <td className="px-5 py-3.5 font-medium text-white">{what}</td>
-                      <td className="px-5 py-3.5 text-slate-300">{how}</td>
-                      <td className="px-5 py-3.5 text-slate-400">{who}</td>
-                    </tr>
+                    <tr key={what}><td>{what}</td><td>{how}</td><td>{who}</td></tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </section>
 
-          <nav aria-label="Parts of the app" className="mx-auto mt-16 flex max-w-5xl flex-wrap justify-center gap-2">
-            {PARTS.map((p) => (
-              <a key={p.id} href={`#${p.id}`} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-sm text-slate-300 transition hover:border-white/20 hover:text-white">
-                <p.icon className="h-3.5 w-3.5 text-emerald-300" />{p.title.split(':')[0]}
-              </a>
-            ))}
-          </nav>
-
-          <div className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-2">
-            {PARTS.map((p) => (
-              <section key={p.id} id={p.id} className="glass scroll-mt-28 p-7">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-500/15"><p.icon className="h-5 w-5 text-emerald-300" /></span>
-                <h2 className="mt-4 text-xl font-semibold tracking-tight text-white">{p.title}</h2>
-                <p className="mt-1.5 text-slate-400">{p.lead}</p>
-                <ul className="mt-5 space-y-2.5">
-                  {p.points.map((x) => (
-                    <li key={x} className="flex gap-2.5 text-sm leading-relaxed text-slate-300">
-                      <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />{x}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
-
-          <section id="limits" className="mx-auto mt-20 max-w-3xl scroll-mt-28">
-            <h2 className="h2 text-center">Honest limits</h2>
-            <p className="mt-3 text-center text-slate-400">What this doesn’t do, so you can decide with the full picture.</p>
-            <ul className="glass mt-8 space-y-3 p-7">
-              {LIMITS.map((x) => (
-                <li key={x} className="flex gap-2.5 text-slate-300"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />{x}</li>
+          <section className="wrap rs-sec__block" aria-labelledby="parts-h">
+            <h2 id="parts-h" className="rs-check__h2">Every part, and what protects it</h2>
+            <nav aria-label="Parts of the app" className="rs-sec__chips">
+              {PARTS.map((p) => <a key={p.id} href={`#${p.id}`}><p.icon aria-hidden="true" />{p.title.split(':')[0]}</a>)}
+            </nav>
+            <div className="rs-sec__parts">
+              {PARTS.map((p) => (
+                <section key={p.id} id={p.id} className="rs-sec__part">
+                  <span className="rs-sec__icon"><p.icon aria-hidden="true" /></span>
+                  <h3>{p.title}</h3>
+                  <p className="rs-sec__lead">{p.lead}</p>
+                  <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
+                </section>
               ))}
-            </ul>
+            </div>
           </section>
 
-          <section id="report" className="mx-auto mt-20 max-w-3xl scroll-mt-28 text-center">
-            <Cloud className="mx-auto h-6 w-6 text-emerald-300" />
-            <h2 className="h2 mt-3">Found a security problem?</h2>
-            <p className="mt-3 text-slate-400">
-              Email <a href={`mailto:${CONTACT_EMAIL}`} className="text-white underline-offset-4 hover:underline">{CONTACT_EMAIL}</a> with what you found and how to see it. Please give us a chance to fix it before telling others.
-              More detail in our <a href="/privacy" className="text-white underline-offset-4 hover:underline">privacy policy</a> and <a href="/dpa" className="text-white underline-offset-4 hover:underline">data processing terms</a>.
+          <section id="limits" className="wrap rs-sec__block" aria-labelledby="limits-h">
+            <div className="rs-sec__limits">
+              <h2 id="limits-h">Honest limits</h2>
+              <p>What this doesn’t do, so you can decide with the full picture.</p>
+              <ul>{LIMITS.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          </section>
+
+          <section id="report" className="wrap rs-sec__block rs-sec__report" aria-labelledby="report-h">
+            <h2 id="report-h" className="rs-check__h2">Found a security problem?</h2>
+            <p>
+              Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with what you found and how to see it. Please give us a chance to fix it before telling others.
+              More detail in our <a href="/privacy">privacy policy</a> and <a href="/dpa">data processing terms</a>.
             </p>
           </section>
         </div>
       </main>
-      <Footer />
+      <footer className="footer closing" id="contact" aria-labelledby="close-h" dangerouslySetInnerHTML={{ __html: elsewhere(part('footer')) + part('scripts') }} />
+      <SiteSupport api={API_URL} />
     </>
   );
 }

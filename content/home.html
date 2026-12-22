@@ -644,13 +644,23 @@
   <section class="rs-price" id="pricing" aria-labelledby="price-h">
     <div class="rs-price__dark" aria-hidden="true"></div>
     <div class="wrap rs-price__head">
-      <h2 id="price-h" class="rs-price__title">One plan. <span>Every part of RepoSentry.</span></h2>
-      <p class="rs-price__lead">No tiers and nothing to unlock. The board, chat, calls, clients, invoices and repo checks, for everyone on your team.</p>
+      <h2 id="price-h" class="rs-price__title">Just you, or your team. <span>Every part of RepoSentry.</span></h2>
+      <p class="rs-price__lead">Nothing to unlock. The board, chat, calls, clients, invoices and repo checks are in both plans.</p>
     </div>
     <div class="wrap">
       <div class="rs-calc">
         <span class="rs-calc__spot" aria-hidden="true"></span>
         <div class="rs-calc__left">
+          <div class="rs-calc__plans" role="group" aria-label="Plan">
+            <button type="button" data-plan="me" aria-pressed="false">Just me</button>
+            <button type="button" data-plan="team" aria-pressed="true">A team</button>
+          </div>
+          <div class="rs-calc__me">
+            <p class="rs-calc__label">Your own workspace, no team</p>
+            <div class="rs-calc__people"><output>1</output><span>person</span></div>
+            <p class="rs-calc__note">Up to 2 computers protected, with your own projects, clients, milestones and invoices. Make a company whenever you hire.</p>
+          </div>
+          <div class="rs-calc__team">
           <label class="rs-calc__label" for="seats">How many people are on your team?</label>
           <div class="rs-calc__people"><output id="seats-out" for="seats">5</output><span>people</span></div>
           <div class="rs-calc__slider">
@@ -659,6 +669,7 @@
             <div class="rs-calc__ticks" aria-hidden="true"><span>1</span><span>15</span><span>30</span><span>45</span><span>60</span></div>
           </div>
           <p class="rs-calc__note" id="calc-note">$10 covers your first 5 people. Each person after that is $3 a month. Clients are always free and never take a seat.</p>
+          </div>
         </div>
         <div class="rs-calc__right">
           <div>
@@ -666,7 +677,7 @@
             <p class="rs-calc__sum"><span id="price-sum">Want more people? Each extra person is only $3 a month.</span></p>
           </div>
           <ul class="rs-calc__perks">
-            <li>7 days free</li><li>Cancel any time</li><li>Clients free</li><li>1M AI tokens per person a month</li>
+            <li>7 days free</li><li>Cancel any time</li><li>Clients free</li><li data-team="1M AI tokens per person a month" data-me="1M AI tokens a month">1M AI tokens per person a month</li>
           </ul>
           <div class="rs-calc__go">
             <a class="btn btn--primary rs-calc__btn" href="/download" data-dl>Download RepoSentry</a>
@@ -687,7 +698,7 @@
       <h2 id="close-h" class="rs-foot__title"><span class="rs-foot__ln"><span>Run your next project</span></span><span class="rs-foot__ln rs-foot__ln--b"><span>in RepoSentry.</span></span></h2>
       <div class="rs-foot__act">
         <a class="rs-close__btn" href="/download" data-dl><span>Download RepoSentry</span><i aria-hidden="true"></i></a>
-        <p class="rs-foot__fine"><a href="/download" data-dl>Download for Windows or Mac</a> · <a href="#mobile">iPhone and Android</a><br>$10 a month for 5 people, $3 for each extra person.</p>
+        <p class="rs-foot__fine"><a href="/download" data-dl>Download for Windows or Mac</a> · <a href="#mobile">iPhone and Android</a><br>$5 a month for just you, or $10 for a team of 5.</p>
       </div>
     </div>
     <div class="wrap rs-foot__row">

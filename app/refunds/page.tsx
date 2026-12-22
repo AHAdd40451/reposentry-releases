@@ -12,7 +12,7 @@ export default function RefundsPage() {
       sections={[
         {
           id: 'trial', title: 'The free trial',
-          body: <p>Every new plan starts with {PLAN.trialDays} days free. A card is needed to start, but nothing is charged during the trial. Cancel before it ends and you pay nothing at all.</p>,
+          body: <p>Your first plan starts with {PLAN.trialDays} days free, with no card needed. Nothing is charged during the trial; if you don’t add a card before it ends, you pay nothing at all. Another company you start later has no free trial and starts when you add a card.</p>,
         },
         {
           id: 'monthly', title: 'Monthly payments',

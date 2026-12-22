@@ -22,7 +22,7 @@ Security plus an all-in-one workspace (the user's own words: "security + all in 
 - GitHub repos linked to projects for the AI checks.
 
 ## Capabilities and Constraints
-- Price (from lib/config.ts): $10 a month covers 5 people; each extra person is $3 a month; clients are free; 7-day free trial started inside the app with a card; 50 AI checks per seat; 250 extra AI checks for $5.
+- Price (from lib/config.ts): Personal is $5 a month for one person on up to 2 computers (their own workspace, no team); the team plan is $10 a month for 5 people; each extra person is $3 a month; clients are free; 7-day free trial started inside the app with no card (a second company starts when a card is added); 50 AI checks per seat; 250 extra AI checks for $5.
 - Windows 10 and 11 today (Git installed); Mac app coming soon.
 - Repos are scanned on the computer; only the few suspicious lines go to the AI, never the codebase. Owners see results, never code.
 - Chat and notes are end-to-end encrypted; a recovery key restores them on a new computer and cannot be reset by RepoSentry.

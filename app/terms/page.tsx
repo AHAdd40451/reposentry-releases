@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Legal } from '@/components/Legal';
-import { COMPANY, CONTACT_EMAIL, PLAN } from '@/lib/config';
+import { COMPANY, CONTACT_EMAIL, PERSONAL, PLAN } from '@/lib/config';
 
 export const metadata: Metadata = { title: 'Terms of service · RepoSentry', description: 'The terms for using RepoSentry.' };
 
@@ -24,7 +24,8 @@ export default function TermsPage() {
           body: (
             <ul>
               <li>The person who starts the plan is its owner and can add team members and clients and make other people owners.</li>
-              <li>Each team member, including owners, uses one seat. Clients do not use seats.</li>
+              <li>On the team plan, each team member, including owners, uses one seat. Clients do not use seats.</li>
+              <li>The personal plan is for one person working on their own: it has no team members and no seats, and covers up to {PERSONAL.computers} computers. You can add clients, and you can start a team plan for a company at any time.</li>
               <li>Keep passwords safe and do not share accounts. You are responsible for what happens under your accounts, and for telling us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> if you think one was misused.</li>
             </ul>
           ),
@@ -34,10 +35,15 @@ export default function TermsPage() {
           body: (
             <>
               <ul>
-                <li>New plans start with a {PLAN.trialDays}-day free trial. A card is needed to start it. If you cancel before the trial ends you are not charged.</li>
-                <li>After the trial the plan costs ${PLAN.baseDollars} a month for {PLAN.baseSeats} seats, plus ${PLAN.seatDollars} a month for each extra seat, billed monthly in advance in US dollars, plus any tax that applies.</li>
-                <li>Seats you add are charged straight away for the rest of the current month. If you remove seats, the unused part of the month is credited to your next invoice.</li>
-                <li>Each person gets {PLAN.aiTokensPerPerson} AI tokens a month; unused monthly tokens do not carry over. When someone has used theirs, the AI features stop for them until the next month or until the company buys more; everything else keeps working. The company’s owner can buy extra AI tokens in packs: they are shared by the company, are used after a person’s monthly tokens and do not expire while the plan is active. Where an AI service does not report how many tokens it used, we estimate them from the length of the text.</li>
+                <li>Your first plan starts with a {PLAN.trialDays}-day free trial. No card is needed to start it; add one before the trial ends to keep going. If you don’t, nothing is charged and the plan stops. Another company you start later has no free trial: it starts when you add a card.</li>
+                <li>After the trial, plans are billed monthly in advance in US dollars, plus any tax that applies:
+                  <ul>
+                    <li>Team: ${PLAN.baseDollars} a month for {PLAN.baseSeats} seats, plus ${PLAN.seatDollars} a month for each extra seat.</li>
+                    <li>Personal: ${PERSONAL.dollars} a month for one person, on up to {PERSONAL.computers} computers.</li>
+                  </ul>
+                </li>
+                <li>On the team plan, seats you add are charged straight away for the rest of the current month. If you remove seats, the unused part of the month is credited to your next invoice.</li>
+                <li>Each person gets {PLAN.aiTokensPerPerson} AI tokens a month; unused monthly tokens do not carry over. When someone has used theirs, the AI features stop for them until the next month or until more are bought; everything else keeps working. The account’s owner (the company’s owner, or the person on a personal plan) can buy extra AI tokens in packs: on a team plan they are shared by the company. Packs are used after a person’s monthly tokens and do not expire while the plan is active. Where an AI service does not report how many tokens it used, we estimate them from the length of the text.</li>
                 <li>Payments are handled by Stripe. If a payment fails, protection and the workspace may pause until it is fixed.</li>
                 <li>We may change prices with at least 30 days’ notice. A change applies from your next billing month after the notice.</li>
               </ul>

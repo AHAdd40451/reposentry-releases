@@ -48,16 +48,32 @@
     <div class="wrap">
       <div class="rs-hv">
         <div class="rs-hv__main">
-          <a class="rs-alert" href="#security" data-rise><span class="rs-alert__dot"></span><b>750+ poisoned repos</b> used in fake job interviews in 2026<span class="rs-alert__go">See how it works →</span></a>
-        <h1 id="hero-h" class="rs-hero__title" aria-label="Hackers start with your developer’s laptop. RepoSentry, built on Rust, stops them there.">
-          <span class="rs-line"><span class="rs-w">Hackers</span> <span class="rs-w">start</span> <span class="rs-w">with</span></span>
-          <span class="rs-line"><span class="rs-w">your</span> <span class="rs-w">developer’s</span> <span class="rs-w">laptop.</span></span>
-          <span class="rs-line"><span class="rs-w">RepoSentry</span> <span class="rs-w rs-brush"><span>(built on Rust)</span></span></span>
-          <span class="rs-line rs-hv__answer"><span class="rs-w">stops</span> <span class="rs-w">them</span> <span class="rs-w">there</span><span class="rs-dot" aria-hidden="true">.</span></span>
+        <h1 id="hero-h" class="rs-hero__title" aria-label="Five apps in one platform. Secured, and built on Rust.">
+          <span class="rs-line"><span class="rs-w">Five</span> <span class="rs-w">apps</span></span>
+          <span class="rs-line"><span class="rs-w">in</span> <span class="rs-w">one</span> <span class="rs-w">platform.</span></span>
+          <span class="rs-line rs-hv__answer"><span class="rs-w">Secured</span><span class="rs-dot" aria-hidden="true">.</span> <span class="rs-w rs-brush"><span>(built on Rust)</span></span></span>
         </h1>
+          <p class="rs-hv__lede" data-rise>Your board, chat, calls, screen videos and clients live in one app. And every repo your team clones is checked before it can run.</p>
+          <div class="rs-hv__go" data-rise><a class="btn btn--primary" href="/download" data-dl>Start 7 days free</a><a class="link" href="/pricing">See pricing</a></div>
         </div>
-        <div class="rs-hv__side" data-rise>
-          <p class="rs-hv__lede">In the AI era, attacks come through the people who write your code. One poisoned repo on one laptop opens your GitHub, your servers and every client project.</p>
+        <div class="rs-apps" data-rise aria-label="The five apps RepoSentry replaces">
+          <ul class="rs-apps__list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"/></svg><span><b>Board</b><em>Tickets the AI writes and checks</em></span><s>Jira</s></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg><span><b>Chat</b><em>Encrypted, with your team and clients</em></span><s>Slack</s></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h12v10H3zM15 11l6-3.5v9L15 13z"/></svg><span><b>Calls</b><em>Video meetings with AI notes</em></span><s>Google Meet</s></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM10 9l5 3-5 3z"/></svg><span><b>Videos</b><em>Screen and camera recordings</em></span><s>Loom</s></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 19c.5-3 2.6-5 5.5-5s5 2 5.5 5M16 11a2.5 2.5 0 1 0 0-5M16 14c2.7 0 4.8 1.8 5.500 5"/></svg><span><b>Clients</b><em>Milestones and invoices, no cut</em></span><s>Upwork</s></li>
+          </ul>
+          <p class="rs-apps__sum"><span>Those apps, for 5 people</span><s>$224 a month</s></p>
+          <p class="rs-apps__new"><span>All of it in RepoSentry</span><b>$10 a month</b></p>
+        </div>
+      </div>
+      <div class="rs-safe5" data-rise>
+        <div class="rs-safe5__say">
+          <a class="rs-alert" href="#security"><span class="rs-alert__dot"></span><b>750+ poisoned repos</b> used in fake job interviews in 2026<span class="rs-alert__go">See how it works →</span></a>
+          <h2 class="rs-safe5__title">Hackers start with your developer’s laptop. RepoSentry stops them there.</h2>
+          <p class="rs-hv__lede">One poisoned repo on one laptop opens your GitHub, your servers and every client project. None of those five apps looks for it. This one does.</p>
+        </div>
           <div class="rs-heist" aria-label="A developer clones a take-home test, its install script tries to send their keys and passwords away, and RepoSentry blocks it">
             <div class="rs-heist__bar"><i></i><i></i><i></i><span>James’s laptop</span><b class="rs-heist__state">RepoSentry · Guarding</b></div>
             <ol class="rs-heist__term"></ol>
@@ -70,18 +86,6 @@
               <span class="rs-heist__wall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 9.5 4-1.2 7-5 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>Blocked by RepoSentry</span>
             </div>
           </div>
-        </div>
-      </div>
-      <div class="rs-claim" data-rise>
-        <p><b>Stop paying five companies for one job.</b> They charge per seat, per feature, per app. RepoSentry <mark class="m-blue">checks every repo before it runs</mark> and gives you the rest at one fair price:</p>
-        <ul class="rs-claim__list">
-          <li>Tickets the AI writes and checks, without the <s>Jira</s> bill</li>
-          <li><mark class="m-green">Encrypted chat</mark>, without the <s>Slack</s> bill</li>
-          <li>Calls with AI notes, without the <s>Google Meet</s> bill</li>
-          <li>Screen recordings, without the <s>Loom</s> bill</li>
-          <li>A client portal that takes no cut, unlike <s>Upwork</s></li>
-        </ul>
-        <p>Five people pay <s>$224</s> a month for those apps. With us it's <mark class="m-violet">$10 a month</mark>.</p>
       </div>
       <div class="rs-hero__foot" data-rise>
         <div class="rs-rust">
@@ -704,7 +708,7 @@
     <div class="wrap rs-foot__row">
       <a class="rs-foot__mail" href="mailto:reposentry@coderivals.ltd">reposentry@coderivals.ltd</a>
       <nav class="rs-foot__links" aria-label="Footer">
-        <a href="#app">How it works</a><a href="#security">Security</a><a href="#clients">Clients</a><a href="#pricing">Pricing</a><a href="/scan">Free repo check</a><a href="/security">Security details</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/cookies">Cookies</a><a href="/dpa">DPA</a>
+        <a href="#app">How it works</a><a href="#security">Security</a><a href="#clients">Clients</a><a href="/pricing">Pricing</a><a href="/scan">Free repo check</a><a href="/security">Security details</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/cookies">Cookies</a><a href="/dpa">DPA</a>
       </nav>
       <span class="rs-foot__copy">&copy; 2026 Code Rivals Ltd</span>
     </div>

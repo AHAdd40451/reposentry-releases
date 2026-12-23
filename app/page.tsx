@@ -9,11 +9,12 @@ import { homeParts } from '@/lib/home';
  * and their insides are never hydrated, so the kit's scripts can work on them freely.
  */
 export const metadata: Metadata = {
-  title: 'RepoSentry: secure workspace for software houses',
-  description: 'Board with AI checks, client portal, encrypted chat and calls, and a malware check on every repo your team clones. $5 a month for just you, $10 for a team of 5.',
+  title: 'RepoSentry: five apps in one secure platform for software teams',
+  description: 'Board, encrypted chat, video calls, screen recordings and a client portal in one app, with every repo your team clones checked for malware. $5 a month for just you, $10 for a team of 5.',
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'RepoSentry: secure workspace for software houses',
-    description: 'The board, the clients and the calls in one app, with every cloned repo checked before it runs.',
+    title: 'RepoSentry: five apps in one secure platform',
+    description: 'Board, chat, calls, videos and clients in one app, with every cloned repo checked before it runs.',
     type: 'website',
     images: [{ url: '/og.png', width: 1200, height: 630, alt: 'RepoSentry' }],
   },

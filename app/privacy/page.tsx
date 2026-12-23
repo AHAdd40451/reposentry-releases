@@ -58,7 +58,7 @@ export default function PrivacyPage() {
               <h3>Support and this website</h3>
               <ul>
                 <li>Messages you send to our support chat or by email.</li>
-                <li>This website uses no analytics, no advertising and no tracking cookies. We count how many times the app is downloaded without recording who downloaded it. Our servers keep short-lived logs, including IP addresses, to keep the service secure.</li>
+                <li>This website uses no advertising and no tracking cookies. We count page visits ourselves, with no outside analytics company: the page, the site that linked to it, a campaign tag if the link had one, and the type of device. To count a visitor once a day, your IP address and browser are turned into a scrambled code with a key that is thrown away every day, so the code can’t be traced back to you or linked to another day. Your IP address is not saved with it. If your browser asks sites not to track you, your visit isn’t counted. We also count how many times the app is downloaded, with the browser type, and without recording who downloaded it. Our servers keep short-lived logs, including IP addresses, to keep the service secure.</li>
               </ul>
             </>
           ),

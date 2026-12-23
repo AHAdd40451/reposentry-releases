@@ -21,3 +21,11 @@ export const elsewhere = (html: string) =>
   html
     .replace(/(class="nav__logo" href=)"#top"/, '$1"/"')
     .replace(/href="#(?!top")([\w-]+)"/g, 'href="/#$1"');
+
+/** One section of the home page by its id, to show it on a page of its own. */
+export function homeSection(main: string, id: string) {
+  const start = main.search(new RegExp(`<section [^>]*id="${id}"`));
+  const end = main.indexOf('</section>', start);
+  if (start < 0 || end < 0) throw new Error(`The home page has no section "${id}".`);
+  return main.slice(start, end + '</section>'.length);
+}

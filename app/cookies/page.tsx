@@ -13,7 +13,8 @@ export default function CookiesPage() {
           id: 'site', title: 'This website',
           body: (
             <ul>
-              <li>We do not use analytics, advertising or tracking cookies, and we do not use cookies to recognise you across visits.</li>
+              <li>We do not use analytics, advertising or tracking cookies, and we do not recognise you from one day to the next.</li>
+              <li>We count page visits on our own server without cookies and without saving anything in your browser. The <a href="/privacy">privacy policy</a> says what is counted.</li>
               <li>If you use the support chat, your browser keeps a small token in its local storage so the conversation is still there when you come back. You can clear it at any time in your browser’s settings.</li>
               <li>The download page asks GitHub for the latest version of the app, and the download button counts the download without recording who you are. GitHub may keep its own logs of that request.</li>
             </ul>

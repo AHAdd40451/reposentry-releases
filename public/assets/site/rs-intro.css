@@ -1138,3 +1138,44 @@ html:not(.rs-js) .rs-vault__bar, .rs-still .rs-vault__bar { display: none; }
 .rs-vault__skip { margin-top: 14px; padding: 7px 14px; border: 0; border-radius: 99px; background: color-mix(in oklab, var(--ink) 7%, var(--bg)); color: var(--ink); font: 500 13px/1 var(--font-text); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .3s ease, background-color .2s ease, visibility 0s .3s; }
 .rs-vault__skip:hover { background: color-mix(in oklab, var(--ink) 12%, var(--bg)); }
 .rs-vault.is-locked .rs-vault__skip { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+/* ---------- The hero sells the platform first: five apps in one card, then what keeps it safe ---------- */
+.rs-hv__main > .rs-hv__lede { max-width: 46ch; font-size: clamp(17px, 1.35vw, 20px); }
+.rs-hv__go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.rs-apps { padding: 10px; border-radius: 24px; background: color-mix(in oklab, var(--ink) 4%, var(--bg)); }
+.rs-apps__list { list-style: none; margin: 0; padding: 6px 20px; border-radius: 16px; background: var(--bg); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent); }
+.rs-apps__list li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 0; }
+.rs-apps__list li + li { border-top: 1px solid color-mix(in oklab, var(--ink) 8%, transparent); }
+.rs-apps__list svg { width: 22px; height: 22px; color: var(--accent); }
+.rs-apps__list b { display: block; font: 600 17px/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
+.rs-apps__list em { display: block; margin-top: 2px; font: 400 14px/1.35 var(--font-text); color: var(--muted); }
+.rs-apps s { font: 500 14px/1.2 var(--font-text); color: var(--muted); text-decoration-color: #e5484d; text-decoration-thickness: 1.5px; white-space: nowrap; }
+.rs-apps__sum, .rs-apps__new { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0; padding: 12px 20px 0; font: 400 15px/1.3 var(--font-text); color: var(--muted); }
+.rs-apps__new { padding: 6px 20px 12px; color: var(--ink); }
+.rs-apps__new b { font: 600 24px/1.1 var(--font-display); letter-spacing: -0.03em; white-space: nowrap; }
+.rs-safe5 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 480px); gap: 32px 64px; align-items: center; width: min(100%, 1440px); margin: 32px auto 0; }
+.rs-safe5__say { display: grid; gap: 20px; justify-items: start; }
+.rs-safe5__title { margin: 0; max-width: 20ch; font: 600 clamp(28px, 3vw, 46px)/1.08 var(--font-display); letter-spacing: -0.035em; text-wrap: balance; }
+.rs-safe5__say .rs-hv__lede { max-width: 52ch; }
+@media (max-width: 899px) { .rs-safe5 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 699px) { .rs-apps__list { padding-inline: 14px; } .rs-apps__sum, .rs-apps__new { padding-inline: 14px; } }
+
+/* ---------- /pricing: the home page's plans and comparison, then the questions people ask before paying ---------- */
+main > section.rs-price.is-settled { min-height: 0; padding-top: calc(var(--nav) + 88px); padding-bottom: 64px; }
+main > section.is-settled > .rs-price__head { grid-template-columns: minmax(0, 1fr); align-items: flex-start; justify-items: start; gap: 20px; }
+/* On this page the comparison keeps the same edges as the price above it. */
+main > section.is-settled ~ .rs-stack > .wrap { width: min(var(--container, 1280px), calc(100% - 2 * var(--gutter, 24px))); max-width: none; }
+.is-settled .rs-price__title, .is-settled .rs-price__lead { justify-self: start; text-align: left; }
+.is-settled .rs-price__lead { max-width: 60ch; }
+.is-settled .rs-price__title { font-size: clamp(40px, 5vw, 76px); }
+main > section.rs-faq { height: auto; min-height: 0; padding: 96px 0 120px; }
+.rs-faq h2 { margin: 0 0 24px; font: 700 clamp(28px, 2.6vw, 40px)/1.05 var(--font-display); letter-spacing: -0.04em; }
+.rs-faq__in { width: min(100%, 820px); margin-inline: auto; }
+main > section.rs-faq > .wrap { display: block; }
+.rs-faq details { border-top: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); }
+.rs-faq details:last-child { border-bottom: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); }
+.rs-faq summary { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; cursor: pointer; list-style: none; font: 600 18px/1.35 var(--font-display); color: var(--ink); }
+.rs-faq summary::-webkit-details-marker { display: none; }
+.rs-faq summary::after { content: "+"; color: var(--accent); font-weight: 500; }
+.rs-faq details[open] summary::after { content: "–"; }
+.rs-faq details p { margin: 0; padding: 0 0 22px; max-width: 68ch; font: 400 16px/1.6 var(--font-text); color: color-mix(in oklab, var(--ink) 72%, var(--bg)); }

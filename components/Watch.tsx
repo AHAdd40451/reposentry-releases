@@ -60,6 +60,15 @@ function viewerId() {
   return id;
 }
 
+/** The person whose video it is opens it from the app or an email with #mine: this browser isn't counted as a viewer. */
+function isMine(slug: string) {
+  if (window.location.hash === '#mine') {
+    store(`rs_mine_${slug}`, '1');
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  return store(`rs_mine_${slug}`) === '1';
+}
+
 /** The share page for a recorded video: anyone with the link can watch, react and comment. */
 export function Watch() {
   const [slug, setSlug] = useState('');
@@ -70,6 +79,7 @@ export function Watch() {
     const fromPath = window.location.pathname.match(/^\/v\/([A-Za-z0-9]{6,32})\/?$/)?.[1];
     const s = fromPath ?? new URLSearchParams(window.location.search).get('id') ?? '';
     setSlug(s);
+    if (s) isMine(s);
     try { setPassword(sessionStorage.getItem(`rs_vpw_${s}`) ?? ''); } catch { /* ignore */ }
     if (!s) setState({ kind: 'missing' });
   }, []);
@@ -215,7 +225,8 @@ function Player({ data, slug, headers, onComment }: { data: Data; slug: string; 
   }, []);
 
   const ping = useCallback(() => {
-    fetch(`${API_URL}/public/videos/${slug}/view`, { method: 'POST', headers: { ...headers, 'content-type': 'application/json' }, body: JSON.stringify({ viewer: viewerId(), watchedSec: Math.round(watched.current) }), keepalive: true }).catch(() => {});
+    if (isMine(slug)) return;
+    fetch(`${API_URL}/public/videos/${slug}/view`, { method: 'POST', headers: { ...headers, 'content-type': 'application/json' }, body: JSON.stringify({ viewer: viewerId(), watchedSec: Math.round(watched.current), name: store('rs_viewer_name')?.slice(0, 60) || undefined }), keepalive: true }).catch(() => {});
   }, [slug, headers]);
 
   useEffect(() => {
@@ -382,9 +393,18 @@ function Player({ data, slug, headers, onComment }: { data: Data; slug: string; 
           ) : (
             <div className="grid h-full place-items-center p-6 text-center">
               <div>
-                <Loader2 className="mx-auto h-8 w-8 animate-spin text-brand-300" />
-                <p className="mt-4 font-medium text-white">Getting the video ready…</p>
-                <p className="mt-1 text-sm text-slate-400">It was just recorded. This page starts playing as soon as it’s ready.</p>
+                {data.status === 'failed' ? (
+                  <>
+                    <p className="font-medium text-white">This video can’t be played</p>
+                    <p className="mt-1 text-sm text-slate-400">The file couldn’t be read. Ask {data.author.name} to upload it again.</p>
+                  </>
+                ) : (
+                  <>
+                    <Loader2 className="mx-auto h-8 w-8 animate-spin text-brand-300" />
+                    <p className="mt-4 font-medium text-white">Getting the video ready…</p>
+                    <p className="mt-1 text-sm text-slate-400">It was just added. This page starts playing as soon as it’s ready.</p>
+                  </>
+                )}
               </div>
             </div>
           )}

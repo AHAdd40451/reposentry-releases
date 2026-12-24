@@ -1,6 +1,6 @@
 import { SiteSupport } from './SiteSupport';
 import { API_URL, COMPANY, CONTACT_EMAIL, LEGAL_UPDATED } from '@/lib/config';
-import { elsewhere, homeParts } from '@/lib/home';
+import { elsewhere, homeParts, fresh } from '@/lib/home';
 
 export type LegalSection = { id: string; title: string; body: React.ReactNode };
 
@@ -12,7 +12,7 @@ export function Legal({ title, intro, sections }: { title: string; intro: React.
   const part = homeParts();
   return (
     <>
-      <header className="nav nav--centre" dangerouslySetInnerHTML={{ __html: part('head') + '<link rel="stylesheet" href="/assets/site/rs-legal.css">' + elsewhere(part('header')) }} />
+      <header className="nav nav--centre" dangerouslySetInnerHTML={{ __html: part('head') + fresh('<link rel="stylesheet" href="/assets/site/rs-legal.css">') + elsewhere(part('header')) }} />
       {/* Not the kit's full-screen sections: an ordinary page. */}
       <main id="top">
         <div className="rs-legal">

@@ -1132,24 +1132,24 @@ main > section.rs-faq > .wrap { display: block; }
 .rs-faq summary::after { content: "+"; color: var(--accent); font-weight: 500; }
 .rs-faq details[open] summary::after { content: "–"; }
 .rs-faq details p { margin: 0; padding: 0 0 22px; max-width: 68ch; font: 400 16px/1.6 var(--font-text); color: color-mix(in oklab, var(--ink) 72%, var(--bg)); }
-/* The hero's list: the app you drop, and what replaces it */
-.rs-hv { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); align-items: center; }
-.rs-swap__head, .rs-swap__list li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: center; }
-.rs-swap__head { margin: 0; padding-bottom: 12px; font: 500 14px/1.3 var(--font-text); color: var(--muted); }
-.rs-swap__head span:last-child { display: flex; align-items: center; gap: 8px; color: var(--ink); }
-.rs-swap__list { list-style: none; margin: 0; padding: 0; }
-.rs-swap__list li { padding: 13px 0; border-top: 1px solid var(--line); }
-.rs-swap__old { display: flex; align-items: center; gap: 14px; font: 500 16px/1.2 var(--font-text); color: var(--muted); }
-.rs-swap__old i { position: relative; display: grid; place-items: center; flex: none; width: 44px; height: 44px; }
-.rs-swap__old img { width: 36px; height: 36px; object-fit: contain; }
-.rs-swap__old i::after { content: ""; position: absolute; left: -4px; right: -4px; top: calc(50% - 1.25px); height: 2.5px; border-radius: 2px; background: #e5484d; box-shadow: 0 0 0 1px var(--bg); transform: rotate(-45deg); }
-.rs-swap__old s { text-decoration-color: #e5484d; text-decoration-thickness: 1.5px; }
-.rs-swap__none { min-height: 40px; font-size: 15px; }
-.rs-swap__new b { display: block; font: 600 19px/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
-.rs-swap__new em { display: block; margin-top: 2px; font: 400 15px/1.35 var(--font-text); color: var(--muted); }
-@media (max-width: 1199px) { .rs-hv { grid-template-columns: minmax(0, 1fr); } .rs-swap { max-width: 640px; } }
+/* The hero's boxes: the app you drop, and what replaces it */
+.rs-hv { grid-template-columns: minmax(0, 1fr) minmax(0, 600px); align-items: center; }
+.rs-swap__head { margin: 0 0 16px; font: 600 20px/1.3 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
+.rs-swap__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rs-swap__list li { --box: #f4f4f4; display: flex; flex-direction: column; padding: 20px 22px; border-radius: 18px; background: var(--box); color: var(--ink); }
+.rs-swap__old { display: flex; align-items: center; gap: 14px; min-height: 48px; margin-bottom: 14px; font: 500 17px/1.2 var(--font-text); color: var(--muted); }
+.rs-swap__old i { position: relative; display: grid; place-items: center; flex: none; width: 48px; height: 48px; }
+.rs-swap__old i img { width: 40px; height: 40px; object-fit: contain; }
+.rs-swap__old i::after { content: ""; position: absolute; left: -5px; right: -5px; top: calc(50% - 1.5px); height: 3px; border-radius: 2px; background: #e5484d; box-shadow: 0 0 0 1.5px var(--box); transform: rotate(-45deg); }
+.rs-swap__old s { text-decoration-color: #e5484d; text-decoration-thickness: 2px; }
+.rs-swap__list b { font: 600 26px/1.15 var(--font-display); letter-spacing: -0.03em; }
+.rs-swap__list em { margin-top: 5px; font: 400 16px/1.35 var(--font-text); color: var(--muted); }
+.rs-swap__list .is-only { --box: var(--accent); color: #fff; }
+.rs-swap__list .is-only .rs-swap__old, .rs-swap__list .is-only em { color: #fff; }
+@media (min-width: 1200px) and (max-width: 1479px) { .rs-hv { grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 40px 48px; } .rs-hero--v2 .rs-hero__title { font-size: 4.9vw; } .rs-swap__list li { padding: 18px; } .rs-swap__list em { font-size: 15px; } }
+@media (max-width: 1199px) { .rs-hv { grid-template-columns: minmax(0, 1fr); } .rs-swap { max-width: 720px; width: 100%; } }
 @media (max-width: 699px) {
-  .rs-swap__head, .rs-swap__list li { grid-template-columns: 130px minmax(0, 1fr); gap: 14px; }
-  .rs-swap__old { gap: 8px; font-size: 14px; } .rs-swap__old i { width: 34px; height: 34px; } .rs-swap__old img { width: 28px; height: 28px; }
-  .rs-swap__none { font-size: 14px; } .rs-swap__new b { font-size: 17px; } .rs-swap__new em { font-size: 14px; }
+  .rs-swap__list { gap: 10px; } .rs-swap__list li { padding: 16px; border-radius: 16px; }
+  .rs-swap__old { gap: 9px; margin-bottom: 10px; font-size: 14px; } .rs-swap__old i { width: 36px; height: 36px; } .rs-swap__old i img { width: 30px; height: 30px; }
+  .rs-swap__list b { font-size: 21px; } .rs-swap__list em { font-size: 14px; }
 }

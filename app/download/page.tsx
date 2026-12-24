@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { DownloadPanel, MobilePanel } from '@/components/Download';
 import { SiteSupport } from '@/components/SiteSupport';
 import { API_URL } from '@/lib/config';
-import { elsewhere, homeParts } from '@/lib/home';
+import { elsewhere, homeParts, fresh } from '@/lib/home';
 
 export const metadata: Metadata = { title: 'Download RepoSentry' };
 export const viewport: Viewport = { themeColor: '#ffffff' };
@@ -18,7 +18,7 @@ export default function DownloadPage() {
   const part = homeParts();
   return (
     <>
-      <header className="nav nav--centre" dangerouslySetInnerHTML={{ __html: part('head') + '<link rel="stylesheet" href="/assets/site/rs-check.css"><link rel="stylesheet" href="/assets/site/rs-get.css">' + elsewhere(part('header')) }} />
+      <header className="nav nav--centre" dangerouslySetInnerHTML={{ __html: part('head') + fresh('<link rel="stylesheet" href="/assets/site/rs-check.css"><link rel="stylesheet" href="/assets/site/rs-get.css">') + elsewhere(part('header')) }} />
       {/* Not the kit's full-screen sections: an ordinary page. */}
       <main id="top">
         <div className="rs-check">

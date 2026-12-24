@@ -1,0 +1,52 @@
+/* What RepoSentry is: the product film. A tile comes up under the question and grows until it fills the screen (rs-film.js
+   sets --s, the tile's size, and --y, how far down it still is). Without script, or with motion turned off, it stands still at full size. */
+main > section.rs-film { position: relative; height: auto; padding: 0; --h: 1; --hm: 1; }
+.rs-film__stage { --edge: 16px; --top: calc(var(--nav) + 20px); position: relative; display: flex; flex-direction: column; align-items: center; gap: 48px; padding: calc(var(--nav) + 48px) var(--edge) 72px; }
+.rs-film__say { width: min(100%, 1280px); text-align: center; }
+.rs-film__title { margin: 0; font: 500 clamp(40px, 5vw, 78px)/1.02 var(--font-display); letter-spacing: -0.045em; color: var(--ink); }
+.rs-film__sub { margin: 20px auto 0; max-width: 56ch; font: 400 19px/1.5 var(--font-text); color: var(--muted); text-wrap: balance; }
+.rs-film__tile {
+  position: relative; flex: none; aspect-ratio: 16 / 9; width: min(100%, (100vh - var(--top) - var(--edge)) * 16 / 9); overflow: hidden;
+  border-radius: 22px; background: #eceef2; box-shadow: 0 0 0 1px rgb(18 18 18 / .08), 0 40px 90px -40px rgb(18 18 18 / .4);
+}
+.rs-film__tile video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* the way in: sound is the visitor's choice, and the silent preview can always be stopped */
+.rs-film__ctl { position: absolute; inset: auto 0 0 0; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 20px 28px; pointer-events: none; }
+.rs-film__ctl button { pointer-events: auto; cursor: pointer; border: 0; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 54px; border-radius: 999px; font: 500 17px/1 var(--font-text); transition: background-color .2s ease, transform .2s ease; }
+.rs-film__ctl button:active { transform: scale(.97); }
+.rs-film__ctl button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--accent); }
+.rs-film__play { padding: 0 26px 0 22px; background: var(--accent); color: #fff; box-shadow: 0 14px 34px -12px rgb(18 18 18 / .55); }
+.rs-film__play:hover { background: color-mix(in oklab, var(--accent) 86%, #000); }
+.rs-film__play em { font-style: normal; opacity: .8; font-variant-numeric: tabular-nums; }
+.rs-film__hold { width: 54px; background: rgb(62 62 68 / .86); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); }
+.rs-film__hold:hover { background: #121212; }
+.rs-film__hold[hidden], .rs-film.is-watching .rs-film__ctl { display: none; }
+.rs-film__hold .is-go, .rs-film__hold.is-held .is-stop { display: none; } .rs-film__hold.is-held .is-go { display: block; }
+/* running without sound, because the browser hasn't allowed it yet: the button says so, and a click anywhere on the film does it */
+.rs-film__play .is-mute, .rs-film.is-silent .rs-film__play .is-play { display: none; } .rs-film.is-silent .rs-film__play .is-mute { display: inline; }
+.rs-film.is-silent .rs-film__tile { cursor: pointer; }
+.rs-film.is-silent .rs-film__play { animation: rs-film-ring 2.4s ease-out infinite; }
+@keyframes rs-film-ring { 0% { box-shadow: 0 14px 34px -12px rgb(18 18 18 / .55), 0 0 0 0 rgb(37 104 243 / .65); } 70%, 100% { box-shadow: 0 14px 34px -12px rgb(18 18 18 / .55), 0 0 0 20px rgb(37 104 243 / 0); } }
+@media (prefers-reduced-motion: reduce) { .rs-film.is-silent .rs-film__play { animation: none; } }
+.rs-film__at { position: absolute; left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; }
+
+/* the chat button steps aside while the film is watched: it sits where the full screen button is */
+body:has(.rs-film.is-onscreen.is-watching) .rsc { visibility: hidden; }
+
+@media (min-width: 900px) {
+  .rs-film--live { height: 250vh !important; --h: 2.5 !important; }
+  .rs-film--live .rs-film__stage { position: sticky; top: 0; height: 100vh; overflow: clip; padding-block: 0; display: block; }
+  .rs-film--live .rs-film__say { position: absolute; left: 50%; top: calc(var(--nav) + 6vh); padding-inline: 24px; transform: translate3d(-50%, var(--up, 0px), 0); opacity: var(--say, 1); }
+  .rs-film--live .rs-film__tile { position: absolute; left: 50%; top: var(--top); width: min(100% - 2 * var(--edge), (100vh - var(--top) - var(--edge)) * 16 / 9);
+    transform-origin: 50% 0; transform: translate3d(-50%, var(--y, 50vh), 0) scale(var(--s, .5)); will-change: transform; }
+  .rs-film--live .rs-film__at { top: 100vh; }      /* where a link to the film lands: the tile at its full size */
+}
+@media (max-width: 899px) {
+  main > section.rs-film { min-height: 0 !important; }      /* the kit makes every section a full screen tall: too much air under a small tile */
+  .rs-film__stage { gap: 32px; padding: 72px var(--gut) 64px; }
+  .rs-film__title { font-size: 38px; } .rs-film__sub { margin-top: 14px; font-size: 17px; }
+  .rs-film__tile { width: 100%; border-radius: 16px; transform-origin: 50% 0; transform: scale(var(--s, 1)); }
+}
+@media (max-width: 599px) {
+  .rs-film__ctl { padding: 0 12px 12px; gap: 8px; } .rs-film__ctl button { height: 44px; font-size: 15px; } .rs-film__hold { width: 44px; } .rs-film__play { padding: 0 18px 0 14px; }
+}

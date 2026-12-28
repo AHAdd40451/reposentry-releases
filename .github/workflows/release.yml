@@ -10,9 +10,9 @@
 #
 # SSL.com eSigner code signing (so Windows shows "Code Rivals Ltd" as the publisher):
 #   Secret   ES_USERNAME, ES_PASSWORD, CREDENTIAL_ID, ES_TOTP_SECRET
-#   Tauri runs the sign script on the app .exe before it is packed into the installers,
-#   then on the setup .exe, its uninstaller and the .msi, before the update files are made.
-#   Each file uses one eSigner signing from the plan's monthly allowance.
+#   Signings cost money: 240 a YEAR for all our apps together. A release uses 2: the app .exe and the setup .exe.
+#   The installer's helper DLLs reuse the copies signed in v1.4.53. There is no .msi (it cost 4 more).
+#   Runs only with owner_said_yes=true. dry_run=true makes a test build: nothing signed, nothing published.
 #
 # macOS signing (Developer ID Application: CODE RIVALS LTD) and notarization:
 #   Secret   APPLE_CERTIFICATE (base64 .p12), APPLE_CERTIFICATE_PASSWORD, APPLE_SIGNING_IDENTITY
@@ -25,7 +25,7 @@
 #            public half is in desktop/src-tauri/tauri.conf.json → plugins.updater.pubkey)
 #
 # Release: Actions → "Release desktop app" → Run workflow → version 1.0.0
-#   or: gh workflow run release.yml -f version=1.0.0
+#   or: gh workflow run release.yml -f version=1.0.0 -f owner_said_yes=true   (test: -f dry_run=true)
 name: Release desktop app
 
 on:
@@ -39,6 +39,14 @@ on:
         default: main
       allow_unsigned:
         description: 'Allow an unsigned build (testing only)'
+        type: boolean
+        default: false
+      owner_said_yes:
+        description: 'The owner clearly said yes to THIS release (signing costs money: 2 of 240 a year, shared by all apps)'
+        type: boolean
+        default: false
+      dry_run:
+        description: 'Test build: signs nothing and publishes nothing'
         type: boolean
         default: false
       macos:
@@ -61,7 +69,16 @@ jobs:
       DASHBOARD_URL: ${{ vars.DASHBOARD_URL || 'https://admin.reposentry.coderivals.ltd' }}
       HAS_SIGNER: ${{ secrets.ES_USERNAME != '' && secrets.ES_PASSWORD != '' && secrets.CREDENTIAL_ID != '' && secrets.ES_TOTP_SECRET != '' }}
       ALLOW_UNSIGNED: ${{ github.event.inputs.allow_unsigned }}
+      DRY_RUN: ${{ github.event.inputs.dry_run }}
+      OWNER_SAID_YES: ${{ github.event.inputs.owner_said_yes }}
     steps:
+      - name: Has the owner said yes?
+        shell: bash
+        working-directory: .
+        run: |
+          if [ "$DRY_RUN" = "true" ] || [ "$OWNER_SAID_YES" = "true" ]; then exit 0; fi
+          echo "::error::This release signs with SSL.com, which costs money. Ask the owner first, then run it with -f owner_said_yes=true. For a test build use -f dry_run=true."; exit 1
+
       - name: Check out private source (read-only deploy key)
         uses: actions/checkout@v4
         with:
@@ -129,6 +146,14 @@ jobs:
             'TSA_URL=http://ts.ssl.com',
             'TSA_LEGACY_URL=http://ts.ssl.com/legacy')
 
+          # The installer's helper DLLs were signed in an earlier release: take them from there instead of signing them again.
+          $old = Join-Path $env:RUNNER_TEMP 'signed-release.exe'
+          Invoke-WebRequest 'https://github.com/AHAdd40451/reposentry-releases/releases/download/v1.4.53/RepoSentry_1.4.53_x64-setup.exe' -OutFile $old
+          7z e $old "-o$env:RUNNER_TEMP\signed-helpers" '$PLUGINSDIR\*.dll' -y | Out-Null
+          Get-ChildItem "$env:RUNNER_TEMP\signed-helpers" -Filter *.dll -ErrorAction SilentlyContinue | ForEach-Object {
+            if ((Get-AuthenticodeSignature $_.FullName).Status -ne 'Valid') { Remove-Item $_.FullName } else { Write-Output "signed helper: $($_.Name)" }
+          }
+
           # Tauri calls this for every Windows file it signs. Secrets come from the environment,
           # never from the command line Tauri prints. Java is called directly so cmd.exe can't
           # mangle special characters in the password.
@@ -136,12 +161,39 @@ jobs:
           @'
           param([Parameter(Mandatory)][string]$File)
           $ErrorActionPreference = 'Stop'
+          $name = Split-Path $File -Leaf
+          # Signings cost money (240 a year for all our apps): only the app .exe and the setup .exe get one.
+          # Tauri also hands over the installer's helper DLLs and its uninstaller.
+          if ($name -notlike '*.exe') {
+            $copy = Join-Path $env:RUNNER_TEMP "signed-helpers\$name"
+            if (Test-Path -LiteralPath $copy) {
+              # A helper we signed in an earlier release: use that copy when it is the same file. Signing only
+              # changes the checksum and the certificate entry in the header, and adds the signature at the end.
+              function Plain([string]$p, [int]$len) {
+                $b = [IO.File]::ReadAllBytes($p); $pe = [BitConverter]::ToInt32($b, 60)
+                $dir = if ([BitConverter]::ToUInt16($b, $pe + 24) -eq 0x20b) { 168 } else { 152 }
+                [Array]::Clear($b, $pe + 88, 4); [Array]::Clear($b, $pe + $dir, 8)
+                [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($b, 0, $len))
+              }
+              $len = (Get-Item -LiteralPath $File).Length
+              if ((Get-Item -LiteralPath $copy).Length -gt $len -and (Plain $File $len) -eq (Plain $copy $len)) {
+                Copy-Item -LiteralPath $copy -Destination $File -Force
+                Write-Host "Reused the signed copy of $name (no signing used)"; exit 0
+              }
+            }
+            Write-Host "Not signed, to save signings: $name"; exit 0
+          }
+          $log = Join-Path $env:RUNNER_TEMP 'signings.log'
+          if ($env:DRY_RUN -eq 'true') { Add-Content $log $name; Write-Host "Test build: would sign $name"; exit 0 }
           $tool = Join-Path $env:RUNNER_TEMP 'CodeSignTool'
           $java = Join-Path $tool 'jdk-11.0.2\bin\java.exe'
           $jar = Get-ChildItem (Join-Path $tool 'jar') -Filter 'code_sign_tool-*.jar' | Select-Object -First 1
           $env:CODE_SIGN_TOOL_PATH = $tool
-          Write-Host "Signing $(Split-Path $File -Leaf)"
+          Write-Host "Signing $name"
           for ($try = 1; $try -le 3; $try++) {
+            # A hard stop: two files, with room for two more tries. Each try may use a signing.
+            if ((Test-Path $log) -and @(Get-Content $log).Count -ge 4) { Write-Error 'Stopped: this build already used 4 signings'; exit 1 }
+            Add-Content $log $name
             Push-Location $tool
             try {
               $out = & $java -Xmx1024M -jar $jar.FullName sign "-username=$env:ES_USERNAME" "-password=$env:ES_PASSWORD" "-credential_id=$env:CREDENTIAL_ID" "-totp_secret=$env:ES_TOTP_SECRET" "-input_file_path=$File" '-override=true' 2>&1 | Out-String
@@ -179,12 +231,15 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           projectPath: src/desktop
-          tagName: ${{ env.TAG }}
-          releaseName: RepoSentry ${{ env.TAG }}
+          # Only the .exe installer: the .msi needs a second signed app .exe and a signing of its own.
+          args: --bundles nsis
+          # A test build makes no release.
+          tagName: ${{ github.event.inputs.dry_run != 'true' && env.TAG || '' }}
+          releaseName: ${{ github.event.inputs.dry_run != 'true' && format('RepoSentry {0}', env.TAG) || '' }}
           includeUpdaterJson: true
           updaterJsonPreferNsis: true
           releaseBody: |
-            **Windows:** download the `-setup.exe` installer below (or the `.msi` for IT deployment).
+            **Windows:** download the `-setup.exe` installer below.
             **Mac:** download the `.dmg`, open it and drag RepoSentry to Applications (Apple Silicon and Intel).
 
             Sign in with the account details from your purchase email.
@@ -196,17 +251,23 @@ jobs:
         if: env.HAS_SIGNER == 'true'
         shell: pwsh
         run: |
-          # Check the installers and the app .exe packed inside each of them
+          # Check the installer and the app .exe packed inside it
           # (the copy left in target/release is not the one that ships).
           $setup = Get-ChildItem src-tauri/target/release/bundle/nsis -Filter *-setup.exe -File | Select-Object -First 1
-          $msi = Get-ChildItem src-tauri/target/release/bundle/msi -Filter *.msi -File | Select-Object -First 1
-          if (-not $setup -or -not $msi) { Write-Output "::error::The setup .exe or .msi is missing"; exit 1 }
+          if (-not $setup) { Write-Output "::error::The setup .exe is missing"; exit 1 }
           $out = Join-Path $env:RUNNER_TEMP 'unpacked'
           7z x $setup.FullName "-o$out\nsis" -y | Out-Null
-          Start-Process msiexec.exe -Wait -ArgumentList @('/a', "`"$($msi.FullName)`"", '/qn', "TARGETDIR=`"$out\msi`"")
           $inner = @(Get-ChildItem $out -Recurse -File -Filter reposentry.exe)
-          if ($inner.Count -lt 2) { Write-Output "::error::Could not find the app .exe inside both installers (found $($inner.Count))"; exit 1 }
-          $files = @($setup, $msi) + $inner
+          if ($inner.Count -lt 1) { Write-Output "::error::Could not find reposentry.exe inside the installer"; exit 1 }
+          # The helper DLLs that ship: signed copies are reused, so say so if one has none (Tauri was updated).
+          Get-ChildItem $out -Recurse -File -Filter *.dll | Where-Object { $_.FullName -like '*PLUGINSDIR*' } | ForEach-Object {
+            if ((Get-AuthenticodeSignature $_.FullName).Status -ne 'Valid') { Write-Output "::warning::$($_.Name) in the installer isn't signed" } else { Write-Output "helper signed: $($_.Name)" }
+          }
+          $log = Join-Path $env:RUNNER_TEMP 'signings.log'
+          $used = if (Test-Path $log) { @(Get-Content $log).Count } else { 0 }
+          Write-Output "eSigner signings used by this build: $used"
+          if ($env:DRY_RUN -eq 'true') { Write-Output "Test build: a real release would use the signings above"; exit 0 }
+          $files = @($setup) + $inner
           $bad = 0
           foreach ($f in $files) {
             $s = Get-AuthenticodeSignature -FilePath $f.FullName
@@ -222,7 +283,7 @@ jobs:
 
   macos:
     needs: build
-    if: github.event.inputs.macos != 'false'
+    if: github.event.inputs.macos != 'false' && github.event.inputs.dry_run != 'true'
     runs-on: macos-latest
     defaults:
       run:
@@ -343,7 +404,7 @@ jobs:
 
   publish:
     needs: [build, macos]
-    if: always() && needs.build.result == 'success' && (needs.macos.result == 'success' || needs.macos.result == 'skipped')
+    if: always() && github.event.inputs.dry_run != 'true' && needs.build.result == 'success' && (needs.macos.result == 'success' || needs.macos.result == 'skipped')
     runs-on: ubuntu-latest
     steps:
       - name: Publish the release

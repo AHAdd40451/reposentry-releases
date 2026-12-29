@@ -4,6 +4,9 @@ import { elsewhere, homeParts, fresh } from '@/lib/home';
 
 export type LegalSection = { id: string; title: string; body: React.ReactNode };
 
+/** Opened from the phone app (?app): the page alone. Google Play doesn't want links there that lead on to paying. */
+const IN_APP = `if (new URLSearchParams(location.search).has('app')) document.documentElement.classList.add('in-app')`;
+
 /**
  * A legal page on the landing page's kit (its header and footer): title, last-updated date, a list of sections to
  * jump to, and the sections.
@@ -12,6 +15,7 @@ export function Legal({ title, intro, sections }: { title: string; intro: React.
   const part = homeParts();
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: IN_APP }} />
       <header className="nav nav--centre" dangerouslySetInnerHTML={{ __html: part('head') + fresh('<link rel="stylesheet" href="/assets/site/rs-legal.css">') + elsewhere(part('header')) }} />
       {/* Not the kit's full-screen sections: an ordinary page. */}
       <main id="top">

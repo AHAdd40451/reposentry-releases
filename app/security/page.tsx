@@ -16,7 +16,8 @@ export const metadata: Metadata = {
 
 /** Who can read what, in one table. */
 const AT_A_GLANCE: [string, string, string][] = [
-  ['Notes', 'End-to-end encrypted on your device (AES-256-GCM, P-256 keys)', 'Only you'],
+  ['Notes', 'Encrypted in transit and at rest (AES-256-GCM, key held in AWS KMS)', 'Only you. Our server opens them only to show them to you'],
+  ['Locked notes', 'Encrypted on your device with your notes password first (AES-256-GCM)', 'Only you, not even us (we can see their titles)'],
   ['Chat messages and files', 'Encrypted in transit (TLS) and at rest (AES-256-GCM, key held in AWS KMS)', 'The people in the chat. Our server opens them only to deliver them to you'],
   ['Project docs and vault', 'Encrypted in transit and at rest (AES-256-GCM, key held in AWS KMS)', 'The people in the project'],
   ['Tickets, milestones, invoices', 'Encrypted in transit, on an encrypted disk', 'Your team and invited clients; the AI, to check tickets'],
@@ -85,13 +86,14 @@ const PARTS: Part[] = [
     ],
   },
   {
-    id: 'notes', icon: KeyRound, title: 'Notes: end-to-end encrypted',
-    lead: 'Your notes are the one place where even our server can’t read anything.',
+    id: 'notes', icon: KeyRound, title: 'Notes: private to you',
+    lead: 'Shown to nobody but you. Lock a note and even we can’t read what you wrote in it.',
     points: [
-      'Notes are encrypted on your device with AES-256-GCM before they are sent. Titles, text, folder names and pictures included.',
-      'Each person has a P-256 key pair made on their own device. The private key stays in the device’s keychain.',
-      'A copy of it is stored with us locked by a recovery key that only you have, so a new computer can open your notes. We can’t see that key and can’t reset it.',
-      'Notes can also be locked with a second password of their own.',
+      'Notes are encrypted like chat: with AES-256-GCM before they are saved, with the key held in AWS KMS.',
+      'They open only for the person who wrote them. A company’s owner can’t open a member’s notes.',
+      'A note locked with your notes password is encrypted on your own device first, with a key made from that password (PBKDF2, 210,000 rounds). We keep only the encrypted text and its title.',
+      'If you forget the notes password, nobody can open your locked notes, including us.',
+      'Older notes that were end-to-end encrypted are opened once by your own app and moved to this encryption automatically.',
     ],
   },
   {
@@ -136,8 +138,8 @@ const PARTS: Part[] = [
 ];
 
 const LIMITS = [
-  'Chats, project docs, the vault and tickets are encrypted on our servers, not end to end: our server can open them to show them to you and for the AI features. Notes are the end-to-end encrypted part.',
-  'If you lose your recovery key and every device you use, nobody can open your old notes, including us.',
+  'Notes, chats, project docs, the vault and tickets are encrypted on our servers, not end to end: our server can open them to show them to you and for the AI features. Only what you write in a locked note is out of our reach.',
+  'If you forget your notes password, nobody can open your locked notes, including us.',
   'Anyone who can use your unlocked computer or phone can see what the app shows.',
   'The repo checker finds the tricks used in real attacks, but no scanner catches everything. Keep install scripts blocked and read its warnings.',
 ];
@@ -157,7 +159,7 @@ TECHNOLOGY USED
 - Desktop app: Tauri with a Rust engine for scanning, process monitoring and git protection; React interface.
 - Phone app: React Native (Expo).
 - Server: Node.js (NestJS) with PostgreSQL, on Amazon Web Services in Australia.
-- Encryption: AES-256-GCM; P-256 elliptic-curve keys and HKDF for notes; PBKDF2-SHA256 and bcrypt for sign-in; TLS for all traffic.
+- Encryption: AES-256-GCM; PBKDF2-SHA256 for locked notes; PBKDF2-SHA256 and bcrypt for sign-in; TLS for all traffic.
 - AWS services: KMS (keys), S3 with SSE-KMS (files and backups), encrypted EBS disk, Secrets Manager, CloudTrail.
 - Calls: LiveKit (self-hosted), WebRTC.
 - AI: Alibaba Cloud Model Studio and Anthropic for AI checks; brainOS (${COMPANY.name}'s own platform) for transcripts, AI notes and the assistant. Customer data is not used to train AI models.

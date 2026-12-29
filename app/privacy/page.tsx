@@ -189,7 +189,7 @@ export default function PrivacyPage() {
               <li><strong>Deleting your account yourself:</strong> in the phone app, go to You, Settings, then Delete my account, or ask us by email (<a href="/delete-account">the steps</a>). Your name, email, password, photo, profile, encryption keys, devices, notes, notifications and GitHub connection are erased straight away and the account can no longer sign in. Messages, tickets and comments you wrote stay in your company’s workspace, shown as “Deleted user”, because they are part of your team’s shared work. A company’s owner first makes someone else owner, or asks us to close the company.</li>
               <li><strong>Encryption keys:</strong> the keys your app made for older chats and notes are deleted with your account.</li>
               <li><strong>Deleted notes:</strong> kept in Recently Deleted for 30 days so they can be restored, then removed.</li>
-              <li><strong>Backups:</strong> nightly backups are kept for 35 days.</li>
+              <li><strong>Backups:</strong> database backups are deleted within 45 days.</li>
               <li><strong>Billing records:</strong> six years, as UK tax law requires.</li>
               <li><strong>Server logs:</strong> up to 30 days.</li>
             </ul>

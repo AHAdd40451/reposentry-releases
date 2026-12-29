@@ -121,7 +121,7 @@ const PARTS: Part[] = [
     lead: 'Hosted on Amazon Web Services in Australia, set up the way compliance standards expect.',
     points: [
       'The server’s disk is encrypted with a KMS key, so a copy of it is unreadable on its own.',
-      'The database is backed up every night to a separate, encrypted (SSE-KMS), versioned bucket and kept for 35 days. The server can add backups but can’t delete them.',
+      'The database is backed up every night to a separate, encrypted (SSE-KMS), versioned bucket and deleted within 45 days. The server can add backups but can’t delete them.',
       'Every month a backup is restored into a test database and checked against the live one automatically, and the result is kept as a record.',
       'Passwords and keys the server needs (database, payments, email) live in AWS Secrets Manager and are loaded into memory only, not kept in files on the disk.',
       'AWS CloudTrail records every action on our AWS account in every region, with tamper-evident log files kept for 400 days.',

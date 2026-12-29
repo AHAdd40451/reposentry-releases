@@ -60,7 +60,7 @@ export default function DeleteAccountPage() {
             <ul>
               <li><strong>Messages, tickets, comments and files you shared with a team</strong> stay in that company’s workspace, shown as “Deleted user”, because they are part of the team’s work. They are deleted when the company deletes them or closes its account.</li>
               <li><strong>Billing records:</strong> six years, as UK tax law requires.</li>
-              <li><strong>Backups:</strong> what you delete is gone from our encrypted backups after 35 days.</li>
+              <li><strong>Backups:</strong> what you delete is gone from our encrypted backups within 45 days.</li>
               <li><strong>Server logs:</strong> up to 30 days.</li>
             </ul>
           ),
@@ -70,7 +70,7 @@ export default function DeleteAccountPage() {
           body: (
             <>
               <p>In the app you can delete the messages you sent, your notes, your screen recordings, your photo and the details in your profile at any time.</p>
-              <p>For anything else, email <a href={`mailto:${CONTACT_EMAIL}?subject=Delete%20some%20of%20my%20data`}>{CONTACT_EMAIL}</a> from the address you sign in with and tell us what to delete. We do it within 30 days, and it leaves our backups after 35 days more. If it belongs to a company’s workspace, we pass your request to that company, as it decides about that data.</p>
+              <p>For anything else, email <a href={`mailto:${CONTACT_EMAIL}?subject=Delete%20some%20of%20my%20data`}>{CONTACT_EMAIL}</a> from the address you sign in with and tell us what to delete. We do it within 30 days, and it is gone from our backups within 45 days after that. If it belongs to a company’s workspace, we pass your request to that company, as it decides about that data.</p>
             </>
           ),
         },

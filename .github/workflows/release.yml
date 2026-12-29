@@ -26,6 +26,8 @@
 #
 # Release: Actions → "Release desktop app" → Run workflow → version 1.0.0
 #   or: gh workflow run release.yml -f version=1.0.0 -f owner_said_yes=true   (test: -f dry_run=true)
+#   Windows signed but macOS failed: don't run it all again (2 more signings). Finish the draft with
+#     gh workflow run release.yml -f version=1.0.0 -f windows=false -f source_ref=<same commit as Windows>
 name: Release desktop app
 
 on:
@@ -53,12 +55,22 @@ on:
         description: 'Build the macOS version too'
         type: boolean
         default: true
+      windows:
+        description: 'Build Windows. false = only add macOS to a draft whose Windows files are already signed (uses no signings)'
+        type: boolean
+        default: true
+      mac_runner:
+        description: 'GitHub machine for macOS. macos-15-intel when GitHub has no arm64 ones free'
+        type: choice
+        options: [macos-latest, macos-15-intel]
+        default: macos-latest
 
 permissions:
   contents: write
 
 jobs:
   build:
+    if: github.event.inputs.windows != 'false'
     runs-on: windows-latest
     defaults:
       run:
@@ -283,8 +295,8 @@ jobs:
 
   macos:
     needs: build
-    if: github.event.inputs.macos != 'false' && github.event.inputs.dry_run != 'true'
-    runs-on: macos-latest
+    if: ${{ !cancelled() && github.event.inputs.macos != 'false' && github.event.inputs.dry_run != 'true' && (needs.build.result == 'success' || (needs.build.result == 'skipped' && github.event.inputs.windows == 'false')) }}
+    runs-on: ${{ github.event.inputs.mac_runner || 'macos-latest' }}
     defaults:
       run:
         working-directory: src/desktop
@@ -294,6 +306,19 @@ jobs:
       DASHBOARD_URL: ${{ vars.DASHBOARD_URL || 'https://admin.reposentry.coderivals.ltd' }}
       HAS_APPLE: ${{ secrets.APPLE_CERTIFICATE != '' && secrets.APPLE_API_KEY_P8 != '' }}
     steps:
+      - name: Are the signed Windows files waiting in a draft?
+        if: github.event.inputs.windows == 'false'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V="${VERSION#v}"
+          gh release view "v$V" -R "${{ github.repository }}" --json isDraft,assets -q '.isDraft, .assets[].name' > draft.txt
+          head -1 draft.txt | grep -qx true || { echo "::error::v$V isn't a draft"; exit 1; }
+          for f in latest.json "RepoSentry_${V}_x64-setup.exe" "RepoSentry_${V}_x64-setup.exe.sig"; do
+            grep -qxF "$f" draft.txt || { echo "::error::$f is missing from the draft v$V"; exit 1; }
+          done
+
       - name: Check out private source (read-only deploy key)
         uses: actions/checkout@v4
         with:
@@ -404,7 +429,7 @@ jobs:
 
   publish:
     needs: [build, macos]
-    if: always() && github.event.inputs.dry_run != 'true' && needs.build.result == 'success' && (needs.macos.result == 'success' || needs.macos.result == 'skipped')
+    if: always() && github.event.inputs.dry_run != 'true' && ((needs.build.result == 'success' && (needs.macos.result == 'success' || needs.macos.result == 'skipped')) || (github.event.inputs.windows == 'false' && needs.build.result == 'skipped' && needs.macos.result == 'success'))
     runs-on: ubuntu-latest
     steps:
       - name: Publish the release

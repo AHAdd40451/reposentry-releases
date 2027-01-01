@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import { Legal } from '@/components/Legal';
 import { COMPANY, CONTACT_EMAIL, PERSONAL, PLAN } from '@/lib/config';
 
-export const metadata: Metadata = { title: 'Terms of service · RepoSentry', description: 'The terms for using RepoSentry.' };
+export const metadata: Metadata = pageSeo({ title: 'Terms of service · RepoSentry', description: 'The terms for using RepoSentry.', path: '/terms' });
 
 export default function TermsPage() {
   return (

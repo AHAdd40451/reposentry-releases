@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import { Legal } from '@/components/Legal';
 import { COMPANY, CONTACT_EMAIL } from '@/lib/config';
 
-export const metadata: Metadata = { title: 'Privacy policy · RepoSentry', description: 'What RepoSentry collects, why, who processes it, how long it is kept and your rights.' };
+export const metadata: Metadata = pageSeo({ title: 'Privacy policy · RepoSentry', description: 'What RepoSentry collects, why, who processes it, how long it is kept and your rights.', path: '/privacy' });
 
 export default function PrivacyPage() {
   return (

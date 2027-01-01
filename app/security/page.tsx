@@ -4,15 +4,17 @@ import {
 } from 'lucide-react';
 import type { Viewport } from 'next';
 import { CopyForAi } from '@/components/CopyForAi';
+import { JsonLd } from '@/components/JsonLd';
 import { SiteSupport } from '@/components/SiteSupport';
 import { API_URL, COMPANY, CONTACT_EMAIL } from '@/lib/config';
 import { elsewhere, homeParts, fresh } from '@/lib/home';
+import { breadcrumb, pageSeo } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageSeo({
   title: 'Security at RepoSentry: how every part keeps you safe',
-  description:
-    'How RepoSentry protects your computers, your account, your chats, files, notes, calls and code: what we use, how it is built, and what we can and can’t see.',
-};
+  description: 'How RepoSentry protects your computers, account, chats, files, notes, calls and code: what we use, how it is built, and what we can and can’t see.',
+  path: '/security',
+});
 
 /** Who can read what, in one table. */
 const AT_A_GLANCE: [string, string, string][] = [
@@ -239,6 +241,7 @@ export default function SecurityPage() {
         </div>
       </main>
       <footer className="footer closing" id="contact" aria-labelledby="close-h" dangerouslySetInnerHTML={{ __html: elsewhere(part('footer')) + part('scripts') }} />
+      <JsonLd items={[breadcrumb('Security', '/security')]} />
       <SiteSupport api={API_URL} />
     </>
   );

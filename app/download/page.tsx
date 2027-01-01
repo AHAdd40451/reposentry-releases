@@ -1,10 +1,16 @@
 import type { Metadata, Viewport } from 'next';
 import { DownloadPanel, MobilePanel } from '@/components/Download';
+import { JsonLd } from '@/components/JsonLd';
 import { SiteSupport } from '@/components/SiteSupport';
 import { API_URL } from '@/lib/config';
 import { elsewhere, homeParts, fresh } from '@/lib/home';
+import { breadcrumb, pageSeo, softwareApp } from '@/lib/seo';
 
-export const metadata: Metadata = { title: 'Download RepoSentry' };
+export const metadata: Metadata = pageSeo({
+  title: 'Download RepoSentry for Windows, Mac, iPhone and Android',
+  description: 'Get RepoSentry for Windows 10 and 11, Mac (Apple silicon and Intel), iPhone, iPad and Android. Start 7 days free, with no card needed.',
+  path: '/download',
+});
 export const viewport: Viewport = { themeColor: '#ffffff' };
 
 const STEPS = [
@@ -50,6 +56,7 @@ export default function DownloadPage() {
         </div>
       </main>
       <footer className="footer closing" id="contact" aria-labelledby="close-h" dangerouslySetInnerHTML={{ __html: elsewhere(part('footer')) + part('scripts') }} />
+      <JsonLd items={[softwareApp, breadcrumb('Download', '/download')]} />
       <SiteSupport api={API_URL} />
     </>
   );

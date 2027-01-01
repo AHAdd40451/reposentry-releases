@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import { Legal } from '@/components/Legal';
 import { COMPANY, CONTACT_EMAIL } from '@/lib/config';
 
-export const metadata: Metadata = {
-  title: 'Security Agreement · RepoSentry',
-  description: 'What RepoSentry does on your computer and with your GitHub login when malware uses it, and what you agree to when you sign up.',
-};
+export const metadata: Metadata = pageSeo({ title: 'Security Agreement · RepoSentry', description: 'What RepoSentry does on your computer and with your GitHub login when malware uses it, and what you agree to when you sign up.', path: '/agreement' });
 
 /** Shown to people at signup ("I agree to the RepoSentry Security Agreement"). Change AGREEMENT_VERSION in the backend when this changes. */
 export default function AgreementPage() {

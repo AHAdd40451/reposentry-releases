@@ -1,16 +1,13 @@
 import type { Metadata, Viewport } from 'next';
+import { JsonLd } from '@/components/JsonLd';
 import { SiteSupport } from '@/components/SiteSupport';
 import { API_URL, PERSONAL, PLAN } from '@/lib/config';
 import { elsewhere, homeParts, homeSection } from '@/lib/home';
+import { breadcrumb, faqPage, pageSeo, softwareApp } from '@/lib/seo';
 
 const DESCRIPTION = `$${PERSONAL.dollars} a month for just you, $${PLAN.baseDollars} for a team of ${PLAN.baseSeats}, $${PLAN.seatDollars} for each extra person. Everything included, clients free, ${PLAN.trialDays} days free with no card.`;
 
-export const metadata: Metadata = {
-  title: 'Pricing | RepoSentry',
-  description: DESCRIPTION,
-  alternates: { canonical: '/pricing' },
-  openGraph: { title: 'RepoSentry pricing', description: DESCRIPTION, url: '/pricing', type: 'website', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'RepoSentry' }] },
-};
+export const metadata: Metadata = pageSeo({ title: `RepoSentry pricing: $${PERSONAL.dollars} for one person, $${PLAN.baseDollars} for a team of ${PLAN.baseSeats}`, description: DESCRIPTION, path: '/pricing' });
 export const viewport: Viewport = { themeColor: '#ffffff' };
 
 const FAQ: [string, string][] = [
@@ -33,6 +30,7 @@ export default function PricingPage() {
       <header className="nav nav--centre" dangerouslySetInnerHTML={{ __html: part('head') + elsewhere(part('header')) }} />
       <main id="top" dangerouslySetInnerHTML={{ __html: elsewhere(plans + homeSection(main, 'stack')) + faq }} />
       <footer className="footer closing" id="contact" aria-labelledby="close-h" dangerouslySetInnerHTML={{ __html: elsewhere(part('footer')) + part('scripts') }} />
+      <JsonLd items={[softwareApp, breadcrumb('Pricing', '/pricing'), faqPage('/pricing', FAQ)]} />
       <SiteSupport api={API_URL} />
     </>
   );

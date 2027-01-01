@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from 'next';
+import { JsonLd } from '@/components/JsonLd';
 import { SiteSupport } from '@/components/SiteSupport';
-import { API_URL } from '@/lib/config';
+import { API_URL, PERSONAL } from '@/lib/config';
 import { homeParts } from '@/lib/home';
+import { pageSeo, softwareApp } from '@/lib/seo';
 
 /**
  * The landing page: plain HTML in content/home.html, built on the taste kit in public/assets (its own CSS and
@@ -9,16 +11,11 @@ import { homeParts } from '@/lib/home';
  * and their insides are never hydrated, so the kit's scripts can work on them freely.
  */
 export const metadata: Metadata = {
-  title: 'RepoSentry: five apps in one secure platform for software teams',
-  description: 'Board, encrypted chat, video calls, screen recordings and a client portal in one app, with every repo your team clones checked for malware. $5 a month for just you, $10 for a team of 5.',
-  alternates: { canonical: '/' },
-  openGraph: {
-    title: 'RepoSentry: five apps in one secure platform',
-    description: 'Board, chat, calls, videos and clients in one app, with every cloned repo checked before it runs.',
-    type: 'website',
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'RepoSentry' }],
-  },
-  twitter: { card: 'summary_large_image' },
+  ...pageSeo({
+    title: 'RepoSentry: project management, chat and security for software teams',
+    description: `Tickets, encrypted chat, meetings and a client portal in one app for software teams, with every cloned repo checked for malware. From $${PERSONAL.dollars} a month.`,
+    path: '/',
+  }),
   other: { 'site-kind': 'software', 'page-type': 'software' },
 };
 
@@ -31,6 +28,7 @@ export default function Home() {
       <header className="nav nav--centre" dangerouslySetInnerHTML={{ __html: part('head') + part('header') }} />
       <main id="top" dangerouslySetInnerHTML={{ __html: part('main') }} />
       <footer className="footer closing" id="contact" aria-labelledby="close-h" dangerouslySetInnerHTML={{ __html: part('footer') + part('scripts') }} />
+      <JsonLd items={[softwareApp]} />
       <SiteSupport api={API_URL} />
     </>
   );

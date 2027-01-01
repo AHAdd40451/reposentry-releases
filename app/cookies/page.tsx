@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import { Legal } from '@/components/Legal';
 
-export const metadata: Metadata = { title: 'Cookies · RepoSentry', description: 'RepoSentry’s website uses no tracking cookies.' };
+export const metadata: Metadata = pageSeo({ title: 'Cookies · RepoSentry', description: 'RepoSentry’s website uses no tracking cookies.', path: '/cookies' });
 
 export default function CookiesPage() {
   return (

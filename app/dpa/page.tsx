@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import { Legal } from '@/components/Legal';
 import { COMPANY, CONTACT_EMAIL } from '@/lib/config';
 
-export const metadata: Metadata = { title: 'Data processing terms · RepoSentry', description: 'How RepoSentry processes personal data for the companies that use it (UK GDPR Article 28).' };
+export const metadata: Metadata = pageSeo({ title: 'Data processing terms · RepoSentry', description: 'How RepoSentry processes personal data for the companies that use it (UK GDPR Article 28).', path: '/dpa' });
 
 export default function DpaPage() {
   return (

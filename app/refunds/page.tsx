@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import { Legal } from '@/components/Legal';
 import { CONTACT_EMAIL, PLAN } from '@/lib/config';
 
-export const metadata: Metadata = { title: 'Refund policy · RepoSentry', description: 'Free trial, cancelling and refunds for RepoSentry.' };
+export const metadata: Metadata = pageSeo({ title: 'Refund policy · RepoSentry', description: 'Free trial, cancelling and refunds for RepoSentry.', path: '/refunds' });
 
 export default function RefundsPage() {
   return (

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import { Legal } from '@/components/Legal';
 import { COMPANY, CONTACT_EMAIL } from '@/lib/config';
 
-export const metadata: Metadata = { title: 'Delete your account · RepoSentry', description: 'How to delete your RepoSentry account, in the app or by email: what is erased, what stays and for how long.' };
+export const metadata: Metadata = pageSeo({ title: 'Delete your account · RepoSentry', description: 'How to delete your RepoSentry account, in the app or by email: what is erased, what stays and for how long.', path: '/delete-account' });
 
 /**
  * Google Play links here from the app's page (Data safety). It asks for the app's and the company's name, the steps, what
